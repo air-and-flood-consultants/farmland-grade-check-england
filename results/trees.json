@@ -1,0 +1,54 @@
+{
+ "counties_held_back": {
+  "ours": {
+   "brier": 0.1994,
+   "brier_survey": 0.2089,
+   "right": 0.6922,
+   "right_survey": 0.672
+  },
+  "trees": {
+   "brier": 0.2019,
+   "brier_survey": 0.208,
+   "right": 0.6857,
+   "right_survey": 0.6761
+  },
+  "trees_with_position": {
+   "brier": 0.2026,
+   "brier_survey": 0.2093,
+   "right": 0.6798,
+   "right_survey": 0.6693
+  },
+  "trees_and_surveys": {
+   "brier": 0.1969,
+   "brier_survey": 0.2071,
+   "right": 0.6979,
+   "right_survey": 0.6786
+  }
+ },
+ "surveys_held_back": {
+  "ours": {
+   "brier": 0.1901,
+   "brier_survey": 0.1984,
+   "right": 0.714,
+   "right_survey": 0.7012
+  },
+  "trees": {
+   "brier": 0.2002,
+   "brier_survey": 0.2059,
+   "right": 0.6915,
+   "right_survey": 0.68
+  },
+  "trees_with_position": {
+   "brier": 0.1915,
+   "brier_survey": 0.1997,
+   "right": 0.7081,
+   "right_survey": 0.6935
+  },
+  "trees_and_surveys": {
+   "brier": 0.1887,
+   "brier_survey": 0.1969,
+   "right": 0.7125,
+   "right_survey": 0.6999
+  }
+ }
+}

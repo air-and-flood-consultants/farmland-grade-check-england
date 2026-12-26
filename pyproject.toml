@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "farmland-grade-check-england"
+version = "0.1.0"
+description = "How likely is a soil survey to find best farmland (grade 3a or better) on a site in England? From two national maps and what 4,111 past surveys found"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Air & Flood Consultants" }]
+dependencies = ["numpy>=1.26", "pyproj>=3.6", "shapely>=2.0"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+build = ["pandas>=2.1", "scipy>=1.11", "rasterio>=1.3", "pyogrio>=0.7", "geopandas>=1.0", "pyarrow>=14", "requests>=2.31", "scikit-learn>=1.3"]
+test = ["pytest"]
+
+[project.scripts]
+farmland-grade = "farmland_grade.cli:main"
+farmland-grade-mcp = "farmland_grade.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/farmland_grade"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "farmland_grade/data"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
