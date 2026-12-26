@@ -69,7 +69,7 @@ def legend(items) -> str:
     return f'<div class="legend">{k}</div>'
 
 
-def render(*, title, lede, tiles, data, map_js, legend_html, body, footer, centre=(51.5, -0.12), zoom=10) -> str:
+def render(*, title, lede, tiles, data, map_js, legend_html, body, footer, centre=(51.5, -0.12), zoom=10, controls="", css="") -> str:
     t = "".join(f'<div class="tile"><b>{html.escape(v)}</b><span>{html.escape(k)}</span></div>' for v, k in tiles)
     payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     return f"""<!doctype html>
@@ -77,8 +77,8 @@ def render(*, title, lede, tiles, data, map_js, legend_html, body, footer, centr
 <title>{html.escape(title)}</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<style>{CSS}</style></head><body><main>
-<h1>{html.escape(title)}</h1><p class="lede">{lede}</p><div class="tiles">{t}</div>
+<style>{CSS}{css}</style></head><body><main>
+<h1>{html.escape(title)}</h1><p class="lede">{lede}</p>{controls}
 <div id="map" role="img" aria-label="Map. The table below holds the same results."></div>{legend_html}
 {body}
 <footer>{footer}</footer></main>

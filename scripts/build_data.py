@@ -149,7 +149,8 @@ def squares(raw: Path) -> None:
         n = np.maximum(km(many), 1)
         some = km(many) >= 20  # 5 hectares or more of graded farmland
         out["maps"][i] = np.where(some, 1 + np.round(200 * km(base) / n), 0)
-        out["chance"][i] = np.where(some, 1 + np.round(200 * np.clip(km(base + more * many) / n, m.LOW, m.HIGH)), 0)
+        each = np.clip(look[a, b] + more.repeat(10, 0).repeat(10, 1), m.LOW, m.HIGH) * farm  # trimmed square by square, as in the tool
+        out["chance"][i] = np.where(some, 1 + np.round(200 * km(cut(each, 10)) / n), 0)
         out["new"][i] = np.where(some, 1 + np.round(200 * km(cut((a >= 1) & (a <= 3), 10)) / n), 0)
         out["farm"][i] = np.round(km(many) / 2)
         out["county"][i] = [np.bincount(c[:, j * 20:j * 20 + 20].ravel(), minlength=60)[1:].argmax() + 1 if c[:, j * 20:j * 20 + 20].any() else 0 for j in range(wide)]

@@ -38,7 +38,7 @@ def compare_sites(sites: list[dict]) -> dict:
 
 @server.tool()
 def county_table(county: str) -> dict:
-    """Where Defra's new map says a grade, how often surveys found 3a or better, in one of the 48 counties of England or in "England"."""
+    """Where Defra's new map says a grade, how often surveys found 3a or better, in one of 47 counties of England, such as "Kent", or in "England"."""
     return _ask(tool.county, county)
 
 

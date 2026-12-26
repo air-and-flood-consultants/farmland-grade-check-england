@@ -1,0 +1,136 @@
+"""Write docs/index.html, the demo page.
+
+    python scripts/make_map.py
+
+Everything comes from data/ and results/. scripts/page.js holds the map and the sums, which are the same as the tool's.
+"""
+
+from __future__ import annotations
+
+import base64
+import html
+import io
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+from pyproj import Transformer
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+from farmland_grade import tables  # noqa: E402
+from farmland_grade.tool import NOT_A_GRADE, pct  # noqa: E402
+from page import SEQUENTIAL, bars, legend, render, table  # noqa: E402
+
+WEST, SOUTH = 80_000, 5_000
+CSS = """
+.ask{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 12px}.ask label{display:flex;flex-direction:column;font-size:13px;color:var(--ink2);gap:3px;flex:1 1 170px}
+.ask input,.ask select{font:inherit;color:var(--ink);padding:7px 9px;border:1px solid #b9bec4;border-radius:6px;background:#fff;min-width:0;width:100%}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}.card p{margin:4px 0 8px}.card ul{margin:4px 0 8px;padding-left:20px}
+.small,small{font-size:13px;color:var(--ink2)}#what{margin:10px 0 0;font-size:14px;color:var(--ink)}.tiles{margin-top:18px}
+.bar .track{position:relative;background:none!important;height:16px;border-radius:0}.bar .track div{height:16px}.bar .track i{position:absolute;top:7px;height:2px;background:#191919}.bar .none{font-style:normal;color:var(--ink2)}
+.pairs td,.pairs th{text-align:center;cursor:default}.pairs td:first-child{font-weight:600}.pairs small{display:block;color:inherit;opacity:.85}
+@media(max-width:600px){.bar{grid-template-columns:118px 1fr 52px}}
+"""
+
+
+def picture(*bands) -> str:
+    """Three grids of small numbers as a PNG, north at the top."""
+    file = io.BytesIO()
+    Image.fromarray(np.dstack(bands)[::-1].copy(), "RGB").save(file, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(file.getvalue()).decode()
+
+
+def pairs() -> str:
+    """What both maps say together, as a table with shading."""
+    known = {(p["new"], p["old"]): p for p in tables.rates()["pairs"]}
+    head = "".join(f"<th>Old map {k}</th>" for k in range(1, 6))
+    rows = ""
+    for i, name in enumerate(("1", "2", "3a", "3b", "4", "5"), 1):
+        cells = ""
+        for k in range(1, 6):
+            p = known.get((i, k))
+            if not p or p["surveys"] < 10:
+                cells += '<td style="color:var(--ink2)">too few</td>'
+                continue
+            step = min(4, int(p["chance"] * 5 + 1e-9))
+            cells += f'<td style="background:{SEQUENTIAL[step]};color:{"#fff" if step > 2 else "#191919"}">{pct(p["chance"])}<small>{p["surveys"]:,} surveys</small></td>'
+        rows += f"<tr><td>New map {name}</td>{cells}</tr>"
+    return f'<div class="wrap pairs"><table><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
+def main() -> None:
+    m = json.loads((ROOT / "results/metrics.json").read_text())
+    trees = json.loads((ROOT / "results/trees.json").read_text())
+    k, s, names = np.load(ROOT / "data/km.npz"), tables.surveys(), tables.counties()
+    back = Transformer.from_crs(27700, 4326, always_xy=True)
+    import csv
+    import gzip
+    with gzip.open(ROOT / "data/surveys.csv.gz", "rt", encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["found"]]
+    lon, lat = back.transform([float(r["e"]) for r in rows], [float(r["n"]) for r in rows])
+    dots = [[round(a, 4), round(b, 4), round(float(r["found"]), 4), round(float(r["expected"]), 4), float(r["hectares"]), names.index(r["county"]) + 1, int(r["year"]) if r["year"] else 0, r["report"]] for a, b, r in zip(lat, lon, rows)]
+    bounds = []
+    for i in range(1, len(names) + 1):
+        row, col = np.nonzero(k["county"] == i)
+        x, y = back.transform([WEST + col.min() * 1000, WEST + (col.max() + 1) * 1000], [SOUTH + row.min() * 1000, SOUTH + (row.max() + 1) * 1000])
+        bounds.append([[round(y[0], 3), round(x[0], 3)], [round(y[1], 3), round(x[1], 3)]])
+    good = []
+    for name in ("surveys_held_back", "counties_held_back"):
+        b = m["squares"][name]["by_distance_km"]
+        good.append({"bands": [[top, b[band]["right"]] for band, top in (("0-1", 1), ("1-2", 2), ("2-5", 5), ("5-10", 10), ("10-20", 20), ("20+", 1e9)) if band in b]})
+    t = tables.by_county()
+    data = {"grid": {"west": WEST, "south": SOUTH, "wide": int(k["chance"].shape[1]), "high": int(k["chance"].shape[0])}, "pictures": [picture(k["chance"], k["new"], k["county"]), picture(k["maps"], k["near"], k["farm"])],
+            "counties": names, "bounds": bounds, "surveys": dots, "colours": SEQUENTIAL, "good": good, "table": [[r["county"], r["new_map_says"], r["surveys"], r["km2_surveyed"], r["found_3a_or_better"], r["low"], r["high"]] for r in t]}
+    a, b = m["squares"]["counties_held_back"], m["squares"]["surveys_held_back"]
+    site = m["sites"]["counties_held_back"]
+    none, every, seen = site["map_says_none"], site["map_says_all"], m["surveyed"]
+    options = '<option value="0">All of England</option>' + "".join(f'<option value="{i}">{html.escape(n)}</option>' for i, n in enumerate(names, 1))
+    controls = f"""<div class="ask"><label>Show on the map<select id="layer"><option value="chance">What a survey would find, on average</option><option value="newmap">What Defra's new map says</option><option value="surveys">The past surveys</option></select></label>
+<label>County<select id="go">{options}</select></label><label>Latitude, longitude<input id="at" placeholder="or click the map" autocomplete="off"></label><label>Size of the site, hectares<input id="ha" type="number" min="1" max="2000" step="any"></label></div>
+<div id="answer" class="card" role="status"></div>"""
+    steps = ("under 20%", "20 to 40%", "40 to 60%", "60 to 80%", "80% or more")
+    key = '<p id="what"></p>' + legend(list(zip(SEQUENTIAL, steps)))
+    tiles = [(pct(none["found_half"]), f"of {none['sites']:,} surveyed sites that Defra's new map calls all below grade 3a turned out to be best farmland on half or more"),
+             (pct(every["found_little"]), f"of {every['sites']:,} surveyed sites that it calls all 3a or better had next to none (under a tenth)"),
+             (f"{pct(a['scores']['believe_the_map']['right'])} and {pct(a['scores']['ours']['right'])}", "of surveyed land is put on the right side of the 3a line by the new map alone, and by this tool in counties held back from it")]
+    tile = '<div class="tiles">' + "".join(f'<div class="tile"><b>{v}</b><span>{html.escape(w)}</span></div>' for v, w in tiles) + "</div>"
+    error = lambda x: "{:.3f}".format(x)  # noqa: E731
+    way = [("Knowing nothing: one number for all land", "one_number", True), ("Believe the new map as it stands", "believe_the_map", True), ("New map, turned into chances", "new_map_table", True), ("Old map, turned into chances", "old_map_table", True), ("Surveys near by, no map", "surveys_only", True),
+           ("Old map and surveys near by", "old_map_and_surveys", True), ("Both maps, turned into chances", "both_maps_table", True), ("This tool: both maps and surveys near by", "ours", False)]
+    mix = a["gain_of_new_over_old_map_table"]
+    body = tile + f"""<h2>Where the new map says a grade, what did surveys find?</h2><p class="lede">Choose a county above the map to see it here. The range comes from drawing the surveys again. No share is given for fewer than 10 surveys.</p><div class="bars" id="bars"></div>
+<h2>What both maps say together</h2><p class="lede">Share of surveyed land found to be 3a or better. The old map is from the 1970s and has one grade 3. Where both maps call the land good, it mostly was. Where the new map says 3a and the old map says 3, it was close to even.</p>{pairs()}
+<p class="small">Pairs of grades with little surveyed land lean on the new map's grade alone.</p>
+<h2>How good is it?</h2><p class="lede">Every county was held back in turn, with all surveys in it and within 5 km. The bar is the error of the chances (the Brier score): 0 is perfect and 0.25 is what a coin gives. Shorter is better.</p>"""
+    body += bars([(n, a["scores"][w]["brier"], base) for n, w, base in way], 0.36, "{:.3f}")
+    g, h, at = a["gain_over_new_map_table"], b["gain_over_new_map_table"], a["by_county"]
+    worse = sorted((c for c in at if at[c]["surveys"] >= 20 and at[c]["right"] < at[c]["right_map_alone"]), key=lambda c: (at[c]["right"] - at[c]["right_map_alone"], c))
+    body += f"""<ul class="lede"><li>The error is {pct(g['gain'])} lower than for the new map alone (range {pct(g['low'])} to {pct(g['high'])}). We had set a tenth as the least that would be worth having. It falls short of that where a whole county has no surveys to learn from.</li>
+<li>With other surveys near by, which is the usual case for land near towns, it is {pct(h['gain'])} lower (range {pct(h['low'])} to {pct(h['high'])}): {error(b['scores']['ours']['brier'])} against {error(b['scores']['new_map_table']['brier'])}.</li>
+<li>It does not win everywhere. With the whole county held back, the new map alone was on the right side of the 3a line more often in {len(worse)} of {a['counties_20_surveys']} counties. The largest gaps were in {worse[0]} ({pct(at[worse[0]]['right_map_alone'])} against {pct(at[worse[0]]['right'])}) and {worse[1]} ({pct(at[worse[1]]['right_map_alone'])} against {pct(at[worse[1]]['right'])}).</li>
+<li>For this one question, 3a or better, the new map alone is not clearly better than the 1970s map once both are turned into chances: {100 * mix['gain']:.1f}% lower error, with a range from {abs(100 * mix['low']):.1f}% higher to {100 * mix['high']:.1f}% lower. Only the new map tries to split grade 3 into 3a and 3b.</li>
+<li>Machine learning was tried and is not used. It scored {error(trees['counties_held_back']['trees_and_surveys']['brier'])}, against {error(trees['counties_held_back']['ours']['brier'])} for the plain sums on the same counties.</li>
+<li>Defra's own method report already compared the map with these surveys for England as a whole: the grade was the same on 44% of the land. We get {pct(seen['same_grade'])}. It gave no figures by county or for "3a or better".</li></ul>
+<h2>All counties</h2><p class="lede">Share of surveyed land found to be 3a or better, for all of it and where the new map says 3a or 3b. Then the share put on the right side of the 3a line when the whole county was held back: by the new map alone and by this tool. Tap a heading to sort.</p>"""
+    look = {(r["county"], r["new_map_says"]): r["found_3a_or_better"] for r in t}
+    share = lambda c, w: "too few" if look[c, w] is None else pct(look[c, w])  # noqa: E731
+    body += table(["County", "Surveys", "Found, all land", "Map says 3a", "Map says 3b", "Right side, map alone", "Right side, this tool"], [[c, f"{a['by_county'][c]['surveys']:,}", share(c, "any"), share(c, "3a"), share(c, "3b"), *((pct(a["by_county"][c]["right_map_alone"]), pct(a["by_county"][c]["right"])) if a["by_county"][c]["surveys"] >= 20 else ("too few", "too few"))] for c in names if c in a["by_county"]])
+    far = tables.rates()["farmland_to_survey_km"]
+    body += f"""<h2>What this cannot tell you</h2><ul class="lede"><li><b>The grade of any field.</b> Defra says its map gives a broad view and is not suitable for single fields or sites. Natural England expects a detailed survey where best farmland is at stake. This page only says how likely one is to find it.</li>
+<li><b>That a survey is not needed.</b> Even where the chance is low, some surveys found best farmland on most of the site.</li>
+<li><b>Much about land unlike the surveyed land.</b> The surveys are from 1988 to 1999, cover about {pct(tables.rates()['farmland_surveyed_both_grade'])} of England's farmland, and were made where development was proposed. {pct(far['over_10'])} of farmland is more than 10 km from any of them, much of it in the hills.</li>
+<li><b>What later surveys found.</b> Those made for planning applications since 1999 are not in the national file.</li><li>Anything about food grown today, soil health or a changing climate.</li></ul>
+<p class="lede"><a href="https://github.com/air-and-flood-consultants/farmland-grade-check-england">The tool, the method and the data</a></p>"""
+    page = render(title="How likely is a soil survey to find best farmland here?", lede="Defra's farmland map is not made for single fields, but people argue from it because few fields have an open survey. This page shows what past surveys found where the maps said the same. It gives the chance of finding grade 1, 2 or 3a, which planning calls the best and most versatile land. It never gives the grade of a field. For developers comparing sites, planning officers and neighbourhood forums.",
+                  controls=controls, css=CSS, tiles=[], data=data, map_js=(ROOT / "scripts/page.js").read_text(encoding="utf-8"), legend_html=key, body=body, centre=(52.9, -1.8), zoom=6,
+                  footer=f"{html.escape(NOT_A_GRADE)} Contains Defra and Natural England data © Crown copyright and database right, under the Open Government Licence v3.0. Contains Ordnance Survey data © Crown copyright and database right 2026. Source: Office for National Statistics licensed under the Open Government Licence v3.0. Built by Air &amp; Flood Consultants. Code: Apache 2.0.")
+    (ROOT / "docs").mkdir(exist_ok=True)
+    (ROOT / "docs/index.html").write_text(page, encoding="utf-8")
+    print(f"docs/index.html {len(page) / 1e6:.2f} MB, {len(dots):,} surveys, {len(s['survey']):,} in all")
+
+
+if __name__ == "__main__":
+    main()

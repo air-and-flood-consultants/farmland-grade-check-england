@@ -106,7 +106,7 @@ def by(d, p, key):
     out = {}
     for k, i in d.groupby(key, observed=True).indices.items():
         w = d.area.to_numpy()[i]
-        out[str(k)] = {"surveys": int(d.survey.iloc[i].nunique()), "km2": round(float(w.sum() / 400), 1), "ours": float(np.average(miss[i], weights=w)), "new_map_table": float(np.average(table[i], weights=w)), "right": float(np.average(right[i], weights=w)),
+        out[str(k)] = {"surveys": int(d.survey.iloc[i].nunique()), "km2": round(float(w.sum() / 400), 1), "ours": float(np.average(miss[i], weights=w)), "new_map_table": float(np.average(table[i], weights=w)), "right": float(np.average(right[i], weights=w)), "right_map_alone": float(np.average(((d.says.to_numpy() <= 3) == (d.best.to_numpy() > 0.5))[i], weights=w)),
                        "said": float(np.average(p["ours"][i], weights=w)), "found": float(np.average(d.best.to_numpy()[i], weights=w))}
     return r4(out)
 
@@ -180,13 +180,10 @@ def main() -> None:
     (ROOT / "results/metrics.json").write_text(json.dumps(out, indent=1) + "\n")
     keep = {k: {"scores": v["scores"], "by_distance_km": v["by_distance_km"], "by_county": v["by_county"], "by_new_map_grade": v["by_new_map_grade"]} for k, v in out["squares"].items()}
     (ROOT / "data/how_good.json").write_text(json.dumps({"squares": keep, "sites": out["sites"]}, separators=(",", ":")) + "\n")
-    short = {k: v for k, v in out["squares"].items()}
-    for k, v in short.items():
-        print(k)
-        for a in ("scores", "gain_over_new_map_table", "gain_over_old_map_and_surveys", "gain_over_both_maps_table", "gain_of_new_over_old_map_table", "by_distance_km", "by_new_map_grade", "counties_20_surveys", "counties_where_table_is_as_good"):
-            print(" ", a, json.dumps(v[a]))
-    print(json.dumps(out["surveyed"], indent=0))
-    print(json.dumps(out["sites"], indent=0))
+    for k, v in out["squares"].items():
+        print(k, {a: b["brier"] for a, b in v["scores"].items()}, "gain over the new map's table", v["gain_over_new_map_table"])
+        s = out["sites"][k]
+        print("  whole sites, half or more:", {a: s[a]["half_brier"] for a in ("believe_the_map", "size_only", "new_map_table", "ours")}, "range held", s["ours"]["range_held"])
 
 
 if __name__ == "__main__":

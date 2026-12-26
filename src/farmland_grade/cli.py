@@ -35,7 +35,8 @@ def _check(r: dict) -> None:
             print(f"    {c['found_20_hectares_or_more']:>4} would mean 20 hectares or more of it on a site this size")
         print(f"  8 in 10 of them found between {pct(lo)} and {pct(hi)}.")
         moved = c["moved_by_nearby_surveys"]
-        print(f"  From the two maps alone: {pct(c['from_the_two_maps'])}. Surveys near by {'raised' if moved > 0 else 'lowered'} that by {abs(moved) * 100:.0f} points. The nearest is {r['nearest_other_survey_km']:g} km away.")
+        points = round(abs(moved) * 100)
+        print(f"  From the two maps alone: {pct(c['from_the_two_maps'])}. Surveys near by {'hardly changed that' if points == 0 else ('raised' if moved > 0 else 'lowered') + ' that by about ' + str(points) + (' point' if points == 1 else ' points')}. The nearest is {r['nearest_other_survey_km']:g} km away.")
         g = r["how_good"]
         print(f"\nHow good is it? In the test {g['test']}, on land {g['distance_km']} km from a survey, {pct(g['right_side_of_3a'])} of land was put on the right side of the 3a line.")
         if "county" in g:

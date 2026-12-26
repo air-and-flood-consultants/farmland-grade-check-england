@@ -155,6 +155,7 @@
      "ours": 0.0943,
      "new_map_table": 0.1293,
      "right": 0.8976,
+     "right_map_alone": 0.8976,
      "said": 0.0501,
      "found": 0.1024
     },
@@ -164,6 +165,7 @@
      "ours": 0.1632,
      "new_map_table": 0.17,
      "right": 0.7963,
+     "right_map_alone": 0.7953,
      "said": 0.1594,
      "found": 0.2037
     },
@@ -173,6 +175,7 @@
      "ours": 0.1933,
      "new_map_table": 0.2021,
      "right": 0.7359,
+     "right_map_alone": 0.7053,
      "said": 0.2579,
      "found": 0.2641
     },
@@ -182,6 +185,7 @@
      "ours": 0.2168,
      "new_map_table": 0.2343,
      "right": 0.679,
+     "right_map_alone": 0.5787,
      "said": 0.3475,
      "found": 0.321
     },
@@ -191,6 +195,7 @@
      "ours": 0.2475,
      "new_map_table": 0.264,
      "right": 0.5118,
+     "right_map_alone": 0.491,
      "said": 0.4562,
      "found": 0.4882
     },
@@ -200,6 +205,7 @@
      "ours": 0.2456,
      "new_map_table": 0.2727,
      "right": 0.5771,
+     "right_map_alone": 0.5361,
      "said": 0.5455,
      "found": 0.5771
     },
@@ -209,6 +215,7 @@
      "ours": 0.227,
      "new_map_table": 0.2449,
      "right": 0.649,
+     "right_map_alone": 0.6278,
      "said": 0.6487,
      "found": 0.649
     },
@@ -218,6 +225,7 @@
      "ours": 0.191,
      "new_map_table": 0.2107,
      "right": 0.7415,
+     "right_map_alone": 0.736,
      "said": 0.7533,
      "found": 0.7415
     },
@@ -227,6 +235,7 @@
      "ours": 0.1295,
      "new_map_table": 0.1586,
      "right": 0.8456,
+     "right_map_alone": 0.8456,
      "said": 0.8489,
      "found": 0.8456
     },
@@ -236,6 +245,7 @@
      "ours": 0.0681,
      "new_map_table": 0.0992,
      "right": 0.9263,
+     "right_map_alone": 0.9263,
      "said": 0.9579,
      "found": 0.9263
     }
@@ -247,6 +257,7 @@
      "ours": 0.1609,
      "new_map_table": 0.409,
      "right": 0.7992,
+     "right_map_alone": 0.2103,
      "said": 0.662,
      "found": 0.7522
     },
@@ -256,6 +267,7 @@
      "ours": 0.1935,
      "new_map_table": 0.211,
      "right": 0.7121,
+     "right_map_alone": 0.6723,
      "said": 0.5007,
      "found": 0.4906
     },
@@ -265,6 +277,7 @@
      "ours": 0.1993,
      "new_map_table": 0.2189,
      "right": 0.6966,
+     "right_map_alone": 0.6616,
      "said": 0.5009,
      "found": 0.5156
     },
@@ -274,6 +287,7 @@
      "ours": 0.2056,
      "new_map_table": 0.223,
      "right": 0.6634,
+     "right_map_alone": 0.6633,
      "said": 0.4752,
      "found": 0.4927
     }
@@ -285,6 +299,7 @@
      "ours": 0.1314,
      "new_map_table": 0.1612,
      "right": 0.8057,
+     "right_map_alone": 0.8055,
      "said": 0.8327,
      "found": 0.8055
     },
@@ -294,6 +309,7 @@
      "ours": 0.1965,
      "new_map_table": 0.2064,
      "right": 0.7086,
+     "right_map_alone": 0.7103,
      "said": 0.7123,
      "found": 0.7103
     },
@@ -303,6 +319,7 @@
      "ours": 0.2258,
      "new_map_table": 0.2501,
      "right": 0.6121,
+     "right_map_alone": 0.5445,
      "said": 0.5317,
      "found": 0.5445
     },
@@ -312,6 +329,7 @@
      "ours": 0.1927,
      "new_map_table": 0.2112,
      "right": 0.7232,
+     "right_map_alone": 0.7,
      "said": 0.2807,
      "found": 0.3
     },
@@ -321,6 +339,7 @@
      "ours": 0.1822,
      "new_map_table": 0.1944,
      "right": 0.744,
+     "right_map_alone": 0.7395,
      "said": 0.2526,
      "found": 0.2605
     },
@@ -330,6 +349,7 @@
      "ours": 0.2246,
      "new_map_table": 0.2616,
      "right": 0.6254,
+     "right_map_alone": 0.6036,
      "said": 0.3884,
      "found": 0.3964
     }
@@ -341,6 +361,7 @@
      "ours": 0.1753,
      "new_map_table": 0.2388,
      "right": 0.7795,
+     "right_map_alone": 0.5983,
      "said": 0.6833,
      "found": 0.6001
     },
@@ -350,6 +371,7 @@
      "ours": 0.2128,
      "new_map_table": 0.2223,
      "right": 0.6856,
+     "right_map_alone": 0.615,
      "said": 0.5028,
      "found": 0.4361
     },
@@ -359,6 +381,7 @@
      "ours": 0.2339,
      "new_map_table": 0.2418,
      "right": 0.6085,
+     "right_map_alone": 0.541,
      "said": 0.392,
      "found": 0.464
     },
@@ -368,6 +391,7 @@
      "ours": 0.1602,
      "new_map_table": 0.1995,
      "right": 0.7483,
+     "right_map_alone": 0.7466,
      "said": 0.7487,
      "found": 0.7519
     },
@@ -377,6 +401,7 @@
      "ours": 0.2137,
      "new_map_table": 0.2279,
      "right": 0.6712,
+     "right_map_alone": 0.6681,
      "said": 0.5555,
      "found": 0.657
     },
@@ -386,6 +411,7 @@
      "ours": 0.2044,
      "new_map_table": 0.2108,
      "right": 0.629,
+     "right_map_alone": 0.7571,
      "said": 0.4067,
      "found": 0.54
     },
@@ -395,6 +421,7 @@
      "ours": 0.178,
      "new_map_table": 0.2121,
      "right": 0.7667,
+     "right_map_alone": 0.5964,
      "said": 0.3399,
      "found": 0.2856
     },
@@ -404,6 +431,7 @@
      "ours": 0.217,
      "new_map_table": 0.2361,
      "right": 0.6898,
+     "right_map_alone": 0.6023,
      "said": 0.4268,
      "found": 0.3924
     },
@@ -413,6 +441,7 @@
      "ours": 0.1844,
      "new_map_table": 0.1968,
      "right": 0.7594,
+     "right_map_alone": 0.719,
      "said": 0.3938,
      "found": 0.3505
     },
@@ -422,6 +451,7 @@
      "ours": 0.2026,
      "new_map_table": 0.2387,
      "right": 0.6815,
+     "right_map_alone": 0.606,
      "said": 0.3797,
      "found": 0.4252
     },
@@ -431,6 +461,7 @@
      "ours": 0.1894,
      "new_map_table": 0.1901,
      "right": 0.7457,
+     "right_map_alone": 0.7874,
      "said": 0.5692,
      "found": 0.641
     },
@@ -440,6 +471,7 @@
      "ours": 0.1914,
      "new_map_table": 0.2052,
      "right": 0.7256,
+     "right_map_alone": 0.715,
      "said": 0.5436,
      "found": 0.611
     },
@@ -449,6 +481,7 @@
      "ours": 0.1893,
      "new_map_table": 0.2019,
      "right": 0.6899,
+     "right_map_alone": 0.6672,
      "said": 0.4018,
      "found": 0.2279
     },
@@ -458,6 +491,7 @@
      "ours": 0.1616,
      "new_map_table": 0.1992,
      "right": 0.8034,
+     "right_map_alone": 0.7521,
      "said": 0.6436,
      "found": 0.6524
     },
@@ -467,6 +501,7 @@
      "ours": 0.2159,
      "new_map_table": 0.2205,
      "right": 0.7046,
+     "right_map_alone": 0.6484,
      "said": 0.456,
      "found": 0.4109
     },
@@ -476,6 +511,7 @@
      "ours": 0.1568,
      "new_map_table": 0.1842,
      "right": 0.7886,
+     "right_map_alone": 0.7739,
      "said": 0.5075,
      "found": 0.4147
     },
@@ -485,6 +521,7 @@
      "ours": 0.0822,
      "new_map_table": 0.1058,
      "right": 0.9102,
+     "right_map_alone": 0.8899,
      "said": 0.8048,
      "found": 0.7522
     },
@@ -494,6 +531,7 @@
      "ours": 0.2164,
      "new_map_table": 0.2152,
      "right": 0.6184,
+     "right_map_alone": 0.7227,
      "said": 0.506,
      "found": 0.5997
     },
@@ -503,6 +541,7 @@
      "ours": 0.1073,
      "new_map_table": 0.1325,
      "right": 0.8637,
+     "right_map_alone": 0.864,
      "said": 0.7099,
      "found": 0.7325
     },
@@ -512,6 +551,7 @@
      "ours": 0.2283,
      "new_map_table": 0.2471,
      "right": 0.6432,
+     "right_map_alone": 0.6134,
      "said": 0.5637,
      "found": 0.606
     },
@@ -521,6 +561,7 @@
      "ours": 0.1343,
      "new_map_table": 0.1521,
      "right": 0.8227,
+     "right_map_alone": 0.82,
      "said": 0.4076,
      "found": 0.3881
     },
@@ -530,6 +571,7 @@
      "ours": 0.1701,
      "new_map_table": 0.1918,
      "right": 0.7567,
+     "right_map_alone": 0.7452,
      "said": 0.6079,
      "found": 0.631
     },
@@ -539,6 +581,7 @@
      "ours": 0.1873,
      "new_map_table": 0.2125,
      "right": 0.7235,
+     "right_map_alone": 0.6938,
      "said": 0.4741,
      "found": 0.368
     },
@@ -548,6 +591,7 @@
      "ours": 0.2352,
      "new_map_table": 0.2399,
      "right": 0.6354,
+     "right_map_alone": 0.5984,
      "said": 0.4992,
      "found": 0.4954
     },
@@ -557,6 +601,7 @@
      "ours": 0.1961,
      "new_map_table": 0.2177,
      "right": 0.6821,
+     "right_map_alone": 0.6346,
      "said": 0.6454,
      "found": 0.6464
     },
@@ -566,6 +611,7 @@
      "ours": 0.1966,
      "new_map_table": 0.223,
      "right": 0.6845,
+     "right_map_alone": 0.678,
      "said": 0.5987,
      "found": 0.6362
     },
@@ -575,6 +621,7 @@
      "ours": 0.1598,
      "new_map_table": 0.1729,
      "right": 0.7392,
+     "right_map_alone": 0.7544,
      "said": 0.6944,
      "found": 0.7534
     },
@@ -584,6 +631,7 @@
      "ours": 0.1826,
      "new_map_table": 0.2005,
      "right": 0.7393,
+     "right_map_alone": 0.6841,
      "said": 0.5261,
      "found": 0.5101
     },
@@ -593,6 +641,7 @@
      "ours": 0.24,
      "new_map_table": 0.2389,
      "right": 0.6153,
+     "right_map_alone": 0.6214,
      "said": 0.4913,
      "found": 0.4643
     },
@@ -602,6 +651,7 @@
      "ours": 0.1779,
      "new_map_table": 0.2103,
      "right": 0.7674,
+     "right_map_alone": 0.6105,
      "said": 0.3193,
      "found": 0.2156
     },
@@ -611,6 +661,7 @@
      "ours": 0.2105,
      "new_map_table": 0.2251,
      "right": 0.6336,
+     "right_map_alone": 0.6727,
      "said": 0.5003,
      "found": 0.5394
     },
@@ -620,6 +671,7 @@
      "ours": 0.2312,
      "new_map_table": 0.2277,
      "right": 0.6481,
+     "right_map_alone": 0.627,
      "said": 0.5334,
      "found": 0.3986
     },
@@ -629,6 +681,7 @@
      "ours": 0.1755,
      "new_map_table": 0.2185,
      "right": 0.8947,
+     "right_map_alone": 0.4864,
      "said": 0.4696,
      "found": 0.2314
     },
@@ -638,6 +691,7 @@
      "ours": 0.1989,
      "new_map_table": 0.2173,
      "right": 0.6838,
+     "right_map_alone": 0.7138,
      "said": 0.653,
      "found": 0.6791
     },
@@ -647,6 +701,7 @@
      "ours": 0.2008,
      "new_map_table": 0.2323,
      "right": 0.6797,
+     "right_map_alone": 0.6468,
      "said": 0.4249,
      "found": 0.4783
     },
@@ -656,6 +711,7 @@
      "ours": 0.2659,
      "new_map_table": 0.2846,
      "right": 0.5161,
+     "right_map_alone": 0.4502,
      "said": 0.5054,
      "found": 0.4039
     },
@@ -665,6 +721,7 @@
      "ours": 0.2342,
      "new_map_table": 0.2489,
      "right": 0.6267,
+     "right_map_alone": 0.6193,
      "said": 0.5706,
      "found": 0.6179
     },
@@ -674,6 +731,7 @@
      "ours": 0.1879,
      "new_map_table": 0.2082,
      "right": 0.6693,
+     "right_map_alone": 0.6597,
      "said": 0.5596,
      "found": 0.6034
     },
@@ -683,6 +741,7 @@
      "ours": 0.2191,
      "new_map_table": 0.2501,
      "right": 0.656,
+     "right_map_alone": 0.5871,
      "said": 0.4042,
      "found": 0.3834
     },
@@ -692,6 +751,7 @@
      "ours": 0.1605,
      "new_map_table": 0.1956,
      "right": 0.7832,
+     "right_map_alone": 0.6543,
      "said": 0.3023,
      "found": 0.2439
     },
@@ -701,6 +761,7 @@
      "ours": 0.1887,
      "new_map_table": 0.1999,
      "right": 0.7396,
+     "right_map_alone": 0.6841,
      "said": 0.4841,
      "found": 0.449
     },
@@ -710,6 +771,7 @@
      "ours": 0.2221,
      "new_map_table": 0.2263,
      "right": 0.6517,
+     "right_map_alone": 0.6517,
      "said": 0.5737,
      "found": 0.6625
     },
@@ -719,6 +781,7 @@
      "ours": 0.1702,
      "new_map_table": 0.1884,
      "right": 0.7167,
+     "right_map_alone": 0.6805,
      "said": 0.5171,
      "found": 0.4246
     },
@@ -728,6 +791,7 @@
      "ours": 0.2236,
      "new_map_table": 0.2279,
      "right": 0.6742,
+     "right_map_alone": 0.6207,
      "said": 0.5014,
      "found": 0.5048
     },
@@ -737,6 +801,7 @@
      "ours": 0.2017,
      "new_map_table": 0.2259,
      "right": 0.6811,
+     "right_map_alone": 0.6832,
      "said": 0.3473,
      "found": 0.3445
     },
@@ -746,6 +811,7 @@
      "ours": 0.2051,
      "new_map_table": 0.2236,
      "right": 0.711,
+     "right_map_alone": 0.6421,
      "said": 0.5097,
      "found": 0.5906
     }
@@ -841,6 +907,7 @@
      "ours": 0.0945,
      "new_map_table": 0.1295,
      "right": 0.8971,
+     "right_map_alone": 0.8971,
      "said": 0.0551,
      "found": 0.1029
     },
@@ -850,6 +917,7 @@
      "ours": 0.1276,
      "new_map_table": 0.1532,
      "right": 0.8463,
+     "right_map_alone": 0.8311,
      "said": 0.1517,
      "found": 0.1537
     },
@@ -859,6 +927,7 @@
      "ours": 0.1809,
      "new_map_table": 0.1938,
      "right": 0.7641,
+     "right_map_alone": 0.7054,
      "said": 0.2531,
      "found": 0.2359
     },
@@ -868,6 +937,7 @@
      "ours": 0.2127,
      "new_map_table": 0.2425,
      "right": 0.6941,
+     "right_map_alone": 0.5167,
      "said": 0.3511,
      "found": 0.3059
     },
@@ -877,6 +947,7 @@
      "ours": 0.2512,
      "new_map_table": 0.2816,
      "right": 0.5094,
+     "right_map_alone": 0.4528,
      "said": 0.451,
      "found": 0.4906
     },
@@ -886,6 +957,7 @@
      "ours": 0.2448,
      "new_map_table": 0.2739,
      "right": 0.5764,
+     "right_map_alone": 0.5393,
      "said": 0.5502,
      "found": 0.5764
     },
@@ -895,6 +967,7 @@
      "ours": 0.2256,
      "new_map_table": 0.254,
      "right": 0.6491,
+     "right_map_alone": 0.6113,
      "said": 0.652,
      "found": 0.6491
     },
@@ -904,6 +977,7 @@
      "ours": 0.1863,
      "new_map_table": 0.2126,
      "right": 0.7512,
+     "right_map_alone": 0.7314,
      "said": 0.7491,
      "found": 0.7512
     },
@@ -913,6 +987,7 @@
      "ours": 0.1508,
      "new_map_table": 0.1742,
      "right": 0.8137,
+     "right_map_alone": 0.8122,
      "said": 0.8439,
      "found": 0.8137
     },
@@ -922,6 +997,7 @@
      "ours": 0.0821,
      "new_map_table": 0.119,
      "right": 0.9102,
+     "right_map_alone": 0.9102,
      "said": 0.9522,
      "found": 0.9102
     }
@@ -933,6 +1009,7 @@
      "ours": 0.1886,
      "new_map_table": 0.2164,
      "right": 0.7195,
+     "right_map_alone": 0.6675,
      "said": 0.532,
      "found": 0.5416
     },
@@ -942,6 +1019,7 @@
      "ours": 0.1878,
      "new_map_table": 0.2169,
      "right": 0.7185,
+     "right_map_alone": 0.662,
      "said": 0.4993,
      "found": 0.4946
     },
@@ -951,6 +1029,7 @@
      "ours": 0.1905,
      "new_map_table": 0.2172,
      "right": 0.7109,
+     "right_map_alone": 0.6673,
      "said": 0.4943,
      "found": 0.4868
     },
@@ -960,6 +1039,7 @@
      "ours": 0.2051,
      "new_map_table": 0.2151,
      "right": 0.6762,
+     "right_map_alone": 0.6655,
      "said": 0.4943,
      "found": 0.4699
     },
@@ -969,6 +1049,7 @@
      "ours": 0.2157,
      "new_map_table": 0.2294,
      "right": 0.704,
+     "right_map_alone": 0.6194,
      "said": 0.4245,
      "found": 0.3365
     },
@@ -978,6 +1059,7 @@
      "ours": 0.0856,
      "new_map_table": 0.077,
      "right": 0.9247,
+     "right_map_alone": 0.9462,
      "said": 0.7844,
      "found": 0.9355
     }
@@ -989,6 +1071,7 @@
      "ours": 0.1305,
      "new_map_table": 0.1575,
      "right": 0.8035,
+     "right_map_alone": 0.8055,
      "said": 0.8256,
      "found": 0.8055
     },
@@ -998,6 +1081,7 @@
      "ours": 0.1927,
      "new_map_table": 0.2062,
      "right": 0.7115,
+     "right_map_alone": 0.7103,
      "said": 0.7282,
      "found": 0.7103
     },
@@ -1007,6 +1091,7 @@
      "ours": 0.2134,
      "new_map_table": 0.2485,
      "right": 0.6712,
+     "right_map_alone": 0.5445,
      "said": 0.5501,
      "found": 0.5445
     },
@@ -1016,6 +1101,7 @@
      "ours": 0.1818,
      "new_map_table": 0.2107,
      "right": 0.7288,
+     "right_map_alone": 0.7,
      "said": 0.2885,
      "found": 0.3
     },
@@ -1025,6 +1111,7 @@
      "ours": 0.1656,
      "new_map_table": 0.1956,
      "right": 0.7759,
+     "right_map_alone": 0.7395,
      "said": 0.26,
      "found": 0.2605
     },
@@ -1034,6 +1121,7 @@
      "ours": 0.2285,
      "new_map_table": 0.2485,
      "right": 0.619,
+     "right_map_alone": 0.6036,
      "said": 0.3867,
      "found": 0.3964
     }
@@ -1045,6 +1133,7 @@
      "ours": 0.1662,
      "new_map_table": 0.2414,
      "right": 0.7683,
+     "right_map_alone": 0.5983,
      "said": 0.6296,
      "found": 0.6001
     },
@@ -1054,6 +1143,7 @@
      "ours": 0.205,
      "new_map_table": 0.2218,
      "right": 0.7029,
+     "right_map_alone": 0.615,
      "said": 0.4407,
      "found": 0.4361
     },
@@ -1063,6 +1153,7 @@
      "ours": 0.2266,
      "new_map_table": 0.2414,
      "right": 0.6271,
+     "right_map_alone": 0.541,
      "said": 0.4286,
      "found": 0.464
     },
@@ -1072,6 +1163,7 @@
      "ours": 0.1441,
      "new_map_table": 0.1979,
      "right": 0.7625,
+     "right_map_alone": 0.7466,
      "said": 0.7682,
      "found": 0.7519
     },
@@ -1081,6 +1173,7 @@
      "ours": 0.2015,
      "new_map_table": 0.2271,
      "right": 0.6772,
+     "right_map_alone": 0.6681,
      "said": 0.6391,
      "found": 0.657
     },
@@ -1090,6 +1183,7 @@
      "ours": 0.1658,
      "new_map_table": 0.2083,
      "right": 0.7558,
+     "right_map_alone": 0.7571,
      "said": 0.546,
      "found": 0.54
     },
@@ -1099,6 +1193,7 @@
      "ours": 0.1716,
      "new_map_table": 0.2086,
      "right": 0.7575,
+     "right_map_alone": 0.5964,
      "said": 0.2937,
      "found": 0.2856
     },
@@ -1108,6 +1203,7 @@
      "ours": 0.224,
      "new_map_table": 0.2357,
      "right": 0.6464,
+     "right_map_alone": 0.6023,
      "said": 0.4761,
      "found": 0.3924
     },
@@ -1117,6 +1213,7 @@
      "ours": 0.1806,
      "new_map_table": 0.1967,
      "right": 0.7558,
+     "right_map_alone": 0.719,
      "said": 0.3942,
      "found": 0.3505
     },
@@ -1126,6 +1223,7 @@
      "ours": 0.1898,
      "new_map_table": 0.238,
      "right": 0.7002,
+     "right_map_alone": 0.606,
      "said": 0.4268,
      "found": 0.4252
     },
@@ -1135,6 +1233,7 @@
      "ours": 0.1828,
      "new_map_table": 0.1902,
      "right": 0.761,
+     "right_map_alone": 0.7874,
      "said": 0.6552,
      "found": 0.641
     },
@@ -1144,6 +1243,7 @@
      "ours": 0.2042,
      "new_map_table": 0.2053,
      "right": 0.7402,
+     "right_map_alone": 0.715,
      "said": 0.5178,
      "found": 0.611
     },
@@ -1153,6 +1253,7 @@
      "ours": 0.1718,
      "new_map_table": 0.2007,
      "right": 0.7278,
+     "right_map_alone": 0.6672,
      "said": 0.3386,
      "found": 0.2279
     },
@@ -1162,6 +1263,7 @@
      "ours": 0.1505,
      "new_map_table": 0.1993,
      "right": 0.8032,
+     "right_map_alone": 0.7521,
      "said": 0.6339,
      "found": 0.6524
     },
@@ -1171,6 +1273,7 @@
      "ours": 0.1941,
      "new_map_table": 0.2203,
      "right": 0.717,
+     "right_map_alone": 0.6484,
      "said": 0.4072,
      "found": 0.4109
     },
@@ -1180,6 +1283,7 @@
      "ours": 0.1621,
      "new_map_table": 0.1851,
      "right": 0.7886,
+     "right_map_alone": 0.7739,
      "said": 0.5418,
      "found": 0.4147
     },
@@ -1189,6 +1293,7 @@
      "ours": 0.0826,
      "new_map_table": 0.1023,
      "right": 0.9008,
+     "right_map_alone": 0.8899,
      "said": 0.7805,
      "found": 0.7522
     },
@@ -1198,6 +1303,7 @@
      "ours": 0.1996,
      "new_map_table": 0.2136,
      "right": 0.7201,
+     "right_map_alone": 0.7227,
      "said": 0.6027,
      "found": 0.5997
     },
@@ -1207,6 +1313,7 @@
      "ours": 0.1096,
      "new_map_table": 0.1326,
      "right": 0.8637,
+     "right_map_alone": 0.864,
      "said": 0.7244,
      "found": 0.7325
     },
@@ -1216,6 +1323,7 @@
      "ours": 0.2477,
      "new_map_table": 0.2465,
      "right": 0.5076,
+     "right_map_alone": 0.6134,
      "said": 0.5493,
      "found": 0.606
     },
@@ -1225,6 +1333,7 @@
      "ours": 0.1384,
      "new_map_table": 0.1535,
      "right": 0.8227,
+     "right_map_alone": 0.82,
      "said": 0.3916,
      "found": 0.3881
     },
@@ -1234,6 +1343,7 @@
      "ours": 0.1686,
      "new_map_table": 0.1914,
      "right": 0.7663,
+     "right_map_alone": 0.7452,
      "said": 0.6496,
      "found": 0.631
     },
@@ -1243,6 +1353,7 @@
      "ours": 0.1904,
      "new_map_table": 0.214,
      "right": 0.6737,
+     "right_map_alone": 0.6938,
      "said": 0.3837,
      "found": 0.368
     },
@@ -1252,6 +1363,7 @@
      "ours": 0.2424,
      "new_map_table": 0.2399,
      "right": 0.5833,
+     "right_map_alone": 0.5984,
      "said": 0.5153,
      "found": 0.4954
     },
@@ -1261,6 +1373,7 @@
      "ours": 0.1869,
      "new_map_table": 0.2165,
      "right": 0.7085,
+     "right_map_alone": 0.6346,
      "said": 0.6329,
      "found": 0.6464
     },
@@ -1270,6 +1383,7 @@
      "ours": 0.1929,
      "new_map_table": 0.2229,
      "right": 0.6796,
+     "right_map_alone": 0.678,
      "said": 0.6217,
      "found": 0.6362
     },
@@ -1279,6 +1393,7 @@
      "ours": 0.1572,
      "new_map_table": 0.1721,
      "right": 0.7668,
+     "right_map_alone": 0.7544,
      "said": 0.7137,
      "found": 0.7534
     },
@@ -1288,6 +1403,7 @@
      "ours": 0.1833,
      "new_map_table": 0.1996,
      "right": 0.752,
+     "right_map_alone": 0.6841,
      "said": 0.5313,
      "found": 0.5101
     },
@@ -1297,6 +1413,7 @@
      "ours": 0.2296,
      "new_map_table": 0.239,
      "right": 0.649,
+     "right_map_alone": 0.6214,
      "said": 0.511,
      "found": 0.4643
     },
@@ -1306,6 +1423,7 @@
      "ours": 0.1472,
      "new_map_table": 0.2071,
      "right": 0.8038,
+     "right_map_alone": 0.6105,
      "said": 0.2229,
      "found": 0.2156
     },
@@ -1315,6 +1433,7 @@
      "ours": 0.2132,
      "new_map_table": 0.225,
      "right": 0.6843,
+     "right_map_alone": 0.6727,
      "said": 0.5155,
      "found": 0.5394
     },
@@ -1324,6 +1443,7 @@
      "ours": 0.1867,
      "new_map_table": 0.2265,
      "right": 0.7199,
+     "right_map_alone": 0.627,
      "said": 0.4129,
      "found": 0.3986
     },
@@ -1333,6 +1453,7 @@
      "ours": 0.169,
      "new_map_table": 0.2193,
      "right": 0.9008,
+     "right_map_alone": 0.4864,
      "said": 0.4417,
      "found": 0.2314
     },
@@ -1342,6 +1463,7 @@
      "ours": 0.1932,
      "new_map_table": 0.2173,
      "right": 0.7202,
+     "right_map_alone": 0.7138,
      "said": 0.6749,
      "found": 0.6791
     },
@@ -1351,6 +1473,7 @@
      "ours": 0.1936,
      "new_map_table": 0.2326,
      "right": 0.6798,
+     "right_map_alone": 0.6468,
      "said": 0.4662,
      "found": 0.4783
     },
@@ -1360,6 +1483,7 @@
      "ours": 0.2557,
      "new_map_table": 0.2828,
      "right": 0.5527,
+     "right_map_alone": 0.4502,
      "said": 0.4625,
      "found": 0.4039
     },
@@ -1369,6 +1493,7 @@
      "ours": 0.2286,
      "new_map_table": 0.2477,
      "right": 0.6623,
+     "right_map_alone": 0.6193,
      "said": 0.5919,
      "found": 0.6179
     },
@@ -1378,6 +1503,7 @@
      "ours": 0.2074,
      "new_map_table": 0.2092,
      "right": 0.6733,
+     "right_map_alone": 0.6597,
      "said": 0.5792,
      "found": 0.6034
     },
@@ -1387,6 +1513,7 @@
      "ours": 0.2184,
      "new_map_table": 0.25,
      "right": 0.6428,
+     "right_map_alone": 0.5871,
      "said": 0.3773,
      "found": 0.3834
     },
@@ -1396,6 +1523,7 @@
      "ours": 0.1549,
      "new_map_table": 0.1937,
      "right": 0.7779,
+     "right_map_alone": 0.6543,
      "said": 0.2251,
      "found": 0.2439
     },
@@ -1405,6 +1533,7 @@
      "ours": 0.1915,
      "new_map_table": 0.2001,
      "right": 0.7138,
+     "right_map_alone": 0.6841,
      "said": 0.4919,
      "found": 0.449
     },
@@ -1414,6 +1543,7 @@
      "ours": 0.2294,
      "new_map_table": 0.2278,
      "right": 0.6967,
+     "right_map_alone": 0.6517,
      "said": 0.6002,
      "found": 0.6625
     },
@@ -1423,6 +1553,7 @@
      "ours": 0.1524,
      "new_map_table": 0.1874,
      "right": 0.8049,
+     "right_map_alone": 0.6805,
      "said": 0.4251,
      "found": 0.4246
     },
@@ -1432,6 +1563,7 @@
      "ours": 0.2239,
      "new_map_table": 0.2275,
      "right": 0.676,
+     "right_map_alone": 0.6207,
      "said": 0.5032,
      "found": 0.5048
     },
@@ -1441,6 +1573,7 @@
      "ours": 0.2024,
      "new_map_table": 0.222,
      "right": 0.6812,
+     "right_map_alone": 0.6832,
      "said": 0.3839,
      "found": 0.3445
     },
@@ -1450,6 +1583,7 @@
      "ours": 0.1929,
      "new_map_table": 0.2236,
      "right": 0.7038,
+     "right_map_alone": 0.6421,
      "said": 0.578,
      "found": 0.5906
     }

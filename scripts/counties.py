@@ -1,4 +1,4 @@
-"""The 48 counties people know, built from the 153 councils that run county services.
+"""The 47 counties people know (the City of London is with Greater London), built from the 153 councils that run county services.
 
 Several of those councils are single towns with a handful of surveys, so they are joined into the ceremonial county they sit in
 (Lieutenancies Act 1997). One council, Stockton-on-Tees, is split between two; here all of it is in County Durham.

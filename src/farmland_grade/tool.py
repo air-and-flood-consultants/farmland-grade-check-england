@@ -194,7 +194,7 @@ def check(where: str | None = None, hectares=None, boundary=None) -> dict:
     out["how_good"] = _tested(far, home)
     first = []
     if out["already_surveyed"]["share_of_site"] > 0:
-        first.append(f"{pct(out['already_surveyed']['share_of_site'])} of this site already lies in a detailed survey. Use what it found there, not the chance.")
+        first.append(f"{pct(out['already_surveyed']['share_of_site'])} of this site already lies in a detailed survey. For that part use what the survey found, not the chance.")
     if far > 10_000:
         first.append(f"Take care: the nearest other survey is {far / 1000:.0f} km away. Only the two maps speak here, and the chances were less good this far from any survey.")
     elif far > 5_000:
@@ -251,7 +251,7 @@ def county(name: str) -> dict:
     hit = [k for k in known if plain(k) == want]
     if not hit:
         some = [k for k in known if want and want in plain(k)][:4]
-        raise CannotAnswer(f"'{name}' is not one of the 48 counties here." + (f" Did you mean {' or '.join(some)}?" if some else " Use the county, such as Kent or West Yorkshire, not the district. A postcode or a boundary works with 'check'."))
+        raise CannotAnswer(f"'{name}' is not one of the 47 counties here." + (f" Did you mean {' or '.join(some)}?" if some else " Use the county, such as Kent or West Yorkshire, not the district. A postcode or a boundary works with 'check'."))
     rows = [{k: r[k] for k in ("new_map_says", "surveys", "km2_surveyed", "found_3a_or_better", "low", "high")} for r in tables.by_county() if r["county"] == hit[0]]
     out = {"county": hit[0], "table": rows}
     good = tables.how_good()["squares"]["counties_held_back"]
