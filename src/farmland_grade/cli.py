@@ -66,7 +66,7 @@ def _county(r: dict) -> None:
     if "how_good" in r:
         g = r["how_good"]
         print(f"\nTested {g['test']}: {pct(g['right_side_of_3a'])} of land on the right side of the 3a line.")
-        print(f"  Error {g['error']:.3f}, against {g['error_new_map_table']:.3f} for the new map alone. Lower is better; knowing nothing gives 0.250.")
+        print(f"  Error {g['error']:.3f}, against {g['error_new_map_table']:.3f} for the new map alone turned into chances, and {g['error_both_maps_table']:.3f} for both maps without the surveys near by. Lower is better; knowing nothing gives 0.250.")
     print("\nRead this:")
     for w in r["read_this"]:
         print(f"  {w}")

@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -53,14 +54,18 @@ def questions(many: int = 150) -> list[dict]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--show", nargs=2, metavar=("PLACE", "HECTARES"))
+    parser.add_argument("--from", dest="start", metavar="HEADING")
+    ask = parser.parse_args()
     path = ROOT / "docs/index.html"
     page = path.read_text(encoding="utf-8")
     if "window.ready)await" in page:
         raise SystemExit("The page already has a check in it. Run scripts/make_map.py first.")
-    if "--from" in sys.argv:
-        path.write_text(page.replace("</body>", FROM % json.dumps(sys.argv[2]) + "</body>"), encoding="utf-8")
+    if ask.start:
+        path.write_text(page.replace("</body>", FROM % json.dumps(ask.start) + "</body>"), encoding="utf-8")
         return
-    add = SHOW % (json.dumps(sys.argv[3]), json.dumps(sys.argv[2])) if "--show" in sys.argv else JS % json.dumps(questions())
+    add = SHOW % (json.dumps(ask.show[1]), json.dumps(ask.show[0])) if ask.show else JS % json.dumps(questions())
     path.write_text(page.replace("</body>", add + "</body>"), encoding="utf-8")
     print("Open docs/index.html. Then run scripts/make_map.py to take the check out again.")
 

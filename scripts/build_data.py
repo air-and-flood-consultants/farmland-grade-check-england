@@ -5,9 +5,10 @@
 data/maps.npz        both grade maps and the county of each 50 m square, in tiles of 100 km
 data/surveyed.npz    which squares lie in a detailed survey, which one, and the grade it found
 data/surveys.csv.gz  the surveys: year, report, size, share found 3a or better, and the share expected when it was held back
-data/pieces.npz      how much more best land each part of a survey found than the table says
-data/rates.json      the table itself, and how far English farmland is from a survey
-data/by_county.csv   where the new map says a grade, how often a survey found 3a or better, by county
+data/pieces.npz      how much more best land each part of a survey found than the model's table says
+data/rates.json      the model's table, and how far English farmland is from a survey
+data/both_maps.csv   where the two maps say a pair of grades, what share surveys found to be 3a or better
+data/by_county.csv   where the new map says a grade, what share surveys found to be 3a or better, by county
 data/km.npz          the chance for the farmland in each 1 km square, for the page
 data/postcodes.npz   every postcode in use in England, to the nearest 100 m
 """
@@ -55,8 +56,12 @@ def maps(raw: Path) -> None:
     print(f"maps.npz {(DATA / 'maps.npz').stat().st_size / 1e6:.1f} MB, {len(out)} tiles", flush=True)
 
 
-def surveyed(raw: Path, d: pd.DataFrame) -> list[str]:
-    """Everything a survey looked at, land that is not farmland (7) too. Land marked 'not surveyed' is left out."""
+def surveyed(raw: Path, full: pd.DataFrame) -> None:
+    """Everything a survey looked at, land that is not farmland (7) too. Land marked 'not surveyed' is left out.
+
+    ``found`` and ``hectares`` count every square that the new map grades too, which is what the chance is about. ``found_all`` and
+    ``hectares_all`` count all the farmland of the survey. ``expected`` is worked out with the survey held back.
+    """
     s = surveys(raw)
     names = sorted(s.survey.unique())
     number = {k: i for i, k in enumerate(names)}
@@ -66,7 +71,12 @@ def surveyed(raw: Path, d: pd.DataFrame) -> list[str]:
     np.savez_compressed(DATA / "surveyed.npz", step=np.diff(at, prepend=0).astype(np.uint32), survey=which[row, col], grade=grade[row, col])
     link = s.drop_duplicates("survey").set_index("survey")
     year = link.year.where(link.year.between(1988, 1999))
-    shares = d.assign(w=1.0).groupby("survey").agg(expected=("p", "mean"), found=("best", "mean"), hectares=("squares", lambda x: x.iloc[0] / 4), e=("e", "mean"), n=("n", "mean"), county=("county", "first"))
+    shares = full.groupby("survey").agg(expected=("p", "first"), found=("best", "mean"), hectares=("best", "size"), e=("e", "mean"), n=("n", "mean"), county=("county", "first"))
+    shares["hectares"] /= 4
+    farm = grade[row, col] <= 6
+    many = np.bincount(which[row, col][farm], minlength=len(names))
+    good = np.bincount(which[row, col][farm], grade[row, col][farm] <= 3, len(names))
+    every = pd.DataFrame({"found_all": good / np.where(many, many, np.nan), "hectares_all": many / 4}, index=names)
     out = pd.DataFrame({"survey": names}).set_index("survey")
     out["year"] = year.reindex(names).astype("Int64")
     out["report"] = link.published_.fillna("").str.strip().str.extract(r"^https?://publications\.naturalengland\.org\.uk/publication/(\d+)")[0].fillna("").reindex(names)
@@ -74,13 +84,33 @@ def surveyed(raw: Path, d: pd.DataFrame) -> list[str]:
     print("report links not read:", sorted(set(lost) - {""})[:5])
     odd = out.report[~out.report.str.fullmatch(r"\d*")]
     assert odd.empty, odd.unique()[:5]
-    out = out.join(shares)
-    for k, places in (("expected", 4), ("found", 4), ("hectares", 2), ("e", 0), ("n", 0)):
+    out = out.join(shares).join(every)
+    for k, places in (("expected", 4), ("found", 4), ("hectares", 2), ("found_all", 4), ("hectares_all", 2), ("e", 0), ("n", 0)):
         out[k] = out[k].round(places)
     out[["e", "n"]] = out[["e", "n"]].astype("Int64")
     out.to_csv(DATA / "surveys.csv.gz", compression={"method": "gzip", "mtime": 0})
     print(f"{len(out):,} surveys, {out.found.notna().sum():,} with land that both grade; no report link {(out.report == '').sum()}; no year {out.year.isna().sum()}", flush=True)
-    return names
+    a, b = out.found, out.found_all
+    print(f"found on the land that both grade against on all its farmland: more than 5 points apart in {((a - b).abs() > .05).sum()} surveys", flush=True)
+
+
+def tally(y: pd.DataFrame, rng) -> dict:
+    """What the surveys found on these squares, all of them counted, with a range from drawing the surveys again."""
+    s = y.groupby("survey").best.agg(["sum", "size"]).to_numpy(float)
+    row = {"surveys": len(s), "km2_surveyed": round(len(y) / 400, 1), "found_3a_or_better": "", "low": "", "high": ""}
+    if len(s) < FEWEST:
+        return row | {"read_this": f"Fewer than {FEWEST} surveys, so no share is given."}
+    pick = rng.integers(0, len(s), (2_000, len(s))) if len(s) < 1_000 else rng.integers(0, len(s), (500, len(s)))
+    share = s[pick, 0].sum(1) / s[pick, 1].sum(1)
+    return row | {"found_3a_or_better": round(s[:, 0].sum() / s[:, 1].sum(), 3), "low": round(np.quantile(share, 0.025), 3), "high": round(np.quantile(share, 0.975), 3),
+                  "read_this": "Share of surveyed land, 1988 to 1999. Surveys were made where development was proposed. Not the grade of any field."}
+
+
+def both_maps(raw: Path) -> None:
+    f, rng = m.everything(raw), np.random.default_rng(m.SEED)
+    t = pd.DataFrame([{"new_map_says": NAMES[a], "old_map_says": "no grade" if b == 7 else str(b), **tally(f[(f.says == a) & (f.old == b)], rng)} for a in range(1, 7) for b in (1, 2, 3, 4, 5, 7)])
+    t.to_csv(DATA / "both_maps.csv", index=False)
+    print(t.drop(columns="read_this").to_string(), flush=True)
 
 
 def by_county(raw: Path) -> None:
@@ -90,20 +120,15 @@ def by_county(raw: Path) -> None:
     rng, rows = np.random.default_rng(m.SEED), []
     for place, x in [("England", f), *sorted(f.groupby("county"))]:
         for label, y in [("any", x), *((NAMES[k], x[x.says == k]) for k in range(1, 7))]:
-            s = y.groupby("survey").best.agg(["sum", "size"]).to_numpy(float)
-            row = {"county": place, "new_map_says": label, "surveys": len(s), "km2_surveyed": round(len(y) / 400, 1), "found_3a_or_better": "", "low": "", "high": ""}
-            if len(s) >= FEWEST:
-                pick = rng.integers(0, len(s), (2_000, len(s))) if len(s) < 1_000 else rng.integers(0, len(s), (500, len(s)))
-                share = s[pick, 0].sum(1) / s[pick, 1].sum(1)
-                row |= {"found_3a_or_better": round(s[:, 0].sum() / s[:, 1].sum(), 3), "low": round(np.quantile(share, 0.025), 3), "high": round(np.quantile(share, 0.975), 3)}
-            rows.append(row | {"read_this": "Share of surveyed land, 1988 to 1999. Surveys were made where development was proposed. Not the grade of any field." if len(s) >= FEWEST else f"Fewer than {FEWEST} surveys, so no share is given."})
+            rows.append({"county": place, "new_map_says": label, **tally(y, rng)})
     t = pd.DataFrame(rows)
     t.to_csv(DATA / "by_county.csv", index=False)
     print(t[t.county == "England"].drop(columns="read_this").to_string())
     print(f"county and grade pairs with a share: {(t.found_3a_or_better != '').sum()} of {len(t)}", flush=True)
 
 
-def rates(raw: Path, d: pd.DataFrame) -> None:
+def rates(raw: Path, d: pd.DataFrame, full: pd.DataFrame) -> None:
+    """The model's own table, with thin pairs of grades pulled towards the new map's grade. What surveys found is in both_maps.csv."""
     rate = m.rates(d, m.BOTH)
     middle, more, weight, survey = m.pieces(d, m.look(rate, d, m.BOTH))
     names = sorted(surveys(raw).survey.unique())
@@ -114,10 +139,9 @@ def rates(raw: Path, d: pd.DataFrame) -> None:
     says = new[row, col]
     farm = (says >= 1) & (says <= 6)
     at = np.column_stack([WEST + col[farm] * SIDE + 25, SOUTH + row[farm] * SIDE + 25]).astype(float)
-    far = m.cKDTree(d[["e", "n"]].to_numpy(float)).query(at)[0]
-    pair = d.groupby(["says", "old"]).agg(surveys=("survey", "nunique"), km2=("area", lambda x: round(float(x.sum()) / 400, 1)))
-    out = {"rates": np.round(rate[:6], 4).tolist(), "pairs": [{"new": int(a), "old": int(b), "surveys": int(r.surveys), "km2": float(r.km2), "chance": round(float(rate[a - 1, b - 1]), 3)} for (a, b), r in pair.iterrows()], "farmland_to_survey_km": {"middle": round(float(np.median(far)) / 1000, 1), "over_2": round(float((far > 2_000).mean()), 3), "over_5": round(float((far > 5_000).mean()), 3), "over_10": round(float((far > 10_000).mean()), 3)},
-           "farmland_surveyed_both_grade": round(d.area.sum() / (new[:] < 7).sum(where=new[:] > 0), 4), "counties": county_grid(raw)[0]}
+    far = m.cKDTree(full[["e", "n"]].to_numpy(float)).query(at)[0]
+    out = {"rates": np.round(rate[:6], 4).tolist(), "farmland_to_survey_km": {"middle": round(float(np.median(far)) / 1000, 1), "over_2": round(float((far > 2_000).mean()), 3), "over_5": round(float((far > 5_000).mean()), 3), "over_10": round(float((far > 10_000).mean()), 3)},
+           "farmland_surveyed_both_grade": round(len(full) / (new[:] < 7).sum(where=new[:] > 0), 4), "counties": county_grid(raw)[0]}
     (DATA / "rates.json").write_text(json.dumps(out, indent=1) + "\n")
     print(pd.DataFrame(rate).round(2)); print(out["farmland_to_survey_km"], out["farmland_surveyed_both_grade"], flush=True)
 
@@ -181,18 +205,17 @@ def postcodes(raw: Path) -> None:
     print(f"{len(d):,} postcodes", flush=True)
 
 
-STEPS = {"maps": lambda raw: maps(raw), "postcodes": postcodes, "counties": by_county}
+STEPS = {"maps": lambda raw: maps(raw), "postcodes": postcodes, "counties": by_county, "both_maps": both_maps}
 
 
 def survey_tables(raw: Path) -> None:
-    d = m.load(raw)
-    d["p"] = np.nan
-    p = np.full(len(d), np.nan)
-    for _, test, train in m.folds(d, "survey"):
-        p[test] = m.chance(d, test, train)
-    d["p"] = p
-    surveyed(raw, d)
-    rates(raw, d)
+    full = m.everything(raw)
+    d = m.load(full)
+    share = pd.concat([m.expected(d, full, test, train) for _, test, train in m.folds(d, full, "survey")])
+    full["p"] = full.code.map(share)
+    assert full.p.notna().all()
+    surveyed(raw, full)
+    rates(raw, d, full)
 
 
 STEPS["surveys"] = survey_tables

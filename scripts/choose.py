@@ -25,9 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run(job):
     raw, kind = job
-    d = m.load(raw)
+    full = m.everything(raw)
+    d = m.load(full)
     out = np.zeros((len(TRY) + 1, len(d)))
-    for g, test, train in m.folds(d, kind):
+    for g, test, train in m.folds(d, full, kind):
         t, p = d.iloc[train], d.iloc[test]
         out[-1, test] = m.chance(d, test, train, "says", reach=None)
         xy = p[["e", "n"]].to_numpy(float)

@@ -119,10 +119,10 @@ def _tested(far: float, county: str) -> dict:
     band = next(b for b, top in (("0-1", 1), ("1-2", 2), ("2-5", 5), ("5-10", 10), ("10-20", 20), ("20+", 1e9)) if far / 1000 <= top)
     good = tables.how_good()["squares"][name]
     b, c, plain = good["by_distance_km"][band], good["by_county"].get(county), tables.how_good()["sites"][name]
-    out = {"test": "with other surveys near by" if far <= 5_000 else "with no survey for at least 5 km", "distance_km": band, "right_side_of_3a": b["right"], "surveys": b["surveys"], "error": b["ours"], "error_new_map_table": b["new_map_table"],
+    out = {"test": "with other surveys near by" if far <= 5_000 else "with no survey for at least 5 km", "distance_km": band, "right_side_of_3a": b["right"], "surveys": b["surveys"], "error": b["ours"], "error_new_map_table": b["new_map_table"], "error_both_maps_table": b["both_maps_table"],
            "range_held": plain["ours"]["range_held"], "sites": plain["sites"]}
     if c:
-        out["county"] = {"name": county, "surveys": c["surveys"], "right_side_of_3a": c["right"], "error": c["ours"], "error_new_map_table": c["new_map_table"]}
+        out["county"] = {"name": county, "surveys": c["surveys"], "right_side_of_3a": c["right"], "error": c["ours"], "error_new_map_table": c["new_map_table"], "error_both_maps_table": c["both_maps_table"]}
     return out
 
 
@@ -257,6 +257,6 @@ def county(name: str) -> dict:
     good = tables.how_good()["squares"]["counties_held_back"]
     c = good["by_county"].get(hit[0])
     if c:
-        out["how_good"] = {"test": "with every survey in the county and within 5 km left out", "surveys": c["surveys"], "right_side_of_3a": c["right"], "error": c["ours"], "error_new_map_table": c["new_map_table"]}
+        out["how_good"] = {"test": "with every survey in the county and within 5 km left out", "surveys": c["surveys"], "right_side_of_3a": c["right"], "error": c["ours"], "error_new_map_table": c["new_map_table"], "error_both_maps_table": c["both_maps_table"]}
     out["read_this"] = ["These are shares of surveyed land, with a range from drawing the surveys again. They are not the grade of any field.", "No share is given for fewer than 10 surveys.", WHERE_FROM]
     return out

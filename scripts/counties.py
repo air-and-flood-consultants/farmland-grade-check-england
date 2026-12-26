@@ -56,3 +56,18 @@ _GROUPS = {
 }
 
 COUNTY = {council: county for county, councils in _GROUPS.items() for council in councils.split("|")}
+
+_REGIONS = {
+    "North East": "County Durham|Northumberland|Tyne and Wear",
+    "North West": "Cheshire|Cumbria|Greater Manchester|Lancashire|Merseyside",
+    "Yorkshire": "East Riding of Yorkshire|North Yorkshire|South Yorkshire|West Yorkshire",
+    "East Midlands": "Derbyshire|Leicestershire|Lincolnshire|Northamptonshire|Nottinghamshire|Rutland",
+    "West Midlands": "Herefordshire|Shropshire|Staffordshire|Warwickshire|West Midlands|Worcestershire",
+    "East of England": "Bedfordshire|Cambridgeshire|Essex|Hertfordshire|Norfolk|Suffolk",
+    "London and South East": "Berkshire|Buckinghamshire|East Sussex|Greater London|Hampshire|Isle of Wight|Kent|Oxfordshire|Surrey|West Sussex",
+    "South West": "Bristol|Cornwall|Devon|Dorset|Gloucestershire|Somerset|Wiltshire",
+}
+
+REGION = {county: region for region, counties in _REGIONS.items() for county in counties.split("|")}
+"""Whole counties, so all of Lincolnshire is in the East Midlands. Close to the official regions, not the same."""
+assert set(REGION) == set(_GROUPS)

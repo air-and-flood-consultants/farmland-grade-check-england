@@ -8,9 +8,10 @@
 Planning in England asks how good the farmland on a site is. Grades 1, 2 and 3a count as "best and most versatile". Few fields have an open
 survey, so people argue from a map.
 
-- **Developers have the problem.** One [solar farm in Derbyshire](https://assets.publishing.service.gov.uk/media/66012fd0f1d3a065f132ac6e/8_Lullington_Solar_Park_Ltd_v_Secretary_of_State_for_Levelling_Up__Housing_and_Communities__2024__EWHC_295__Admin_.pdf)
-  was planned with a map, made by consultants, that showed the site as grade 3b apart from small slivers. The developer's own survey then found best farmland on
-  48% of it. No other site had been surveyed, because of cost and practicality. The planning inspector called that "a significant omission", and the High Court let the refusal stand.
+- **Developers have the problem.** For one [solar farm in Derbyshire](https://assets.publishing.service.gov.uk/media/66012fd0f1d3a065f132ac6e/8_Lullington_Solar_Park_Ltd_v_Secretary_of_State_for_Levelling_Up__Housing_and_Communities__2024__EWHC_295__Admin_.pdf)
+  the developer surveyed its own site, and nearly half of it was best farmland. It surveyed nowhere else, because of cost and practicality, and assumed that other grade 3 land
+  near by was much the same. The planning inspector accepted that the whole area could not be surveyed, but called the lack of any other survey work "a significant omission".
+  Permission was refused, and a challenge in the High Court failed in 2024.
 - **Councils have it too.** [North Somerset's paper of May 2026](https://n-somerset.gov.uk/sites/default/files/2026-05/best%20and%20most%20versatile%20agricultural%20land%20topic%20paper%20update%20-%20May%202026.pdf)
   uses Defra's new map to say which proposed housing sites are not best farmland. It adds that this is a guide only, and that detailed surveys may replace it.
 
@@ -36,12 +37,14 @@ Share of surveyed land that turned out to be grade 3a or better, in England:
 | 4 | 25% | 19% to 30% | 586 |
 | 5 | 40% | 30% to 51% | 329 |
 
-- **"The map says 3b" does not settle it.** The new map puts 727 surveyed sites wholly below 3a. On 26% of them the survey found best farmland on
-  half of the site or more. On 50% it found next to none (under a tenth).
-- **"The map says 3a or better" does not settle it either.** It puts 1,548 surveyed sites wholly at 3a or better. On 15% of them the survey found next to none.
-- **It differs by county.** Where the map says 3a, surveys found best farmland on 82% of the land in Cornwall and 25% in County Durham. Where it says 3b, they found it on 44% of the land in Somerset (range 25% to 60%). The page and
+- **"The map says 3b" does not settle it.** The new map puts 713 surveyed sites wholly below 3a. On 26% of them the survey found best farmland on
+  half of the site or more. On 51% it found next to none (under a tenth).
+- **"The map says 3a or better" does not settle it either.** It puts 1,497 surveyed sites wholly at 3a or better. On 15% of them the survey found next to none.
+- **It differs by county.** Where the map says 3a, surveys found best farmland on 82% of the land in Cornwall and 25% in County Durham. Where it says 3b, they found it on 44% of the land in Somerset (range 25% to 60%).
+  On all surveyed land, whatever the map says, it is 54% in Cornwall, 28% in County Durham and 50% in England. The page and
   the tool give the table for each of 47 counties, and say "too few" where there are fewer than 10 surveys.
-- **The 1970s map still helps.** Where the new map says 3a and the old map says 2, surveys found best farmland on 74% of the land. Where the old map says 4, on 36%.
+- **The 1970s map still helps.** Where the new map says 3a and the old map says 2, surveys found best farmland on 74% of the land (range 71% to 78%).
+  Where the old map says 4, on 34% (range 29% to 40%). The page has the whole table.
 - Grade 5 looks odd. Little of it was surveyed (11 km²), nearly all near proposed development. Do not read much into it.
 
 ## How good is it?
@@ -54,19 +57,31 @@ We held surveys back, worked out the chances without them, and compared. The err
 | Believe the new map as it stands | 0.335 | 66% | 0.335 | 66% |
 | New map, turned into chances | 0.218 | 66% | 0.217 | 66% |
 | Old map, turned into chances | 0.221 | 65% | 0.220 | 65% |
-| Surveys near by, no map | 0.238 | 58% | 0.219 | 65% |
+| Surveys near by, no map | 0.238 | 58% | 0.220 | 64% |
 | Old map and surveys near by | 0.213 | 66% | 0.201 | 69% |
 | Both maps, turned into chances | 0.205 | 67% | 0.204 | 68% |
 | **This tool: both maps and surveys near by** | **0.199** | **69%** | **0.190** | **71%** |
 
-- **The gain is real but modest.** The simple method to beat is the new map turned into chances. With other surveys near by, the error is 12% lower (range 11% to 14%).
-  With the whole county held back it is 8% lower (range 6% to 11%). We had set a tenth as the least worth having, so **it falls short in places without surveys.**
+**Much of the gain comes from simply reading the two maps together**, which anyone can do with the table on the page: about two thirds of it where a whole county is held back,
+and about half where other surveys are near by. The rest comes from the surveys near by, which are this tool's own addition. This is how much lower the tool's error is than that
+of each simple method, with ranges. A figure below nought means that the tool did worse.
+
+| The tool's error is lower than for | Whole county held back | Other surveys near by |
+|---|---|---|
+| Both maps, turned into chances (the strongest simple method) | 2.9% (0.9% to 4.9%) | 6.7% (4.9% to 8.3%) |
+| The same, every survey counted once whatever its size | 0.6% (-0.8% to 2.1%) | 4.9% (4.1% to 5.9%) |
+| New map alone, turned into chances | 8.4% (6.2% to 10.6%) | 12.3% (10.4% to 14.0%) |
+| The same, every survey counted once whatever its size | 5.7% (3.7% to 7.7%) | 10.0% (8.8% to 11.1%) |
+
+- **The surveys near by help a little where there are some, and hardly at all where there are none.** We had set a tenth as the least worth having. Over both maps
+  they do not reach it in either test. With a county held back and every survey counted once, the gain cannot be told from nothing.
+- **It differs by region.** With other surveys near by, they lower the error most in the North East (15.6%) and the South West (10.6%). In the other regions it is 1.0% to 6.7%.
 - **It does not win everywhere.** With the county held back, the new map alone was on the right side more often in 9 of 41 counties. The largest gaps were in
   Cornwall (76% against 63%) and Hampshire (72% against 62%).
 - **For this one question the new map is not clearly better than the old one.** Turned into chances, its error is 1.4% lower, with a range from 1.7% higher
   to 5.0% lower. Only the new map tries to split grade 3 into 3a and 3b.
-- **Machine learning is not used.** It gained very little: 0.197 against 0.199 with counties held back.
-- **For whole sites**, the 8 in 10 range held what the survey found on 91% of 3,929 sites, so it is a little wide. It is often very wide, because
+- **Machine learning is not used.** It gained very little: 0.197 against 0.200 with counties held back, four at a time.
+- **For whole sites**, the 8 in 10 range held what the survey found on 90% of 3,929 sites, so it is a little wide. It is often very wide, because
   many sites turn out to be nearly all best farmland or nearly none.
 
 ## Use it

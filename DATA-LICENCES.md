@@ -14,7 +14,7 @@ commercial use with attribution. None needs an account or a key. All were downlo
 Attribution to keep if you use the tables again:
 
 > © Department for Environment, Food & Rural Affairs copyright and/or database right 2024. All rights reserved. © Natural England copyright. Contains Ordnance Survey
-> data © Crown copyright and database right 2026. Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains Royal Mail
+> data © Crown copyright and database right 2026. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains Royal Mail
 > data © Royal Mail copyright and database right 2026.
 
 The demo page draws its background from OpenStreetMap tiles, © OpenStreetMap contributors. No OpenStreetMap data is in the tables or the results.

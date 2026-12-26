@@ -38,13 +38,14 @@ def features(raw: Path, d) -> np.ndarray:
 
 def run(job):
     raw, kind = job
-    d = m.load(raw)
+    full = m.everything(raw)
+    d = m.load(full)
     x, best, area = features(raw, d), d.best.to_numpy(), d.area.to_numpy()
     few = np.random.default_rng(m.SEED).random(len(d)) < 0.35
     p = {k: np.full(len(d), np.nan) for k in ("ours", "trees", "trees_with_position", "trees_and_surveys")}
     group, gap = (d.county.map(m.tenths(d.county.unique(), many=12)), m.COUNTY_GAP) if kind == "county" else (d.survey.map(m.tenths(d.survey.unique())), m.SURVEY_GAP)
     for g in sorted(group.unique()):
-        test, train = m.split(d, (group == g).to_numpy(), gap)
+        test, train = m.split(d, full, (group == g).to_numpy(), gap)
         p["ours"][test] = m.chance(d, test, train)
         fit = train[few[train]]
         for name, use in (("trees", x[:, :-2]), ("trees_with_position", x)):

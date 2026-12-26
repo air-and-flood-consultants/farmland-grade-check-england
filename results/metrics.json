@@ -76,8 +76,8 @@
     "one_number": {
      "brier": 0.2511,
      "brier_survey": 0.2507,
-     "right": 0.4374,
-     "right_survey": 0.4585
+     "right": 0.4354,
+     "right_survey": 0.4555
     },
     "new_map_table": {
      "brier": 0.2178,
@@ -98,28 +98,28 @@
      "right_survey": 0.6603
     },
     "surveys_only": {
-     "brier": 0.2378,
-     "brier_survey": 0.2442,
-     "right": 0.5835,
-     "right_survey": 0.5611
+     "brier": 0.238,
+     "brier_survey": 0.2444,
+     "right": 0.5826,
+     "right_survey": 0.5597
     },
     "new_map_and_surveys": {
-     "brier": 0.2103,
+     "brier": 0.2105,
      "brier_survey": 0.219,
-     "right": 0.6811,
-     "right_survey": 0.6696
+     "right": 0.6808,
+     "right_survey": 0.669
     },
     "old_map_and_surveys": {
-     "brier": 0.2133,
-     "brier_survey": 0.2236,
-     "right": 0.6575,
-     "right_survey": 0.6286
+     "brier": 0.2134,
+     "brier_survey": 0.2237,
+     "right": 0.6573,
+     "right_survey": 0.6282
     },
     "ours": {
-     "brier": 0.1993,
+     "brier": 0.1994,
      "brier_survey": 0.2088,
-     "right": 0.6926,
-     "right_survey": 0.673
+     "right": 0.6925,
+     "right_survey": 0.6726
     },
     "believe_the_map": {
      "brier": 0.3351,
@@ -129,167 +129,273 @@
     }
    },
    "gain_over_new_map_table": {
-    "gain": 0.0849,
+    "gain": 0.0844,
     "low": 0.0623,
-    "high": 0.1063
+    "high": 0.1057
    },
-   "gain_over_old_map_and_surveys": {
-    "gain": 0.0655,
-    "low": 0.0414,
-    "high": 0.0887
+   "gain_over_new_map_table_each_survey_once": {
+    "gain": 0.0572,
+    "low": 0.0373,
+    "high": 0.0765
    },
    "gain_over_both_maps_table": {
-    "gain": 0.0298,
-    "low": 0.01,
-    "high": 0.0489
+    "gain": 0.0293,
+    "low": 0.0093,
+    "high": 0.0485
+   },
+   "gain_over_both_maps_table_each_survey_once": {
+    "gain": 0.006,
+    "low": -0.0076,
+    "high": 0.0213
+   },
+   "gain_over_old_map_and_surveys": {
+    "gain": 0.0654,
+    "low": 0.0413,
+    "high": 0.0887
    },
    "gain_of_new_over_old_map_table": {
     "gain": 0.0141,
     "low": -0.0168,
-    "high": 0.0497
+    "high": 0.0498
+   },
+   "by_region": {
+    "East Midlands": {
+     "surveys": 305,
+     "both_maps_table": 0.2164,
+     "ours": 0.2158,
+     "gain": {
+      "gain": 0.0027,
+      "low": -0.0082,
+      "high": 0.013
+     }
+    },
+    "East of England": {
+     "surveys": 327,
+     "both_maps_table": 0.1821,
+     "ours": 0.1731,
+     "gain": {
+      "gain": 0.0492,
+      "low": 0.0235,
+      "high": 0.0781
+     }
+    },
+    "London and South East": {
+     "surveys": 1194,
+     "both_maps_table": 0.2034,
+     "ours": 0.2057,
+     "gain": {
+      "gain": -0.0114,
+      "low": -0.0308,
+      "high": 0.0063
+     }
+    },
+    "North East": {
+     "surveys": 318,
+     "both_maps_table": 0.1905,
+     "ours": 0.1742,
+     "gain": {
+      "gain": 0.0855,
+      "low": 0.044,
+      "high": 0.1271
+     }
+    },
+    "North West": {
+     "surveys": 259,
+     "both_maps_table": 0.1889,
+     "ours": 0.1846,
+     "gain": {
+      "gain": 0.0227,
+      "low": 0.0009,
+      "high": 0.0458
+     }
+    },
+    "South West": {
+     "surveys": 624,
+     "both_maps_table": 0.2153,
+     "ours": 0.2048,
+     "gain": {
+      "gain": 0.0489,
+      "low": 0.0124,
+      "high": 0.0848
+     }
+    },
+    "West Midlands": {
+     "surveys": 382,
+     "both_maps_table": 0.2115,
+     "ours": 0.2037,
+     "gain": {
+      "gain": 0.0369,
+      "low": 0.0222,
+      "high": 0.0517
+     }
+    },
+    "Yorkshire": {
+     "surveys": 702,
+     "both_maps_table": 0.2071,
+     "ours": 0.2027,
+     "gain": {
+      "gain": 0.0214,
+      "low": 0.0027,
+      "high": 0.0456
+     }
+    }
    },
    "calibration": {
     "0": {
-     "surveys": 189,
-     "km2": 60.5,
-     "ours": 0.0943,
-     "new_map_table": 0.1293,
-     "right": 0.8976,
-     "right_map_alone": 0.8976,
-     "said": 0.0501,
-     "found": 0.1024
+     "surveys": 188,
+     "km2": 58.8,
+     "ours": 0.0962,
+     "new_map_table": 0.1306,
+     "both_maps_table": 0.1074,
+     "right": 0.8952,
+     "right_map_alone": 0.8952,
+     "said": 0.0534,
+     "found": 0.1048
     },
     "1": {
-     "surveys": 685,
-     "km2": 155.9,
-     "ours": 0.1632,
-     "new_map_table": 0.17,
-     "right": 0.7963,
-     "right_map_alone": 0.7953,
+     "surveys": 686,
+     "km2": 158.1,
+     "ours": 0.1633,
+     "new_map_table": 0.1695,
+     "both_maps_table": 0.1623,
+     "right": 0.7961,
+     "right_map_alone": 0.7978,
      "said": 0.1594,
-     "found": 0.2037
+     "found": 0.2039
     },
     "2": {
-     "surveys": 1375,
-     "km2": 320.1,
-     "ours": 0.1933,
-     "new_map_table": 0.2021,
-     "right": 0.7359,
-     "right_map_alone": 0.7053,
-     "said": 0.2579,
-     "found": 0.2641
+     "surveys": 1374,
+     "km2": 316.5,
+     "ours": 0.1932,
+     "new_map_table": 0.202,
+     "both_maps_table": 0.2001,
+     "right": 0.7357,
+     "right_map_alone": 0.7062,
+     "said": 0.2582,
+     "found": 0.2643
     },
     "3": {
-     "surveys": 1050,
-     "km2": 228.5,
+     "surveys": 1054,
+     "km2": 233.7,
      "ours": 0.2168,
-     "new_map_table": 0.2343,
-     "right": 0.679,
-     "right_map_alone": 0.5787,
-     "said": 0.3475,
-     "found": 0.321
+     "new_map_table": 0.2339,
+     "both_maps_table": 0.2292,
+     "right": 0.6778,
+     "right_map_alone": 0.58,
+     "said": 0.3476,
+     "found": 0.3222
     },
     "4": {
-     "surveys": 1449,
-     "km2": 290.3,
-     "ours": 0.2475,
-     "new_map_table": 0.264,
-     "right": 0.5118,
-     "right_map_alone": 0.491,
-     "said": 0.4562,
-     "found": 0.4882
+     "surveys": 1441,
+     "km2": 286.5,
+     "ours": 0.2473,
+     "new_map_table": 0.2643,
+     "both_maps_table": 0.2556,
+     "right": 0.5132,
+     "right_map_alone": 0.4895,
+     "said": 0.4566,
+     "found": 0.4868
     },
     "5": {
-     "surveys": 1324,
-     "km2": 239.3,
-     "ours": 0.2456,
-     "new_map_table": 0.2727,
-     "right": 0.5771,
-     "right_map_alone": 0.5361,
-     "said": 0.5455,
-     "found": 0.5771
+     "surveys": 1328,
+     "km2": 238.2,
+     "ours": 0.2453,
+     "new_map_table": 0.2704,
+     "both_maps_table": 0.2552,
+     "right": 0.5787,
+     "right_map_alone": 0.5375,
+     "said": 0.5448,
+     "found": 0.5787
     },
     "6": {
-     "surveys": 1385,
-     "km2": 255.4,
-     "ours": 0.227,
-     "new_map_table": 0.2449,
-     "right": 0.649,
-     "right_map_alone": 0.6278,
-     "said": 0.6487,
-     "found": 0.649
+     "surveys": 1391,
+     "km2": 261.6,
+     "ours": 0.2269,
+     "new_map_table": 0.2459,
+     "both_maps_table": 0.2302,
+     "right": 0.6483,
+     "right_map_alone": 0.6276,
+     "said": 0.6485,
+     "found": 0.6483
     },
     "7": {
-     "surveys": 1191,
-     "km2": 231.8,
-     "ours": 0.191,
-     "new_map_table": 0.2107,
-     "right": 0.7415,
-     "right_map_alone": 0.736,
-     "said": 0.7533,
-     "found": 0.7415
+     "surveys": 1187,
+     "km2": 229.7,
+     "ours": 0.1913,
+     "new_map_table": 0.2114,
+     "both_maps_table": 0.1912,
+     "right": 0.7406,
+     "right_map_alone": 0.7351,
+     "said": 0.754,
+     "found": 0.7406
     },
     "8": {
-     "surveys": 747,
-     "km2": 149.0,
-     "ours": 0.1295,
-     "new_map_table": 0.1586,
-     "right": 0.8456,
-     "right_map_alone": 0.8456,
+     "surveys": 744,
+     "km2": 148.3,
+     "ours": 0.1292,
+     "new_map_table": 0.1582,
+     "both_maps_table": 0.134,
+     "right": 0.8461,
+     "right_map_alone": 0.8461,
      "said": 0.8489,
-     "found": 0.8456
+     "found": 0.8461
     },
     "9": {
-     "surveys": 249,
-     "km2": 75.7,
-     "ours": 0.0681,
-     "new_map_table": 0.0992,
-     "right": 0.9263,
-     "right_map_alone": 0.9263,
-     "said": 0.9579,
-     "found": 0.9263
+     "surveys": 247,
+     "km2": 75.2,
+     "ours": 0.0683,
+     "new_map_table": 0.0991,
+     "both_maps_table": 0.0708,
+     "right": 0.926,
+     "right_map_alone": 0.926,
+     "said": 0.9582,
+     "found": 0.926
     }
    },
    "by_distance_km": {
     "2-5": {
-     "surveys": 14,
-     "km2": 0.2,
-     "ours": 0.1609,
-     "new_map_table": 0.409,
-     "right": 0.7992,
-     "right_map_alone": 0.2103,
-     "said": 0.662,
-     "found": 0.7522
+     "surveys": 10,
+     "km2": 0.1,
+     "ours": 0.1911,
+     "new_map_table": 0.2577,
+     "both_maps_table": 0.191,
+     "right": 0.6065,
+     "right_map_alone": 0.4708,
+     "said": 0.5824,
+     "found": 0.5084
     },
     "5-10": {
-     "surveys": 1221,
-     "km2": 549.3,
-     "ours": 0.1935,
-     "new_map_table": 0.211,
-     "right": 0.7121,
-     "right_map_alone": 0.6723,
-     "said": 0.5007,
-     "found": 0.4906
+     "surveys": 1218,
+     "km2": 544.4,
+     "ours": 0.1933,
+     "new_map_table": 0.2109,
+     "both_maps_table": 0.2006,
+     "right": 0.7134,
+     "right_map_alone": 0.6727,
+     "said": 0.5012,
+     "found": 0.4915
     },
     "10-20": {
-     "surveys": 2007,
-     "km2": 955.6,
-     "ours": 0.1993,
-     "new_map_table": 0.2189,
-     "right": 0.6966,
+     "surveys": 2005,
+     "km2": 958.1,
+     "ours": 0.1996,
+     "new_map_table": 0.2188,
+     "both_maps_table": 0.2069,
+     "right": 0.6962,
      "right_map_alone": 0.6616,
-     "said": 0.5009,
-     "found": 0.5156
+     "said": 0.5008,
+     "found": 0.5144
     },
     "20+": {
-     "surveys": 1225,
-     "km2": 501.4,
-     "ours": 0.2056,
-     "new_map_table": 0.223,
-     "right": 0.6634,
-     "right_map_alone": 0.6633,
-     "said": 0.4752,
-     "found": 0.4927
+     "surveys": 1233,
+     "km2": 503.9,
+     "ours": 0.2057,
+     "new_map_table": 0.2233,
+     "both_maps_table": 0.2079,
+     "right": 0.6627,
+     "right_map_alone": 0.6629,
+     "said": 0.4759,
+     "found": 0.4941
     }
    },
    "by_new_map_grade": {
@@ -298,39 +404,43 @@
      "km2": 120.7,
      "ours": 0.1314,
      "new_map_table": 0.1612,
-     "right": 0.8057,
+     "both_maps_table": 0.1371,
+     "right": 0.8062,
      "right_map_alone": 0.8055,
-     "said": 0.8327,
+     "said": 0.8325,
      "found": 0.8055
     },
     "2": {
      "surveys": 1951,
      "km2": 501.6,
-     "ours": 0.1965,
+     "ours": 0.1966,
      "new_map_table": 0.2064,
-     "right": 0.7086,
+     "both_maps_table": 0.1985,
+     "right": 0.7088,
      "right_map_alone": 0.7103,
-     "said": 0.7123,
+     "said": 0.7121,
      "found": 0.7103
     },
     "3": {
      "surveys": 2103,
      "km2": 587.8,
-     "ours": 0.2258,
+     "ours": 0.226,
      "new_map_table": 0.2501,
-     "right": 0.6121,
+     "both_maps_table": 0.2347,
+     "right": 0.6116,
      "right_map_alone": 0.5445,
-     "said": 0.5317,
+     "said": 0.5321,
      "found": 0.5445
     },
     "4": {
      "surveys": 2261,
      "km2": 681.8,
-     "ours": 0.1927,
+     "ours": 0.1928,
      "new_map_table": 0.2112,
+     "both_maps_table": 0.2001,
      "right": 0.7232,
      "right_map_alone": 0.7,
-     "said": 0.2807,
+     "said": 0.2811,
      "found": 0.3
     },
     "5": {
@@ -338,19 +448,21 @@
      "km2": 103.9,
      "ours": 0.1822,
      "new_map_table": 0.1944,
+     "both_maps_table": 0.1835,
      "right": 0.744,
      "right_map_alone": 0.7395,
-     "said": 0.2526,
+     "said": 0.2529,
      "found": 0.2605
     },
     "6": {
      "surveys": 245,
      "km2": 10.6,
-     "ours": 0.2246,
+     "ours": 0.2258,
      "new_map_table": 0.2616,
-     "right": 0.6254,
+     "both_maps_table": 0.2438,
+     "right": 0.6257,
      "right_map_alone": 0.6036,
-     "said": 0.3884,
+     "said": 0.3903,
      "found": 0.3964
     }
    },
@@ -358,11 +470,12 @@
     "Bedfordshire": {
      "surveys": 45,
      "km2": 18.0,
-     "ours": 0.1753,
+     "ours": 0.1752,
      "new_map_table": 0.2388,
+     "both_maps_table": 0.1932,
      "right": 0.7795,
      "right_map_alone": 0.5983,
-     "said": 0.6833,
+     "said": 0.6823,
      "found": 0.6001
     },
     "Berkshire": {
@@ -370,6 +483,7 @@
      "km2": 35.2,
      "ours": 0.2128,
      "new_map_table": 0.2223,
+     "both_maps_table": 0.2062,
      "right": 0.6856,
      "right_map_alone": 0.615,
      "said": 0.5028,
@@ -378,21 +492,23 @@
     "Buckinghamshire": {
      "surveys": 107,
      "km2": 43.1,
-     "ours": 0.2339,
+     "ours": 0.234,
      "new_map_table": 0.2418,
-     "right": 0.6085,
+     "both_maps_table": 0.2302,
+     "right": 0.6084,
      "right_map_alone": 0.541,
-     "said": 0.392,
+     "said": 0.3918,
      "found": 0.464
     },
     "Cambridgeshire": {
      "surveys": 101,
      "km2": 77.0,
-     "ours": 0.1602,
+     "ours": 0.1605,
      "new_map_table": 0.1995,
-     "right": 0.7483,
+     "both_maps_table": 0.1656,
+     "right": 0.7465,
      "right_map_alone": 0.7466,
-     "said": 0.7487,
+     "said": 0.7482,
      "found": 0.7519
     },
     "Cheshire": {
@@ -400,6 +516,7 @@
      "km2": 54.9,
      "ours": 0.2137,
      "new_map_table": 0.2279,
+     "both_maps_table": 0.2214,
      "right": 0.6712,
      "right_map_alone": 0.6681,
      "said": 0.5555,
@@ -408,11 +525,12 @@
     "Cornwall": {
      "surveys": 128,
      "km2": 72.7,
-     "ours": 0.2044,
+     "ours": 0.2047,
      "new_map_table": 0.2108,
-     "right": 0.629,
+     "both_maps_table": 0.2175,
+     "right": 0.6279,
      "right_map_alone": 0.7571,
-     "said": 0.4067,
+     "said": 0.4059,
      "found": 0.54
     },
     "County Durham": {
@@ -420,6 +538,7 @@
      "km2": 50.2,
      "ours": 0.178,
      "new_map_table": 0.2121,
+     "both_maps_table": 0.1936,
      "right": 0.7667,
      "right_map_alone": 0.5964,
      "said": 0.3399,
@@ -430,29 +549,32 @@
      "km2": 20.8,
      "ours": 0.217,
      "new_map_table": 0.2361,
+     "both_maps_table": 0.2171,
      "right": 0.6898,
      "right_map_alone": 0.6023,
      "said": 0.4268,
      "found": 0.3924
     },
     "Derbyshire": {
-     "surveys": 23,
-     "km2": 10.3,
-     "ours": 0.1844,
-     "new_map_table": 0.1968,
-     "right": 0.7594,
-     "right_map_alone": 0.719,
-     "said": 0.3938,
-     "found": 0.3505
+     "surveys": 22,
+     "km2": 9.2,
+     "ours": 0.1972,
+     "new_map_table": 0.2028,
+     "both_maps_table": 0.1883,
+     "right": 0.7378,
+     "right_map_alone": 0.6925,
+     "said": 0.3473,
+     "found": 0.2775
     },
     "Devon": {
      "surveys": 107,
      "km2": 142.5,
-     "ours": 0.2026,
-     "new_map_table": 0.2387,
+     "ours": 0.203,
+     "new_map_table": 0.2386,
+     "both_maps_table": 0.2282,
      "right": 0.6815,
      "right_map_alone": 0.606,
-     "said": 0.3797,
+     "said": 0.3848,
      "found": 0.4252
     },
     "Dorset": {
@@ -460,6 +582,7 @@
      "km2": 19.9,
      "ours": 0.1894,
      "new_map_table": 0.1901,
+     "both_maps_table": 0.1898,
      "right": 0.7457,
      "right_map_alone": 0.7874,
      "said": 0.5692,
@@ -470,6 +593,7 @@
      "km2": 48.0,
      "ours": 0.1914,
      "new_map_table": 0.2052,
+     "both_maps_table": 0.1905,
      "right": 0.7256,
      "right_map_alone": 0.715,
      "said": 0.5436,
@@ -480,6 +604,7 @@
      "km2": 24.5,
      "ours": 0.1893,
      "new_map_table": 0.2019,
+     "both_maps_table": 0.1776,
      "right": 0.6899,
      "right_map_alone": 0.6672,
      "said": 0.4018,
@@ -488,8 +613,9 @@
     "Essex": {
      "surveys": 52,
      "km2": 20.2,
-     "ours": 0.1616,
+     "ours": 0.1615,
      "new_map_table": 0.1992,
+     "both_maps_table": 0.1711,
      "right": 0.8034,
      "right_map_alone": 0.7521,
      "said": 0.6436,
@@ -498,11 +624,12 @@
     "Gloucestershire": {
      "surveys": 135,
      "km2": 112.7,
-     "ours": 0.2159,
+     "ours": 0.2166,
      "new_map_table": 0.2205,
+     "both_maps_table": 0.2049,
      "right": 0.7046,
      "right_map_alone": 0.6484,
-     "said": 0.456,
+     "said": 0.4532,
      "found": 0.4109
     },
     "Greater London": {
@@ -510,6 +637,7 @@
      "km2": 4.3,
      "ours": 0.1568,
      "new_map_table": 0.1842,
+     "both_maps_table": 0.1489,
      "right": 0.7886,
      "right_map_alone": 0.7739,
      "said": 0.5075,
@@ -520,9 +648,10 @@
      "km2": 23.5,
      "ours": 0.0822,
      "new_map_table": 0.1058,
+     "both_maps_table": 0.0807,
      "right": 0.9102,
      "right_map_alone": 0.8899,
-     "said": 0.8048,
+     "said": 0.8047,
      "found": 0.7522
     },
     "Hampshire": {
@@ -530,9 +659,10 @@
      "km2": 122.9,
      "ours": 0.2164,
      "new_map_table": 0.2152,
+     "both_maps_table": 0.2205,
      "right": 0.6184,
      "right_map_alone": 0.7227,
-     "said": 0.506,
+     "said": 0.5059,
      "found": 0.5997
     },
     "Herefordshire": {
@@ -540,6 +670,7 @@
      "km2": 10.3,
      "ours": 0.1073,
      "new_map_table": 0.1325,
+     "both_maps_table": 0.1114,
      "right": 0.8637,
      "right_map_alone": 0.864,
      "said": 0.7099,
@@ -550,6 +681,7 @@
      "km2": 24.4,
      "ours": 0.2283,
      "new_map_table": 0.2471,
+     "both_maps_table": 0.2486,
      "right": 0.6432,
      "right_map_alone": 0.6134,
      "said": 0.5637,
@@ -560,6 +692,7 @@
      "km2": 2.8,
      "ours": 0.1343,
      "new_map_table": 0.1521,
+     "both_maps_table": 0.1367,
      "right": 0.8227,
      "right_map_alone": 0.82,
      "said": 0.4076,
@@ -570,6 +703,7 @@
      "km2": 53.1,
      "ours": 0.1701,
      "new_map_table": 0.1918,
+     "both_maps_table": 0.1688,
      "right": 0.7567,
      "right_map_alone": 0.7452,
      "said": 0.6079,
@@ -580,6 +714,7 @@
      "km2": 13.7,
      "ours": 0.1873,
      "new_map_table": 0.2125,
+     "both_maps_table": 0.1915,
      "right": 0.7235,
      "right_map_alone": 0.6938,
      "said": 0.4741,
@@ -588,11 +723,12 @@
     "Leicestershire": {
      "surveys": 52,
      "km2": 28.4,
-     "ours": 0.2352,
+     "ours": 0.2349,
      "new_map_table": 0.2399,
-     "right": 0.6354,
+     "both_maps_table": 0.2335,
+     "right": 0.6221,
      "right_map_alone": 0.5984,
-     "said": 0.4992,
+     "said": 0.5121,
      "found": 0.4954
     },
     "Lincolnshire": {
@@ -600,6 +736,7 @@
      "km2": 35.4,
      "ours": 0.1961,
      "new_map_table": 0.2177,
+     "both_maps_table": 0.1992,
      "right": 0.6821,
      "right_map_alone": 0.6346,
      "said": 0.6454,
@@ -610,9 +747,10 @@
      "km2": 8.2,
      "ours": 0.1966,
      "new_map_table": 0.223,
+     "both_maps_table": 0.2047,
      "right": 0.6845,
      "right_map_alone": 0.678,
-     "said": 0.5987,
+     "said": 0.5983,
      "found": 0.6362
     },
     "Norfolk": {
@@ -620,6 +758,7 @@
      "km2": 24.8,
      "ours": 0.1598,
      "new_map_table": 0.1729,
+     "both_maps_table": 0.1607,
      "right": 0.7392,
      "right_map_alone": 0.7544,
      "said": 0.6944,
@@ -630,9 +769,10 @@
      "km2": 127.6,
      "ours": 0.1826,
      "new_map_table": 0.2005,
+     "both_maps_table": 0.1892,
      "right": 0.7393,
      "right_map_alone": 0.6841,
-     "said": 0.5261,
+     "said": 0.5254,
      "found": 0.5101
     },
     "Northamptonshire": {
@@ -640,6 +780,7 @@
      "km2": 27.8,
      "ours": 0.24,
      "new_map_table": 0.2389,
+     "both_maps_table": 0.2443,
      "right": 0.6153,
      "right_map_alone": 0.6214,
      "said": 0.4913,
@@ -650,6 +791,7 @@
      "km2": 50.6,
      "ours": 0.1779,
      "new_map_table": 0.2103,
+     "both_maps_table": 0.1905,
      "right": 0.7674,
      "right_map_alone": 0.6105,
      "said": 0.3193,
@@ -658,11 +800,12 @@
     "Nottinghamshire": {
      "surveys": 72,
      "km2": 52.9,
-     "ours": 0.2105,
+     "ours": 0.2106,
      "new_map_table": 0.2251,
-     "right": 0.6336,
+     "both_maps_table": 0.2099,
+     "right": 0.635,
      "right_map_alone": 0.6727,
-     "said": 0.5003,
+     "said": 0.4996,
      "found": 0.5394
     },
     "Oxfordshire": {
@@ -670,6 +813,7 @@
      "km2": 49.0,
      "ours": 0.2312,
      "new_map_table": 0.2277,
+     "both_maps_table": 0.2097,
      "right": 0.6481,
      "right_map_alone": 0.627,
      "said": 0.5334,
@@ -678,41 +822,45 @@
     "Rutland": {
      "surveys": 7,
      "km2": 1.6,
-     "ours": 0.1755,
+     "ours": 0.1776,
      "new_map_table": 0.2185,
+     "both_maps_table": 0.1887,
      "right": 0.8947,
      "right_map_alone": 0.4864,
-     "said": 0.4696,
+     "said": 0.4731,
      "found": 0.2314
     },
     "Shropshire": {
      "surveys": 121,
      "km2": 35.2,
-     "ours": 0.1989,
+     "ours": 0.1988,
      "new_map_table": 0.2173,
+     "both_maps_table": 0.1994,
      "right": 0.6838,
      "right_map_alone": 0.7138,
-     "said": 0.653,
+     "said": 0.6528,
      "found": 0.6791
     },
     "Somerset": {
      "surveys": 119,
      "km2": 135.9,
-     "ours": 0.2008,
+     "ours": 0.2012,
      "new_map_table": 0.2323,
-     "right": 0.6797,
+     "both_maps_table": 0.2185,
+     "right": 0.6792,
      "right_map_alone": 0.6468,
-     "said": 0.4249,
+     "said": 0.4242,
      "found": 0.4783
     },
     "South Yorkshire": {
      "surveys": 85,
      "km2": 31.1,
-     "ours": 0.2659,
+     "ours": 0.2662,
      "new_map_table": 0.2846,
-     "right": 0.5161,
+     "both_maps_table": 0.2759,
+     "right": 0.518,
      "right_map_alone": 0.4502,
-     "said": 0.5054,
+     "said": 0.5072,
      "found": 0.4039
     },
     "Staffordshire": {
@@ -720,26 +868,29 @@
      "km2": 51.1,
      "ours": 0.2342,
      "new_map_table": 0.2489,
+     "both_maps_table": 0.2489,
      "right": 0.6267,
      "right_map_alone": 0.6193,
-     "said": 0.5706,
+     "said": 0.5703,
      "found": 0.6179
     },
     "Suffolk": {
-     "surveys": 38,
-     "km2": 15.3,
-     "ours": 0.1879,
-     "new_map_table": 0.2082,
-     "right": 0.6693,
-     "right_map_alone": 0.6597,
-     "said": 0.5596,
-     "found": 0.6034
+     "surveys": 39,
+     "km2": 16.4,
+     "ours": 0.182,
+     "new_map_table": 0.204,
+     "both_maps_table": 0.1939,
+     "right": 0.6875,
+     "right_map_alone": 0.6785,
+     "said": 0.5686,
+     "found": 0.6273
     },
     "Surrey": {
      "surveys": 38,
      "km2": 18.1,
      "ours": 0.2191,
      "new_map_table": 0.2501,
+     "both_maps_table": 0.2315,
      "right": 0.656,
      "right_map_alone": 0.5871,
      "said": 0.4042,
@@ -748,31 +899,34 @@
     "Tyne and Wear": {
      "surveys": 53,
      "km2": 27.4,
-     "ours": 0.1605,
+     "ours": 0.1606,
      "new_map_table": 0.1956,
+     "both_maps_table": 0.185,
      "right": 0.7832,
      "right_map_alone": 0.6543,
-     "said": 0.3023,
+     "said": 0.3039,
      "found": 0.2439
     },
     "Warwickshire": {
      "surveys": 64,
      "km2": 41.2,
-     "ours": 0.1887,
+     "ours": 0.1884,
      "new_map_table": 0.1999,
-     "right": 0.7396,
+     "both_maps_table": 0.1918,
+     "right": 0.7419,
      "right_map_alone": 0.6841,
-     "said": 0.4841,
+     "said": 0.4826,
      "found": 0.449
     },
     "West Midlands": {
      "surveys": 13,
      "km2": 9.4,
-     "ours": 0.2221,
+     "ours": 0.222,
      "new_map_table": 0.2263,
+     "both_maps_table": 0.2389,
      "right": 0.6517,
      "right_map_alone": 0.6517,
-     "said": 0.5737,
+     "said": 0.5727,
      "found": 0.6625
     },
     "West Sussex": {
@@ -780,9 +934,10 @@
      "km2": 44.0,
      "ours": 0.1702,
      "new_map_table": 0.1884,
+     "both_maps_table": 0.1744,
      "right": 0.7167,
      "right_map_alone": 0.6805,
-     "said": 0.5171,
+     "said": 0.5169,
      "found": 0.4246
     },
     "West Yorkshire": {
@@ -790,19 +945,21 @@
      "km2": 53.7,
      "ours": 0.2236,
      "new_map_table": 0.2279,
+     "both_maps_table": 0.2245,
      "right": 0.6742,
      "right_map_alone": 0.6207,
-     "said": 0.5014,
+     "said": 0.5013,
      "found": 0.5048
     },
     "Wiltshire": {
      "surveys": 95,
      "km2": 89.2,
-     "ours": 0.2017,
+     "ours": 0.2016,
      "new_map_table": 0.2259,
-     "right": 0.6811,
+     "both_maps_table": 0.2069,
+     "right": 0.6836,
      "right_map_alone": 0.6832,
-     "said": 0.3473,
+     "said": 0.3492,
      "found": 0.3445
     },
     "Worcestershire": {
@@ -810,6 +967,7 @@
      "km2": 43.3,
      "ours": 0.2051,
      "new_map_table": 0.2236,
+     "both_maps_table": 0.2138,
      "right": 0.711,
      "right_map_alone": 0.6421,
      "said": 0.5097,
@@ -820,6 +978,18 @@
    "counties_where_table_is_as_good": [
     "Hampshire",
     "Northamptonshire",
+    "Oxfordshire"
+   ],
+   "counties_where_both_maps_table_is_as_good": [
+    "Berkshire",
+    "Buckinghamshire",
+    "Derbyshire",
+    "East Riding of Yorkshire",
+    "East Sussex",
+    "Gloucestershire",
+    "Kent",
+    "Leicestershire",
+    "Nottinghamshire",
     "Oxfordshire"
    ]
   },
@@ -850,28 +1020,28 @@
      "right_survey": 0.6719
     },
     "surveys_only": {
-     "brier": 0.2192,
-     "brier_survey": 0.224,
-     "right": 0.6462,
-     "right_survey": 0.6325
+     "brier": 0.2196,
+     "brier_survey": 0.2241,
+     "right": 0.6448,
+     "right_survey": 0.632
     },
     "new_map_and_surveys": {
-     "brier": 0.1993,
+     "brier": 0.1994,
      "brier_survey": 0.2064,
-     "right": 0.6974,
+     "right": 0.6972,
      "right_survey": 0.6867
     },
     "old_map_and_surveys": {
-     "brier": 0.2008,
-     "brier_survey": 0.2101,
-     "right": 0.6923,
-     "right_survey": 0.6658
+     "brier": 0.2011,
+     "brier_survey": 0.2102,
+     "right": 0.6913,
+     "right_survey": 0.6651
     },
     "ours": {
-     "brier": 0.1901,
+     "brier": 0.1903,
      "brier_survey": 0.1984,
-     "right": 0.714,
-     "right_survey": 0.7012
+     "right": 0.7138,
+     "right_survey": 0.7011
     },
     "believe_the_map": {
      "brier": 0.3351,
@@ -881,183 +1051,291 @@
     }
    },
    "gain_over_new_map_table": {
-    "gain": 0.1233,
-    "low": 0.1051,
-    "high": 0.1402
+    "gain": 0.1225,
+    "low": 0.1042,
+    "high": 0.1396
    },
-   "gain_over_old_map_and_surveys": {
-    "gain": 0.0533,
-    "low": 0.0401,
-    "high": 0.0673
+   "gain_over_new_map_table_each_survey_once": {
+    "gain": 0.0997,
+    "low": 0.0878,
+    "high": 0.1114
    },
    "gain_over_both_maps_table": {
-    "gain": 0.0674,
-    "low": 0.0505,
-    "high": 0.0838
+    "gain": 0.0666,
+    "low": 0.0492,
+    "high": 0.0833
+   },
+   "gain_over_both_maps_table_each_survey_once": {
+    "gain": 0.0491,
+    "low": 0.0405,
+    "high": 0.0587
+   },
+   "gain_over_old_map_and_surveys": {
+    "gain": 0.0535,
+    "low": 0.0401,
+    "high": 0.0675
    },
    "gain_of_new_over_old_map_table": {
     "gain": 0.0145,
-    "low": -0.0125,
+    "low": -0.0126,
     "high": 0.0414
+   },
+   "by_region": {
+    "East Midlands": {
+     "surveys": 305,
+     "both_maps_table": 0.2161,
+     "ours": 0.2139,
+     "gain": {
+      "gain": 0.0099,
+      "low": -0.0143,
+      "high": 0.0341
+     }
+    },
+    "East of England": {
+     "surveys": 327,
+     "both_maps_table": 0.1802,
+     "ours": 0.1681,
+     "gain": {
+      "gain": 0.0669,
+      "low": 0.0378,
+      "high": 0.1057
+     }
+    },
+    "London and South East": {
+     "surveys": 1194,
+     "both_maps_table": 0.2016,
+     "ours": 0.1904,
+     "gain": {
+      "gain": 0.0555,
+      "low": 0.021,
+      "high": 0.0873
+     }
+    },
+    "North East": {
+     "surveys": 318,
+     "both_maps_table": 0.1877,
+     "ours": 0.1585,
+     "gain": {
+      "gain": 0.1556,
+      "low": 0.0903,
+      "high": 0.223
+     }
+    },
+    "North West": {
+     "surveys": 259,
+     "both_maps_table": 0.1884,
+     "ours": 0.1822,
+     "gain": {
+      "gain": 0.0333,
+      "low": -0.0312,
+      "high": 0.0955
+     }
+    },
+    "South West": {
+     "surveys": 624,
+     "both_maps_table": 0.2128,
+     "ours": 0.1903,
+     "gain": {
+      "gain": 0.106,
+      "low": 0.0676,
+      "high": 0.1449
+     }
+    },
+    "West Midlands": {
+     "surveys": 382,
+     "both_maps_table": 0.2115,
+     "ours": 0.1996,
+     "gain": {
+      "gain": 0.0562,
+      "low": 0.0291,
+      "high": 0.0855
+     }
+    },
+    "Yorkshire": {
+     "surveys": 702,
+     "both_maps_table": 0.2065,
+     "ours": 0.2041,
+     "gain": {
+      "gain": 0.0113,
+      "low": -0.0201,
+      "high": 0.0417
+     }
+    }
    },
    "calibration": {
     "0": {
-     "surveys": 281,
-     "km2": 80.6,
-     "ours": 0.0945,
+     "surveys": 279,
+     "km2": 79.9,
+     "ours": 0.0951,
      "new_map_table": 0.1295,
-     "right": 0.8971,
-     "right_map_alone": 0.8971,
-     "said": 0.0551,
-     "found": 0.1029
+     "both_maps_table": 0.1119,
+     "right": 0.8968,
+     "right_map_alone": 0.8968,
+     "said": 0.0544,
+     "found": 0.1032
     },
     "1": {
-     "surveys": 701,
-     "km2": 175.9,
-     "ours": 0.1276,
-     "new_map_table": 0.1532,
-     "right": 0.8463,
-     "right_map_alone": 0.8311,
-     "said": 0.1517,
-     "found": 0.1537
+     "surveys": 705,
+     "km2": 174.5,
+     "ours": 0.1271,
+     "new_map_table": 0.1533,
+     "both_maps_table": 0.1398,
+     "right": 0.8467,
+     "right_map_alone": 0.8315,
+     "said": 0.151,
+     "found": 0.1533
     },
     "2": {
-     "surveys": 1105,
-     "km2": 256.4,
-     "ours": 0.1809,
-     "new_map_table": 0.1938,
-     "right": 0.7641,
-     "right_map_alone": 0.7054,
-     "said": 0.2531,
-     "found": 0.2359
+     "surveys": 1100,
+     "km2": 258.1,
+     "ours": 0.1803,
+     "new_map_table": 0.1932,
+     "both_maps_table": 0.1904,
+     "right": 0.7649,
+     "right_map_alone": 0.7071,
+     "said": 0.2527,
+     "found": 0.2351
     },
     "3": {
-     "surveys": 1230,
-     "km2": 251.9,
-     "ours": 0.2127,
-     "new_map_table": 0.2425,
-     "right": 0.6941,
-     "right_map_alone": 0.5167,
-     "said": 0.3511,
-     "found": 0.3059
+     "surveys": 1227,
+     "km2": 250.8,
+     "ours": 0.2131,
+     "new_map_table": 0.2437,
+     "both_maps_table": 0.2342,
+     "right": 0.691,
+     "right_map_alone": 0.5133,
+     "said": 0.351,
+     "found": 0.309
     },
     "4": {
-     "surveys": 1245,
-     "km2": 219.5,
-     "ours": 0.2512,
-     "new_map_table": 0.2816,
-     "right": 0.5094,
-     "right_map_alone": 0.4528,
-     "said": 0.451,
-     "found": 0.4906
+     "surveys": 1241,
+     "km2": 221.3,
+     "ours": 0.2505,
+     "new_map_table": 0.2799,
+     "both_maps_table": 0.2727,
+     "right": 0.5135,
+     "right_map_alone": 0.4572,
+     "said": 0.4513,
+     "found": 0.4865
     },
     "5": {
-     "surveys": 1366,
-     "km2": 244.9,
-     "ours": 0.2448,
-     "new_map_table": 0.2739,
-     "right": 0.5764,
-     "right_map_alone": 0.5393,
-     "said": 0.5502,
-     "found": 0.5764
+     "surveys": 1373,
+     "km2": 243.4,
+     "ours": 0.244,
+     "new_map_table": 0.2732,
+     "both_maps_table": 0.2571,
+     "right": 0.5806,
+     "right_map_alone": 0.5425,
+     "said": 0.5505,
+     "found": 0.5806
     },
     "6": {
-     "surveys": 1333,
-     "km2": 249.7,
-     "ours": 0.2256,
-     "new_map_table": 0.254,
-     "right": 0.6491,
-     "right_map_alone": 0.6113,
-     "said": 0.652,
-     "found": 0.6491
+     "surveys": 1335,
+     "km2": 250.6,
+     "ours": 0.2271,
+     "new_map_table": 0.2551,
+     "both_maps_table": 0.2429,
+     "right": 0.6441,
+     "right_map_alone": 0.607,
+     "said": 0.6515,
+     "found": 0.6441
     },
     "7": {
-     "surveys": 1243,
-     "km2": 241.2,
-     "ours": 0.1863,
-     "new_map_table": 0.2126,
-     "right": 0.7512,
-     "right_map_alone": 0.7314,
-     "said": 0.7491,
-     "found": 0.7512
+     "surveys": 1250,
+     "km2": 240.7,
+     "ours": 0.1851,
+     "new_map_table": 0.2111,
+     "both_maps_table": 0.1962,
+     "right": 0.7542,
+     "right_map_alone": 0.7355,
+     "said": 0.7498,
+     "found": 0.7542
     },
     "8": {
-     "surveys": 831,
-     "km2": 168.6,
-     "ours": 0.1508,
-     "new_map_table": 0.1742,
-     "right": 0.8137,
-     "right_map_alone": 0.8122,
+     "surveys": 825,
+     "km2": 169.5,
+     "ours": 0.1534,
+     "new_map_table": 0.176,
+     "both_maps_table": 0.1573,
+     "right": 0.8096,
+     "right_map_alone": 0.807,
      "said": 0.8439,
-     "found": 0.8137
+     "found": 0.8096
     },
     "9": {
-     "surveys": 421,
-     "km2": 117.8,
-     "ours": 0.0821,
-     "new_map_table": 0.119,
-     "right": 0.9102,
-     "right_map_alone": 0.9102,
-     "said": 0.9522,
-     "found": 0.9102
+     "surveys": 420,
+     "km2": 117.7,
+     "ours": 0.083,
+     "new_map_table": 0.1195,
+     "both_maps_table": 0.0867,
+     "right": 0.9095,
+     "right_map_alone": 0.9095,
+     "said": 0.9514,
+     "found": 0.9095
     }
    },
    "by_distance_km": {
     "0-1": {
-     "surveys": 2564,
-     "km2": 593.1,
-     "ours": 0.1886,
-     "new_map_table": 0.2164,
-     "right": 0.7195,
-     "right_map_alone": 0.6675,
-     "said": 0.532,
-     "found": 0.5416
+     "surveys": 2553,
+     "km2": 523.1,
+     "ours": 0.1911,
+     "new_map_table": 0.218,
+     "both_maps_table": 0.207,
+     "right": 0.7155,
+     "right_map_alone": 0.6635,
+     "said": 0.53,
+     "found": 0.5432
     },
     "1-2": {
-     "surveys": 2161,
-     "km2": 683.5,
-     "ours": 0.1878,
-     "new_map_table": 0.2169,
-     "right": 0.7185,
-     "right_map_alone": 0.662,
-     "said": 0.4993,
-     "found": 0.4946
+     "surveys": 2167,
+     "km2": 699.6,
+     "ours": 0.1885,
+     "new_map_table": 0.218,
+     "both_maps_table": 0.2041,
+     "right": 0.717,
+     "right_map_alone": 0.6607,
+     "said": 0.5004,
+     "found": 0.4935
     },
     "2-5": {
-     "surveys": 1259,
-     "km2": 590.4,
-     "ours": 0.1905,
-     "new_map_table": 0.2172,
-     "right": 0.7109,
-     "right_map_alone": 0.6673,
-     "said": 0.4943,
-     "found": 0.4868
+     "surveys": 1273,
+     "km2": 637.4,
+     "ours": 0.1886,
+     "new_map_table": 0.215,
+     "both_maps_table": 0.2013,
+     "right": 0.7153,
+     "right_map_alone": 0.6713,
+     "said": 0.4973,
+     "found": 0.4897
     },
     "5-10": {
-     "surveys": 274,
-     "km2": 117.0,
-     "ours": 0.2051,
-     "new_map_table": 0.2151,
-     "right": 0.6762,
-     "right_map_alone": 0.6655,
-     "said": 0.4943,
-     "found": 0.4699
+     "surveys": 276,
+     "km2": 124.0,
+     "ours": 0.2018,
+     "new_map_table": 0.2134,
+     "both_maps_table": 0.203,
+     "right": 0.6827,
+     "right_map_alone": 0.67,
+     "said": 0.506,
+     "found": 0.4855
     },
     "10-20": {
      "surveys": 43,
      "km2": 22.1,
-     "ours": 0.2157,
-     "new_map_table": 0.2294,
+     "ours": 0.2156,
+     "new_map_table": 0.2295,
+     "both_maps_table": 0.2033,
      "right": 0.704,
      "right_map_alone": 0.6194,
-     "said": 0.4245,
+     "said": 0.4242,
      "found": 0.3365
     },
     "20+": {
      "surveys": 1,
      "km2": 0.2,
      "ours": 0.0856,
-     "new_map_table": 0.077,
+     "new_map_table": 0.0771,
+     "both_maps_table": 0.0963,
      "right": 0.9247,
      "right_map_alone": 0.9462,
      "said": 0.7844,
@@ -1068,31 +1346,34 @@
     "1": {
      "surveys": 514,
      "km2": 120.7,
-     "ours": 0.1305,
-     "new_map_table": 0.1575,
+     "ours": 0.1309,
+     "new_map_table": 0.1576,
+     "both_maps_table": 0.1345,
      "right": 0.8035,
      "right_map_alone": 0.8055,
-     "said": 0.8256,
+     "said": 0.8252,
      "found": 0.8055
     },
     "2": {
      "surveys": 1951,
      "km2": 501.6,
-     "ours": 0.1927,
+     "ours": 0.1931,
      "new_map_table": 0.2062,
-     "right": 0.7115,
+     "both_maps_table": 0.1976,
+     "right": 0.7114,
      "right_map_alone": 0.7103,
-     "said": 0.7282,
+     "said": 0.7283,
      "found": 0.7103
     },
     "3": {
      "surveys": 2103,
      "km2": 587.8,
-     "ours": 0.2134,
+     "ours": 0.2136,
      "new_map_table": 0.2485,
-     "right": 0.6712,
+     "both_maps_table": 0.2324,
+     "right": 0.671,
      "right_map_alone": 0.5445,
-     "said": 0.5501,
+     "said": 0.5508,
      "found": 0.5445
     },
     "4": {
@@ -1100,29 +1381,32 @@
      "km2": 681.8,
      "ours": 0.1818,
      "new_map_table": 0.2107,
-     "right": 0.7288,
+     "both_maps_table": 0.1993,
+     "right": 0.7287,
      "right_map_alone": 0.7,
-     "said": 0.2885,
+     "said": 0.2886,
      "found": 0.3
     },
     "5": {
      "surveys": 548,
      "km2": 103.9,
-     "ours": 0.1656,
+     "ours": 0.1659,
      "new_map_table": 0.1956,
+     "both_maps_table": 0.1805,
      "right": 0.7759,
      "right_map_alone": 0.7395,
-     "said": 0.26,
+     "said": 0.2605,
      "found": 0.2605
     },
     "6": {
      "surveys": 245,
      "km2": 10.6,
-     "ours": 0.2285,
-     "new_map_table": 0.2485,
-     "right": 0.619,
+     "ours": 0.2291,
+     "new_map_table": 0.2487,
+     "both_maps_table": 0.2345,
+     "right": 0.6197,
      "right_map_alone": 0.6036,
-     "said": 0.3867,
+     "said": 0.3864,
      "found": 0.3964
     }
    },
@@ -1130,51 +1414,56 @@
     "Bedfordshire": {
      "surveys": 45,
      "km2": 18.0,
-     "ours": 0.1662,
+     "ours": 0.1663,
      "new_map_table": 0.2414,
-     "right": 0.7683,
+     "both_maps_table": 0.1915,
+     "right": 0.7682,
      "right_map_alone": 0.5983,
-     "said": 0.6296,
+     "said": 0.6297,
      "found": 0.6001
     },
     "Berkshire": {
      "surveys": 105,
      "km2": 35.2,
-     "ours": 0.205,
+     "ours": 0.2049,
      "new_map_table": 0.2218,
-     "right": 0.7029,
+     "both_maps_table": 0.2051,
+     "right": 0.702,
      "right_map_alone": 0.615,
-     "said": 0.4407,
+     "said": 0.4412,
      "found": 0.4361
     },
     "Buckinghamshire": {
      "surveys": 107,
      "km2": 43.1,
-     "ours": 0.2266,
+     "ours": 0.227,
      "new_map_table": 0.2414,
+     "both_maps_table": 0.2305,
      "right": 0.6271,
      "right_map_alone": 0.541,
-     "said": 0.4286,
+     "said": 0.4283,
      "found": 0.464
     },
     "Cambridgeshire": {
      "surveys": 101,
      "km2": 77.0,
-     "ours": 0.1441,
-     "new_map_table": 0.1979,
+     "ours": 0.1447,
+     "new_map_table": 0.1978,
+     "both_maps_table": 0.1622,
      "right": 0.7625,
      "right_map_alone": 0.7466,
-     "said": 0.7682,
+     "said": 0.7706,
      "found": 0.7519
     },
     "Cheshire": {
      "surveys": 128,
      "km2": 54.9,
-     "ours": 0.2015,
+     "ours": 0.201,
      "new_map_table": 0.2271,
+     "both_maps_table": 0.2206,
      "right": 0.6772,
      "right_map_alone": 0.6681,
-     "said": 0.6391,
+     "said": 0.6393,
      "found": 0.657
     },
     "Cornwall": {
@@ -1182,9 +1471,10 @@
      "km2": 72.7,
      "ours": 0.1658,
      "new_map_table": 0.2083,
-     "right": 0.7558,
+     "both_maps_table": 0.2132,
+     "right": 0.7591,
      "right_map_alone": 0.7571,
-     "said": 0.546,
+     "said": 0.5467,
      "found": 0.54
     },
     "County Durham": {
@@ -1192,69 +1482,76 @@
      "km2": 50.2,
      "ours": 0.1716,
      "new_map_table": 0.2086,
+     "both_maps_table": 0.1907,
      "right": 0.7575,
      "right_map_alone": 0.5964,
-     "said": 0.2937,
+     "said": 0.2938,
      "found": 0.2856
     },
     "Cumbria": {
      "surveys": 25,
      "km2": 20.8,
-     "ours": 0.224,
-     "new_map_table": 0.2357,
+     "ours": 0.2348,
+     "new_map_table": 0.2355,
+     "both_maps_table": 0.217,
      "right": 0.6464,
      "right_map_alone": 0.6023,
-     "said": 0.4761,
+     "said": 0.5066,
      "found": 0.3924
     },
     "Derbyshire": {
-     "surveys": 23,
-     "km2": 10.3,
-     "ours": 0.1806,
-     "new_map_table": 0.1967,
-     "right": 0.7558,
-     "right_map_alone": 0.719,
-     "said": 0.3942,
-     "found": 0.3505
+     "surveys": 22,
+     "km2": 9.2,
+     "ours": 0.1922,
+     "new_map_table": 0.2023,
+     "both_maps_table": 0.1882,
+     "right": 0.7337,
+     "right_map_alone": 0.6925,
+     "said": 0.3484,
+     "found": 0.2775
     },
     "Devon": {
      "surveys": 107,
      "km2": 142.5,
-     "ours": 0.1898,
+     "ours": 0.19,
      "new_map_table": 0.238,
+     "both_maps_table": 0.2236,
      "right": 0.7002,
      "right_map_alone": 0.606,
-     "said": 0.4268,
+     "said": 0.4295,
      "found": 0.4252
     },
     "Dorset": {
      "surveys": 40,
      "km2": 19.9,
-     "ours": 0.1828,
-     "new_map_table": 0.1902,
+     "ours": 0.1824,
+     "new_map_table": 0.1903,
+     "both_maps_table": 0.1897,
      "right": 0.761,
      "right_map_alone": 0.7874,
-     "said": 0.6552,
+     "said": 0.6548,
      "found": 0.641
     },
     "East Riding of Yorkshire": {
      "surveys": 105,
      "km2": 48.0,
-     "ours": 0.2042,
-     "new_map_table": 0.2053,
+     "ours": 0.2033,
+     "new_map_table": 0.2052,
+     "both_maps_table": 0.1907,
      "right": 0.7402,
      "right_map_alone": 0.715,
-     "said": 0.5178,
+     "said": 0.5208,
      "found": 0.611
     },
     "East Sussex": {
      "surveys": 37,
      "km2": 24.5,
-     "ours": 0.1718,
+     "ours": 0.1719,
      "new_map_table": 0.2007,
+     "both_maps_table": 0.1767,
      "right": 0.7278,
      "right_map_alone": 0.6672,
-     "said": 0.3386,
+     "said": 0.3389,
      "found": 0.2279
     },
     "Essex": {
@@ -1262,99 +1559,109 @@
      "km2": 20.2,
      "ours": 0.1505,
      "new_map_table": 0.1993,
-     "right": 0.8032,
+     "both_maps_table": 0.1708,
+     "right": 0.7988,
      "right_map_alone": 0.7521,
-     "said": 0.6339,
+     "said": 0.6357,
      "found": 0.6524
     },
     "Gloucestershire": {
      "surveys": 135,
      "km2": 112.7,
-     "ours": 0.1941,
+     "ours": 0.1933,
      "new_map_table": 0.2203,
-     "right": 0.717,
+     "both_maps_table": 0.205,
+     "right": 0.7171,
      "right_map_alone": 0.6484,
-     "said": 0.4072,
+     "said": 0.4065,
      "found": 0.4109
     },
     "Greater London": {
      "surveys": 13,
      "km2": 4.3,
-     "ours": 0.1621,
+     "ours": 0.162,
      "new_map_table": 0.1851,
+     "both_maps_table": 0.1492,
      "right": 0.7886,
      "right_map_alone": 0.7739,
-     "said": 0.5418,
+     "said": 0.5419,
      "found": 0.4147
     },
     "Greater Manchester": {
      "surveys": 11,
      "km2": 23.5,
-     "ours": 0.0826,
-     "new_map_table": 0.1023,
+     "ours": 0.0829,
+     "new_map_table": 0.1025,
+     "both_maps_table": 0.0801,
      "right": 0.9008,
      "right_map_alone": 0.8899,
-     "said": 0.7805,
+     "said": 0.7755,
      "found": 0.7522
     },
     "Hampshire": {
      "surveys": 268,
      "km2": 122.9,
-     "ours": 0.1996,
+     "ours": 0.1997,
      "new_map_table": 0.2136,
-     "right": 0.7201,
+     "both_maps_table": 0.2157,
+     "right": 0.7202,
      "right_map_alone": 0.7227,
-     "said": 0.6027,
+     "said": 0.6019,
      "found": 0.5997
     },
     "Herefordshire": {
      "surveys": 33,
      "km2": 10.3,
-     "ours": 0.1096,
+     "ours": 0.1097,
      "new_map_table": 0.1326,
+     "both_maps_table": 0.1106,
      "right": 0.8637,
      "right_map_alone": 0.864,
-     "said": 0.7244,
+     "said": 0.7231,
      "found": 0.7325
     },
     "Hertfordshire": {
      "surveys": 34,
      "km2": 24.4,
-     "ours": 0.2477,
-     "new_map_table": 0.2465,
+     "ours": 0.2479,
+     "new_map_table": 0.2466,
+     "both_maps_table": 0.2474,
      "right": 0.5076,
      "right_map_alone": 0.6134,
-     "said": 0.5493,
+     "said": 0.5492,
      "found": 0.606
     },
     "Isle of Wight": {
      "surveys": 16,
      "km2": 2.8,
      "ours": 0.1384,
-     "new_map_table": 0.1535,
+     "new_map_table": 0.1534,
+     "both_maps_table": 0.1375,
      "right": 0.8227,
      "right_map_alone": 0.82,
-     "said": 0.3916,
+     "said": 0.3917,
      "found": 0.3881
     },
     "Kent": {
      "surveys": 290,
      "km2": 53.1,
-     "ours": 0.1686,
+     "ours": 0.1689,
      "new_map_table": 0.1914,
-     "right": 0.7663,
+     "both_maps_table": 0.1691,
+     "right": 0.7664,
      "right_map_alone": 0.7452,
-     "said": 0.6496,
+     "said": 0.6504,
      "found": 0.631
     },
     "Lancashire": {
      "surveys": 47,
      "km2": 13.7,
-     "ours": 0.1904,
-     "new_map_table": 0.214,
+     "ours": 0.1905,
+     "new_map_table": 0.2141,
+     "both_maps_table": 0.1921,
      "right": 0.6737,
      "right_map_alone": 0.6938,
-     "said": 0.3837,
+     "said": 0.3838,
      "found": 0.368
     },
     "Leicestershire": {
@@ -1362,9 +1669,10 @@
      "km2": 28.4,
      "ours": 0.2424,
      "new_map_table": 0.2399,
-     "right": 0.5833,
+     "both_maps_table": 0.2334,
+     "right": 0.5922,
      "right_map_alone": 0.5984,
-     "said": 0.5153,
+     "said": 0.5126,
      "found": 0.4954
     },
     "Lincolnshire": {
@@ -1372,39 +1680,43 @@
      "km2": 35.4,
      "ours": 0.1869,
      "new_map_table": 0.2165,
+     "both_maps_table": 0.1975,
      "right": 0.7085,
      "right_map_alone": 0.6346,
-     "said": 0.6329,
+     "said": 0.633,
      "found": 0.6464
     },
     "Merseyside": {
      "surveys": 48,
      "km2": 8.2,
-     "ours": 0.1929,
+     "ours": 0.193,
      "new_map_table": 0.2229,
+     "both_maps_table": 0.2046,
      "right": 0.6796,
      "right_map_alone": 0.678,
-     "said": 0.6217,
+     "said": 0.6213,
      "found": 0.6362
     },
     "Norfolk": {
      "surveys": 56,
      "km2": 24.8,
-     "ours": 0.1572,
+     "ours": 0.1574,
      "new_map_table": 0.1721,
+     "both_maps_table": 0.1592,
      "right": 0.7668,
      "right_map_alone": 0.7544,
-     "said": 0.7137,
+     "said": 0.7135,
      "found": 0.7534
     },
     "North Yorkshire": {
      "surveys": 352,
      "km2": 127.6,
-     "ours": 0.1833,
-     "new_map_table": 0.1996,
-     "right": 0.752,
+     "ours": 0.1836,
+     "new_map_table": 0.1997,
+     "both_maps_table": 0.1884,
+     "right": 0.7524,
      "right_map_alone": 0.6841,
-     "said": 0.5313,
+     "said": 0.5309,
      "found": 0.5101
     },
     "Northamptonshire": {
@@ -1412,129 +1724,142 @@
      "km2": 27.8,
      "ours": 0.2296,
      "new_map_table": 0.239,
+     "both_maps_table": 0.2445,
      "right": 0.649,
      "right_map_alone": 0.6214,
-     "said": 0.511,
+     "said": 0.5104,
      "found": 0.4643
     },
     "Northumberland": {
      "surveys": 109,
      "km2": 50.6,
-     "ours": 0.1472,
-     "new_map_table": 0.2071,
+     "ours": 0.1474,
+     "new_map_table": 0.207,
+     "both_maps_table": 0.1868,
      "right": 0.8038,
      "right_map_alone": 0.6105,
-     "said": 0.2229,
+     "said": 0.223,
      "found": 0.2156
     },
     "Nottinghamshire": {
      "surveys": 72,
      "km2": 52.9,
-     "ours": 0.2132,
+     "ours": 0.2136,
      "new_map_table": 0.225,
-     "right": 0.6843,
+     "both_maps_table": 0.2099,
+     "right": 0.6778,
      "right_map_alone": 0.6727,
-     "said": 0.5155,
+     "said": 0.5148,
      "found": 0.5394
     },
     "Oxfordshire": {
      "surveys": 147,
      "km2": 49.0,
-     "ours": 0.1867,
+     "ours": 0.1866,
      "new_map_table": 0.2265,
-     "right": 0.7199,
+     "both_maps_table": 0.2086,
+     "right": 0.7183,
      "right_map_alone": 0.627,
-     "said": 0.4129,
+     "said": 0.4132,
      "found": 0.3986
     },
     "Rutland": {
      "surveys": 7,
      "km2": 1.6,
-     "ours": 0.169,
-     "new_map_table": 0.2193,
+     "ours": 0.1683,
+     "new_map_table": 0.2192,
+     "both_maps_table": 0.1892,
      "right": 0.9008,
      "right_map_alone": 0.4864,
-     "said": 0.4417,
+     "said": 0.4408,
      "found": 0.2314
     },
     "Shropshire": {
      "surveys": 121,
      "km2": 35.2,
-     "ours": 0.1932,
+     "ours": 0.1931,
      "new_map_table": 0.2173,
-     "right": 0.7202,
+     "both_maps_table": 0.1998,
+     "right": 0.7198,
      "right_map_alone": 0.7138,
-     "said": 0.6749,
+     "said": 0.6742,
      "found": 0.6791
     },
     "Somerset": {
      "surveys": 119,
      "km2": 135.9,
-     "ours": 0.1936,
+     "ours": 0.1939,
      "new_map_table": 0.2326,
-     "right": 0.6798,
+     "both_maps_table": 0.2179,
+     "right": 0.6797,
      "right_map_alone": 0.6468,
-     "said": 0.4662,
+     "said": 0.4642,
      "found": 0.4783
     },
     "South Yorkshire": {
      "surveys": 85,
      "km2": 31.1,
-     "ours": 0.2557,
+     "ours": 0.2558,
      "new_map_table": 0.2828,
+     "both_maps_table": 0.2752,
      "right": 0.5527,
      "right_map_alone": 0.4502,
-     "said": 0.4625,
+     "said": 0.4605,
      "found": 0.4039
     },
     "Staffordshire": {
      "surveys": 80,
      "km2": 51.1,
-     "ours": 0.2286,
+     "ours": 0.229,
      "new_map_table": 0.2477,
+     "both_maps_table": 0.2485,
      "right": 0.6623,
      "right_map_alone": 0.6193,
-     "said": 0.5919,
+     "said": 0.5908,
      "found": 0.6179
     },
     "Suffolk": {
-     "surveys": 38,
-     "km2": 15.3,
-     "ours": 0.2074,
-     "new_map_table": 0.2092,
-     "right": 0.6733,
-     "right_map_alone": 0.6597,
-     "said": 0.5792,
-     "found": 0.6034
+     "surveys": 39,
+     "km2": 16.4,
+     "ours": 0.1991,
+     "new_map_table": 0.2053,
+     "both_maps_table": 0.1952,
+     "right": 0.6925,
+     "right_map_alone": 0.6785,
+     "said": 0.5931,
+     "found": 0.6273
     },
     "Surrey": {
      "surveys": 38,
      "km2": 18.1,
      "ours": 0.2184,
-     "new_map_table": 0.25,
+     "new_map_table": 0.2499,
+     "both_maps_table": 0.2317,
      "right": 0.6428,
      "right_map_alone": 0.5871,
-     "said": 0.3773,
+     "said": 0.3771,
      "found": 0.3834
     },
     "Tyne and Wear": {
      "surveys": 53,
      "km2": 27.4,
-     "ours": 0.1549,
+     "ours": 0.155,
      "new_map_table": 0.1937,
-     "right": 0.7779,
+     "both_maps_table": 0.184,
+     "right": 0.7778,
      "right_map_alone": 0.6543,
-     "said": 0.2251,
+     "said": 0.2254,
      "found": 0.2439
     },
     "Warwickshire": {
      "surveys": 64,
      "km2": 41.2,
-     "ours": 0.1915,
+     "ours": 0.1916,
      "new_map_table": 0.2001,
-     "right": 0.7138,
+     "both_maps_table": 0.1918,
+     "right": 0.7104,
      "right_map_alone": 0.6841,
-     "said": 0.4919,
+     "said": 0.4913,
      "found": 0.449
     },
     "West Midlands": {
@@ -1542,9 +1867,10 @@
      "km2": 9.4,
      "ours": 0.2294,
      "new_map_table": 0.2278,
-     "right": 0.6967,
+     "both_maps_table": 0.2406,
+     "right": 0.693,
      "right_map_alone": 0.6517,
-     "said": 0.6002,
+     "said": 0.5998,
      "found": 0.6625
     },
     "West Sussex": {
@@ -1552,39 +1878,43 @@
      "km2": 44.0,
      "ours": 0.1524,
      "new_map_table": 0.1874,
+     "both_maps_table": 0.1732,
      "right": 0.8049,
      "right_map_alone": 0.6805,
-     "said": 0.4251,
+     "said": 0.4257,
      "found": 0.4246
     },
     "West Yorkshire": {
      "surveys": 160,
      "km2": 53.7,
-     "ours": 0.2239,
+     "ours": 0.2238,
      "new_map_table": 0.2275,
-     "right": 0.676,
+     "both_maps_table": 0.2237,
+     "right": 0.6746,
      "right_map_alone": 0.6207,
-     "said": 0.5032,
+     "said": 0.5023,
      "found": 0.5048
     },
     "Wiltshire": {
      "surveys": 95,
      "km2": 89.2,
-     "ours": 0.2024,
+     "ours": 0.203,
      "new_map_table": 0.222,
+     "both_maps_table": 0.2026,
      "right": 0.6812,
      "right_map_alone": 0.6832,
-     "said": 0.3839,
+     "said": 0.3836,
      "found": 0.3445
     },
     "Worcestershire": {
      "surveys": 71,
      "km2": 43.3,
-     "ours": 0.1929,
+     "ours": 0.1928,
      "new_map_table": 0.2236,
+     "both_maps_table": 0.2138,
      "right": 0.7038,
      "right_map_alone": 0.6421,
-     "said": 0.578,
+     "said": 0.5781,
      "found": 0.5906
     }
    },
@@ -1592,436 +1922,604 @@
    "counties_where_table_is_as_good": [
     "Hertfordshire",
     "Leicestershire"
+   ],
+   "counties_where_both_maps_table_is_as_good": [
+    "Cumbria",
+    "Derbyshire",
+    "East Riding of Yorkshire",
+    "Hertfordshire",
+    "Leicestershire",
+    "Nottinghamshire",
+    "Suffolk",
+    "West Yorkshire",
+    "Wiltshire"
    ]
+  }
+ },
+ "other_ways_of_holding_back": {
+  "another_draw": {
+   "groups": 10,
+   "scores": {
+    "new_map_table": {
+     "brier": 0.2168,
+     "brier_survey": 0.2204,
+     "right": 0.6649,
+     "right_survey": 0.6551
+    },
+    "both_maps_table": {
+     "brier": 0.2038,
+     "brier_survey": 0.2088,
+     "right": 0.6811,
+     "right_survey": 0.6715
+    },
+    "ours": {
+     "brier": 0.1901,
+     "brier_survey": 0.1986,
+     "right": 0.7128,
+     "right_survey": 0.6986
+    }
+   },
+   "gain_over_new_map_table": {
+    "gain": 0.1231,
+    "low": 0.1057,
+    "high": 0.1397
+   },
+   "gain_over_new_map_table_each_survey_once": {
+    "gain": 0.0988,
+    "low": 0.0865,
+    "high": 0.1111
+   },
+   "gain_over_both_maps_table": {
+    "gain": 0.0673,
+    "low": 0.0508,
+    "high": 0.0839
+   },
+   "gain_over_both_maps_table_each_survey_once": {
+    "gain": 0.0486,
+    "low": 0.04,
+    "high": 0.0578
+   }
+  },
+  "gap_5_km": {
+   "groups": 10,
+   "scores": {
+    "new_map_table": {
+     "brier": 0.2176,
+     "brier_survey": 0.2212,
+     "right": 0.6649,
+     "right_survey": 0.6551
+    },
+    "both_maps_table": {
+     "brier": 0.2057,
+     "brier_survey": 0.2102,
+     "right": 0.6747,
+     "right_survey": 0.6664
+    },
+    "ours": {
+     "brier": 0.1973,
+     "brier_survey": 0.2069,
+     "right": 0.7026,
+     "right_survey": 0.6861
+    }
+   },
+   "gain_over_new_map_table": {
+    "gain": 0.0935,
+    "low": 0.0776,
+    "high": 0.1108
+   },
+   "gain_over_new_map_table_each_survey_once": {
+    "gain": 0.0647,
+    "low": 0.0525,
+    "high": 0.0769
+   },
+   "gain_over_both_maps_table": {
+    "gain": 0.0409,
+    "low": 0.0249,
+    "high": 0.0581
+   },
+   "gain_over_both_maps_table_each_survey_once": {
+    "gain": 0.0155,
+    "low": 0.0061,
+    "high": 0.0251
+   }
+  },
+  "blocks": {
+   "groups": 25,
+   "scores": {
+    "new_map_table": {
+     "brier": 0.2183,
+     "brier_survey": 0.222,
+     "right": 0.6649,
+     "right_survey": 0.6551
+    },
+    "both_maps_table": {
+     "brier": 0.2059,
+     "brier_survey": 0.2107,
+     "right": 0.6637,
+     "right_survey": 0.6541
+    },
+    "ours": {
+     "brier": 0.2038,
+     "brier_survey": 0.2116,
+     "right": 0.6712,
+     "right_survey": 0.6532
+    }
+   },
+   "gain_over_new_map_table": {
+    "gain": 0.0663,
+    "low": 0.047,
+    "high": 0.088
+   },
+   "gain_over_new_map_table_each_survey_once": {
+    "gain": 0.0471,
+    "low": 0.0264,
+    "high": 0.0716
+   },
+   "gain_over_both_maps_table": {
+    "gain": 0.0099,
+    "low": -0.0048,
+    "high": 0.0248
+   },
+   "gain_over_both_maps_table_each_survey_once": {
+    "gain": -0.0043,
+    "low": -0.013,
+    "high": 0.0067
+   }
   }
  },
  "sites": {
   "counties_held_back": {
    "size_only": {
-    "half_brier": 0.2507,
-    "little_brier": 0.1649,
-    "twenty_brier": 0.2016,
-    "range_held": 0.9359,
-    "range_width": 0.9668,
-    "off_by": 0.3334
+    "half_brier": 0.2509,
+    "little_brier": 0.1662,
+    "twenty_brier": 0.2008,
+    "range_held": 0.9346,
+    "range_width": 0.9662,
+    "off_by": 0.3332
    },
    "new_map_table": {
-    "half_brier": 0.2076,
-    "little_brier": 0.1447,
-    "twenty_brier": 0.1711,
-    "range_held": 0.9206,
-    "range_width": 0.8754,
-    "off_by": 0.2855
+    "half_brier": 0.2089,
+    "little_brier": 0.1458,
+    "twenty_brier": 0.1701,
+    "range_held": 0.9191,
+    "range_width": 0.8759,
+    "off_by": 0.2849
+   },
+   "both_maps_table": {
+    "half_brier": 0.1934,
+    "little_brier": 0.1394,
+    "twenty_brier": 0.1574,
+    "range_held": 0.9102,
+    "range_width": 0.8158,
+    "off_by": 0.2659
    },
    "ours": {
-    "half_brier": 0.1885,
-    "little_brier": 0.1378,
-    "twenty_brier": 0.156,
-    "range_held": 0.9051,
-    "range_width": 0.7918,
-    "off_by": 0.2585
+    "half_brier": 0.1899,
+    "little_brier": 0.1388,
+    "twenty_brier": 0.1547,
+    "range_held": 0.899,
+    "range_width": 0.7906,
+    "off_by": 0.2584
    },
    "ours_75": {
-    "half_brier": 0.1894,
-    "little_brier": 0.139,
-    "twenty_brier": 0.1565,
-    "range_held": 0.8814,
-    "range_width": 0.7707,
-    "off_by": 0.2585
+    "half_brier": 0.1914,
+    "little_brier": 0.1394,
+    "twenty_brier": 0.1543,
+    "range_held": 0.8781,
+    "range_width": 0.77,
+    "off_by": 0.2584
    },
    "ours_300": {
-    "half_brier": 0.1883,
-    "little_brier": 0.138,
-    "twenty_brier": 0.156,
-    "range_held": 0.915,
-    "range_width": 0.8115,
-    "off_by": 0.2585
+    "half_brier": 0.1899,
+    "little_brier": 0.139,
+    "twenty_brier": 0.1549,
+    "range_held": 0.9127,
+    "range_width": 0.8107,
+    "off_by": 0.2584
    },
    "believe_the_map": {
-    "half_brier": 0.3217,
-    "little_brier": 0.226,
-    "twenty_brier": 0.2853,
-    "off_by": 0.307
+    "half_brier": 0.325,
+    "little_brier": 0.2255,
+    "twenty_brier": 0.2808,
+    "off_by": 0.3066
    },
    "half_gain_over_new_map_table": {
-    "gain": 0.092,
-    "low": 0.0554,
-    "high": 0.1252
+    "gain": 0.0908,
+    "low": 0.0545,
+    "high": 0.1244
+   },
+   "half_gain_over_both_maps_table": {
+    "gain": 0.0178,
+    "low": -0.0068,
+    "high": 0.0424
    },
    "sites": 3929,
    "sites_20_ha": 2012,
    "held_by_size": {
-    "1 to 5 ha": 0.9878,
-    "5 to 20 ha": 0.9238,
-    "20 to 100 ha": 0.8719,
-    "100 ha or more": 0.847
+    "1 to 5 ha": 0.9909,
+    "5 to 20 ha": 0.9214,
+    "20 to 100 ha": 0.8565,
+    "100 ha or more": 0.8492
    },
    "calibration": {
     "half": [
      {
-      "sites": 73,
-      "said": 0.0834,
-      "found": 0.1233
+      "sites": 60,
+      "said": 0.086,
+      "found": 0.0833
      },
      {
-      "sites": 285,
+      "sites": 296,
       "said": 0.1634,
-      "found": 0.1228
+      "found": 0.1419
      },
      {
-      "sites": 569,
-      "said": 0.2563,
-      "found": 0.2953
+      "sites": 605,
+      "said": 0.2557,
+      "found": 0.2909
      },
      {
-      "sites": 490,
-      "said": 0.3501,
-      "found": 0.3673
+      "sites": 470,
+      "said": 0.3503,
+      "found": 0.3681
      },
      {
-      "sites": 446,
-      "said": 0.4541,
-      "found": 0.4888
+      "sites": 455,
+      "said": 0.4529,
+      "found": 0.4901
      },
      {
-      "sites": 330,
-      "said": 0.5515,
-      "found": 0.5909
+      "sites": 355,
+      "said": 0.5503,
+      "found": 0.5915
      },
      {
-      "sites": 352,
-      "said": 0.6568,
-      "found": 0.6023
+      "sites": 338,
+      "said": 0.657,
+      "found": 0.6243
      },
      {
-      "sites": 635,
-      "said": 0.7546,
-      "found": 0.7543
+      "sites": 637,
+      "said": 0.7576,
+      "found": 0.7441
      },
      {
-      "sites": 600,
-      "said": 0.8485,
-      "found": 0.8633
+      "sites": 570,
+      "said": 0.8489,
+      "found": 0.8614
      },
      {
-      "sites": 149,
-      "said": 0.9241,
-      "found": 0.9664
+      "sites": 143,
+      "said": 0.9224,
+      "found": 0.958
      }
     ],
     "little": [
      {
-      "sites": 1486,
-      "said": 0.0539,
-      "found": 0.0585
+      "sites": 1451,
+      "said": 0.0538,
+      "found": 0.0606
      },
      {
-      "sites": 770,
-      "said": 0.1487,
-      "found": 0.1481
+      "sites": 769,
+      "said": 0.1465,
+      "found": 0.1391
      },
      {
-      "sites": 555,
-      "said": 0.2516,
-      "found": 0.236
+      "sites": 595,
+      "said": 0.2508,
+      "found": 0.2319
      },
      {
-      "sites": 505,
-      "said": 0.3527,
-      "found": 0.3505
+      "sites": 487,
+      "said": 0.3517,
+      "found": 0.3511
      },
      {
-      "sites": 368,
-      "said": 0.4451,
-      "found": 0.4728
+      "sites": 375,
+      "said": 0.4477,
+      "found": 0.4827
      },
      {
-      "sites": 183,
-      "said": 0.5459,
-      "found": 0.5792
+      "sites": 186,
+      "said": 0.5478,
+      "found": 0.6022
      },
      {
-      "sites": 62,
-      "said": 0.636,
-      "found": 0.6613
+      "sites": 66,
+      "said": 0.6351,
+      "found": 0.6212
      }
     ],
     "twenty": [
      {
-      "sites": 143,
-      "said": 0.0591,
-      "found": 0.0699
+      "sites": 140,
+      "said": 0.0587,
+      "found": 0.0714
      },
      {
-      "sites": 168,
-      "said": 0.1502,
-      "found": 0.1548
+      "sites": 170,
+      "said": 0.1498,
+      "found": 0.1412
      },
      {
-      "sites": 152,
-      "said": 0.2506,
-      "found": 0.2829
+      "sites": 146,
+      "said": 0.2496,
+      "found": 0.2877
      },
      {
-      "sites": 132,
-      "said": 0.3525,
-      "found": 0.3864
+      "sites": 147,
+      "said": 0.3522,
+      "found": 0.415
      },
      {
-      "sites": 161,
-      "said": 0.4515,
-      "found": 0.4596
+      "sites": 150,
+      "said": 0.4548,
+      "found": 0.4667
      },
      {
-      "sites": 169,
-      "said": 0.5566,
-      "found": 0.5621
+      "sites": 159,
+      "said": 0.5531,
+      "found": 0.5849
      },
      {
-      "sites": 194,
-      "said": 0.6593,
-      "found": 0.6237
+      "sites": 205,
+      "said": 0.6573,
+      "found": 0.6293
      },
      {
-      "sites": 249,
-      "said": 0.7549,
-      "found": 0.7631
+      "sites": 239,
+      "said": 0.7561,
+      "found": 0.7573
      },
      {
-      "sites": 264,
-      "said": 0.8572,
-      "found": 0.8258
+      "sites": 273,
+      "said": 0.8542,
+      "found": 0.8242
      },
      {
-      "sites": 380,
-      "said": 0.9583,
-      "found": 0.9684
+      "sites": 383,
+      "said": 0.9587,
+      "found": 0.9765
      }
     ]
    },
    "map_says_none": {
-    "sites": 727,
-    "found_little": 0.5048,
-    "found_half": 0.2586
+    "sites": 713,
+    "found_little": 0.5091,
+    "found_half": 0.2623
    },
    "map_says_all": {
-    "sites": 1548,
-    "found_little": 0.1453,
-    "found_half": 0.7016
+    "sites": 1497,
+    "found_little": 0.149,
+    "found_half": 0.6974
    }
   },
   "surveys_held_back": {
    "size_only": {
     "half_brier": 0.2495,
-    "little_brier": 0.1641,
-    "twenty_brier": 0.2005,
-    "range_held": 0.9351,
-    "range_width": 0.9661,
-    "off_by": 0.3334
+    "little_brier": 0.1654,
+    "twenty_brier": 0.1995,
+    "range_held": 0.9323,
+    "range_width": 0.9654,
+    "off_by": 0.3332
    },
    "new_map_table": {
-    "half_brier": 0.2053,
-    "little_brier": 0.1438,
-    "twenty_brier": 0.1688,
-    "range_held": 0.9206,
-    "range_width": 0.874,
-    "off_by": 0.2835
+    "half_brier": 0.2063,
+    "little_brier": 0.1446,
+    "twenty_brier": 0.1677,
+    "range_held": 0.9224,
+    "range_width": 0.875,
+    "off_by": 0.283
+   },
+   "both_maps_table": {
+    "half_brier": 0.1906,
+    "little_brier": 0.1383,
+    "twenty_brier": 0.1554,
+    "range_held": 0.9147,
+    "range_width": 0.8153,
+    "off_by": 0.2637
    },
    "ours": {
-    "half_brier": 0.1727,
-    "little_brier": 0.1324,
-    "twenty_brier": 0.1427,
-    "range_held": 0.9196,
-    "range_width": 0.7769,
-    "off_by": 0.2413
+    "half_brier": 0.1737,
+    "little_brier": 0.1329,
+    "twenty_brier": 0.1407,
+    "range_held": 0.9137,
+    "range_width": 0.7727,
+    "off_by": 0.2411
    },
    "ours_75": {
-    "half_brier": 0.1739,
-    "little_brier": 0.1337,
-    "twenty_brier": 0.1436,
-    "range_held": 0.8972,
-    "range_width": 0.7551,
-    "off_by": 0.2413
+    "half_brier": 0.1748,
+    "little_brier": 0.1336,
+    "twenty_brier": 0.1415,
+    "range_held": 0.8926,
+    "range_width": 0.7489,
+    "off_by": 0.2411
    },
    "ours_300": {
-    "half_brier": 0.1732,
-    "little_brier": 0.1332,
-    "twenty_brier": 0.1431,
-    "range_held": 0.9303,
-    "range_width": 0.7994,
-    "off_by": 0.2413
+    "half_brier": 0.1741,
+    "little_brier": 0.1337,
+    "twenty_brier": 0.1415,
+    "range_held": 0.9292,
+    "range_width": 0.7951,
+    "off_by": 0.2411
    },
    "believe_the_map": {
-    "half_brier": 0.3217,
-    "little_brier": 0.226,
-    "twenty_brier": 0.2853,
-    "off_by": 0.307
+    "half_brier": 0.325,
+    "little_brier": 0.2255,
+    "twenty_brier": 0.2808,
+    "off_by": 0.3066
    },
    "half_gain_over_new_map_table": {
-    "gain": 0.159,
-    "low": 0.1385,
-    "high": 0.1798
+    "gain": 0.1579,
+    "low": 0.1376,
+    "high": 0.1789
+   },
+   "half_gain_over_both_maps_table": {
+    "gain": 0.0886,
+    "low": 0.069,
+    "high": 0.1076
    },
    "sites": 3929,
    "sites_20_ha": 2012,
    "held_by_size": {
     "1 to 5 ha": 0.9741,
-    "5 to 20 ha": 0.9349,
-    "20 to 100 ha": 0.8924,
-    "100 ha or more": 0.8914
+    "5 to 20 ha": 0.9302,
+    "20 to 100 ha": 0.8821,
+    "100 ha or more": 0.8891
    },
    "calibration": {
     "half": [
      {
-      "sites": 101,
-      "said": 0.0782,
-      "found": 0.0396
+      "sites": 98,
+      "said": 0.0826,
+      "found": 0.0204
      },
      {
-      "sites": 301,
-      "said": 0.1554,
-      "found": 0.1262
+      "sites": 325,
+      "said": 0.1589,
+      "found": 0.1354
      },
      {
-      "sites": 473,
-      "said": 0.2583,
-      "found": 0.2368
+      "sites": 530,
+      "said": 0.2612,
+      "found": 0.2377
      },
      {
-      "sites": 519,
+      "sites": 474,
       "said": 0.3494,
-      "found": 0.3314
+      "found": 0.3376
      },
      {
-      "sites": 356,
-      "said": 0.4511,
-      "found": 0.4157
+      "sites": 349,
+      "said": 0.4542,
+      "found": 0.4556
      },
      {
       "sites": 321,
-      "said": 0.5546,
-      "found": 0.5732
+      "said": 0.5529,
+      "found": 0.5389
      },
      {
-      "sites": 371,
-      "said": 0.6583,
-      "found": 0.6981
+      "sites": 360,
+      "said": 0.6541,
+      "found": 0.7222
      },
      {
-      "sites": 636,
-      "said": 0.7588,
-      "found": 0.7642
+      "sites": 617,
+      "said": 0.7587,
+      "found": 0.7666
      },
      {
-      "sites": 618,
-      "said": 0.8508,
-      "found": 0.8689
+      "sites": 651,
+      "said": 0.8518,
+      "found": 0.8464
      },
      {
-      "sites": 233,
-      "said": 0.9265,
-      "found": 0.9356
+      "sites": 204,
+      "said": 0.9228,
+      "found": 0.951
      }
     ],
     "little": [
      {
-      "sites": 1600,
-      "said": 0.052,
-      "found": 0.0488
+      "sites": 1572,
+      "said": 0.0515,
+      "found": 0.0477
      },
      {
-      "sites": 707,
-      "said": 0.1484,
-      "found": 0.1485
+      "sites": 697,
+      "said": 0.1458,
+      "found": 0.1449
      },
      {
-      "sites": 538,
-      "said": 0.2536,
-      "found": 0.2621
+      "sites": 563,
+      "said": 0.2531,
+      "found": 0.2611
      },
      {
-      "sites": 426,
-      "said": 0.3552,
-      "found": 0.3498
+      "sites": 414,
+      "said": 0.3509,
+      "found": 0.3454
      },
      {
-      "sites": 392,
+      "sites": 400,
       "said": 0.4529,
-      "found": 0.4872
+      "found": 0.48
      },
      {
-      "sites": 193,
-      "said": 0.545,
-      "found": 0.6114
+      "sites": 200,
+      "said": 0.5446,
+      "found": 0.62
      },
      {
-      "sites": 73,
-      "said": 0.6381,
-      "found": 0.6575
+      "sites": 83,
+      "said": 0.6317,
+      "found": 0.6747
      }
     ],
     "twenty": [
      {
-      "sites": 143,
-      "said": 0.0535,
-      "found": 0.0559
+      "sites": 153,
+      "said": 0.0552,
+      "found": 0.0392
      },
      {
-      "sites": 173,
-      "said": 0.1514,
-      "found": 0.1156
+      "sites": 177,
+      "said": 0.1558,
+      "found": 0.1186
      },
      {
-      "sites": 136,
-      "said": 0.2443,
-      "found": 0.2721
+      "sites": 128,
+      "said": 0.2542,
+      "found": 0.2969
      },
      {
       "sites": 145,
-      "said": 0.3547,
+      "said": 0.3582,
       "found": 0.3655
      },
      {
-      "sites": 170,
-      "said": 0.454,
-      "found": 0.4118
+      "sites": 161,
+      "said": 0.4573,
+      "found": 0.4534
      },
      {
-      "sites": 144,
-      "said": 0.555,
-      "found": 0.5139
+      "sites": 143,
+      "said": 0.5555,
+      "found": 0.5105
      },
      {
-      "sites": 183,
-      "said": 0.6549,
-      "found": 0.6175
+      "sites": 189,
+      "said": 0.6551,
+      "found": 0.6508
      },
      {
-      "sites": 238,
-      "said": 0.7529,
-      "found": 0.7773
+      "sites": 226,
+      "said": 0.7541,
+      "found": 0.7699
      },
      {
-      "sites": 281,
-      "said": 0.8554,
-      "found": 0.8754
+      "sites": 265,
+      "said": 0.8549,
+      "found": 0.8717
      },
      {
-      "sites": 399,
-      "said": 0.9649,
-      "found": 0.9774
+      "sites": 425,
+      "said": 0.9636,
+      "found": 0.9812
      }
     ]
    },
    "map_says_none": {
-    "sites": 727,
-    "found_little": 0.5048,
-    "found_half": 0.2586
+    "sites": 713,
+    "found_little": 0.5091,
+    "found_half": 0.2623
    },
    "map_says_all": {
-    "sites": 1548,
-    "found_little": 0.1453,
-    "found_half": 0.7016
+    "sites": 1497,
+    "found_little": 0.149,
+    "found_half": 0.6974
    }
   }
  }

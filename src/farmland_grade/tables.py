@@ -84,7 +84,7 @@ def surveys() -> dict:
         rows = list(csv.DictReader(f))
     number = lambda k: np.array([float(r[k]) if r[k] else np.nan for r in rows])  # noqa: E731
     return {"survey": [r["survey"] for r in rows], "year": [int(r["year"]) if r["year"] else None for r in rows], "report": [REPORT + r["report"] if r["report"] else None for r in rows],
-            "expected": number("expected"), "found": number("found"), "hectares": number("hectares")}
+            "expected": number("expected"), "found": number("found"), "hectares": number("hectares"), "found_all": number("found_all"), "hectares_all": number("hectares_all")}
 
 
 @lru_cache(maxsize=1)
@@ -104,15 +104,26 @@ def how_good() -> dict:
     return json.loads((folder() / "how_good.json").read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=1)
-def by_county() -> list[dict]:
-    with open(folder() / "by_county.csv", encoding="utf-8", newline="") as f:
+def _found(name: str) -> list[dict]:
+    with open(folder() / name, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         r["surveys"], r["km2_surveyed"] = int(r["surveys"]), float(r["km2_surveyed"])
         for k in ("found_3a_or_better", "low", "high"):
             r[k] = float(r[k]) if r[k] else None
     return rows
+
+
+@lru_cache(maxsize=1)
+def by_county() -> list[dict]:
+    """What surveys found for each grade of the new map, by county."""
+    return _found("by_county.csv")
+
+
+@lru_cache(maxsize=1)
+def both_maps() -> list[dict]:
+    """What surveys found for each pair of grades, new map and old map. The model uses ``rates`` instead, where thin pairs are pulled."""
+    return _found("both_maps.csv")
 
 
 def counties() -> list[str]:

@@ -79,6 +79,49 @@ def test_the_county_table_is_whole_and_every_row_has_its_caution():
     assert abs(england["km2_surveyed"] - sum(r["km2_surveyed"] for r in rows if r["county"] != "England" and r["new_map_says"] == "any")) < 3
 
 
+def every_square():
+    """Every surveyed square of farmland, from the published tables alone: survey, grade found, new map, old map and county."""
+    where, survey, grade = tables._surveyed()
+    farm = grade <= 6
+    e, n = (where[farm] % tables.WIDE) * 50 + 25, (where[farm] // tables.WIDE) * 50 + 25
+    return survey[farm].astype(int), grade[farm] <= 3, *(tables.at(k, e, n) for k in ("new", "old", "county"))
+
+
+def test_what_each_survey_found_is_counted_on_all_of_its_squares():
+    s, (survey, good, new, _, county) = tables.surveys(), every_square()
+    both = (new >= 1) & (new <= 6) & (county > 0)
+    for use, found, size in ((both, "found", "hectares"), (np.ones(len(good), bool), "found_all", "hectares_all")):
+        many, best = np.bincount(survey[use], minlength=4405), np.bincount(survey[use], good[use], 4405)
+        some = many > 0
+        assert np.allclose(s[found][some], best[some] / many[some], atol=6e-5) and np.allclose(s[size][some], many[some] / 4)
+        assert np.isnan(s[found][~some]).all()
+
+
+def test_the_two_maps_table_is_what_surveys_found_and_not_the_models_table():
+    survey, good, new, old, county = every_square()
+    old = np.where((old == 0) | (old > 5), 7, old)
+    names, seen = {"1": 1, "2": 2, "3a": 3, "3b": 4, "4": 5, "5": 6}, 0
+    for r in tables.both_maps():
+        use = (new == names[r["new_map_says"]]) & (old == (7 if r["old_map_says"] == "no grade" else int(r["old_map_says"]))) & (county > 0)
+        assert r["surveys"] == len(np.unique(survey[use])) and abs(r["km2_surveyed"] - use.sum() / 400) < 0.051 and r["read_this"]
+        if r["surveys"] < 10:
+            assert r["found_3a_or_better"] is None
+            continue
+        assert abs(r["found_3a_or_better"] - good[use].mean()) < 6e-4 and r["low"] <= r["found_3a_or_better"] <= r["high"]
+        seen += 1
+    assert seen == 34
+
+
+def test_a_dot_on_the_page_says_the_same_as_the_tool():
+    """The popup of a survey and the tool's answer for a site inside it come from the same squares."""
+    page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    dots = json.loads(page.split("const DATA=")[1].split(";\n")[0].replace("<\\/", "</"))["surveys"]
+    s = tables.surveys()
+    known = np.flatnonzero(np.isfinite(s["found"]))
+    assert len(dots) == len(known) == 4111
+    assert [[d[2], d[8], d[9]] for d in dots] == [[s["found"][i], s["found_all"][i], s["hectares_all"][i]] for i in known]
+
+
 def test_the_table_beats_believing_the_map_on_the_published_surveys():
     s = tables.surveys()
     ok = np.isfinite(s["found"])
