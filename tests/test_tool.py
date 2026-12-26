@@ -1,0 +1,247 @@
+import csv
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from farmland_grade import cli, tables, tool
+from farmland_grade.model import CELL, PULL, REACH, alike, nearby, outcome
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def box(e, n, side):
+    return {"type": "Polygon", "coordinates": [[[e, n], [e + side, n], [e + side, n + side], [e, n + side], [e, n]]]}
+
+
+# --- the sums
+
+
+def test_one_survey_moves_the_chance_less_with_distance():
+    middle, more, weight = np.array([[250.0, 250.0]]), np.array([0.5]), np.array([1.0])
+    got = nearby([[250, 250], [250 + REACH, 250], [250 + 5 * REACH + CELL, 250]], middle, more, weight)
+    far = np.exp(-1)
+    assert np.allclose(got, [0.5 / (1 + PULL), 0.5 * far / (far + PULL), 0])
+
+
+def test_no_surveys_near_by_changes_nothing():
+    assert nearby([[0, 0]], np.empty((0, 2)), np.empty(0), np.empty(0)).tolist() == [0]
+
+
+def test_alike_weighs_a_tenth_in_share_like_a_doubling_in_size():
+    got = alike(0.5, 10, [0.5, 0.6, 0.5, 0.9], [10, 10, 21, 10], many=3)
+    assert got.tolist() == [0, 1, 2]
+
+
+def test_outcome_counts():
+    o = outcome([0, 0.05, 0.1, 0.5, 1])
+    assert o["little"] == 0.4 and o["half"] == 0.4 and o["low"] <= o["middle"] <= o["high"]
+
+
+def test_the_quick_sum_in_the_test_is_the_same_as_the_tools():
+    for x in ("scipy", "pandas"):
+        pytest.importorskip(x)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from methods import quick_nearby
+
+    rng = np.random.default_rng(0)
+    xy, p = rng.uniform(0, 60_000, (300, 2)), tables.pieces()
+    middle, more, weight = rng.uniform(0, 60_000, (80, 2)), rng.normal(0, 0.3, 80), rng.random(80)
+    assert np.allclose(nearby(xy, middle, more, weight), quick_nearby(xy, middle, more, weight))
+    real = np.array([[545_000, 258_000], [180_000, 40_000], [400_000, 600_000]], float)
+    assert np.allclose(nearby(real, p["middle"], p["more"], p["weight"]), quick_nearby(real, p["middle"].astype(float), p["more"], p["weight"]), atol=1e-5)
+
+
+# --- the tables
+
+
+def test_the_tables_fit_each_other():
+    s, p, r = tables.surveys(), tables.pieces(), np.array(tables.rates()["rates"])
+    assert len(s["survey"]) == len(set(s["survey"])) == 4405
+    assert p["survey"].max() < len(s["survey"]) and len(tables.counties()) == 47
+    assert r.shape == (6, 7) and (r > 0).all() and (r < 1).all()
+    assert {y for y in s["year"] if y} == set(range(1988, 2000))
+    known = s["found"][np.isfinite(s["found"])]
+    assert len(known) == 4111 and known.min() >= 0 and known.max() <= 1
+
+
+def test_the_county_table_is_whole_and_every_row_has_its_caution():
+    rows = tables.by_county()
+    assert len(rows) == 48 * 7 and {r["county"] for r in rows} == {"England", *tables.counties()}
+    for r in rows:
+        assert r["read_this"]
+        assert (r["found_3a_or_better"] is None) == (r["surveys"] < 10)
+        if r["low"] is not None:
+            assert r["low"] <= r["found_3a_or_better"] <= r["high"]
+    england = next(r for r in rows if r["county"] == "England" and r["new_map_says"] == "any")
+    assert abs(england["km2_surveyed"] - sum(r["km2_surveyed"] for r in rows if r["county"] != "England" and r["new_map_says"] == "any")) < 3
+
+
+def test_the_table_beats_believing_the_map_on_the_published_surveys():
+    s = tables.surveys()
+    ok = np.isfinite(s["found"])
+    assert np.average(np.abs(s["expected"] - s["found"])[ok], weights=s["hectares"][ok]) < 0.35
+    assert np.corrcoef(s["expected"][ok], s["found"][ok])[0, 1] > 0.5  # expected was worked out with the survey held back
+
+
+def test_the_page_holds_the_same_chances_as_the_tool():
+    k, rng, seen = np.load(ROOT / "data/km.npz"), np.random.default_rng(11), 0
+    row, col = np.nonzero(k["farm"] >= 80)
+    for i in rng.permutation(len(row)):
+        try:
+            r = tool.check(boundary=box(80_000 + 1000 * int(col[i]), 5_000 + 1000 * int(row[i]), 1000))
+        except tool.CannotAnswer:
+            continue
+        if r["already_surveyed"]["surveys"]:
+            continue
+        assert abs(r["chance"]["expected_share_3a_or_better"] - (int(k["chance"][row[i], col[i]]) - 1) / 200) < 0.006
+        seen += 1
+        if seen == 25:
+            return
+    pytest.fail("not enough squares")
+
+
+# --- one site
+
+
+def test_an_ordinary_site():
+    r = tool.check("52.1, 0.1", 25)
+    c = r["chance"]
+    assert r["site"]["county"] == "Cambridgeshire"
+    assert c["found_half_or_more"] + c["found_in_between"] + c["found_under_a_tenth"] == c["alike_surveys"] == 150
+    assert 0 < c["expected_share_3a_or_better"] < 1 and c["share_range_8_in_10"][0] <= c["share_range_8_in_10"][1]
+    assert tool.NOT_A_GRADE in r["read_this"] and tool.NOT_FIELD in r["read_this"]
+    assert any("circle" in x for x in r["read_this"])
+
+
+def test_a_place_a_grid_reference_and_a_boundary_agree():
+    e, n = tables.to_grid().transform(0.1, 52.1)
+    a, b = tool.check("52.1, 0.1", 25), tool.check(f"{e:.0f}, {n:.0f}", 25)
+    assert abs(a["chance"]["expected_share_3a_or_better"] - b["chance"]["expected_share_3a_or_better"]) < 0.01
+    m = tool.check(boundary=json.dumps({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {}, "geometry": box(e - 250, n - 250, 500)}]}))
+    assert m["site"]["hectares"] == 25 and abs(a["chance"]["expected_share_3a_or_better"] - m["chance"]["expected_share_3a_or_better"]) < 0.05
+
+
+def test_a_postcode_without_a_space_is_the_same_place():
+    a, b = tool.place("PE132AB"), tool.place("pe13 2ab")
+    assert a == b and a["name"] == "PE13 2AB"
+    assert abs(a["e"] - 546_000) < 6_000 and abs(a["n"] - 309_000) < 6_000  # Wisbech, not Peterborough
+
+
+@pytest.mark.parametrize("where, size, words", [
+    ("", 5, "Say where"), ("PE13", 5, "only part of a postcode"), ("CF10 3AT", 5, "not a postcode in use in England"), ("ZZ99 9ZZ", 5, "not a postcode in use"),
+    ("somewhere nice", 5, "not a full postcode"), ("12, 13", 5, "does not look like a place in England"), ("51.8, -3.2", 5, "not in England"), ("55.95, -3.19", 5, "not in England"),
+    ("53.0, 0.7", 5, "not in England"), ("SW1A 1AA", 5, "built-up"), ("52.1, 0.1", None, "size of the site"), ("52.1, 0.1", "", "size of the site"), ("52.1, 0.1", "big", "number of hectares"),
+    ("52.1, 0.1", 0.5, "1 hectare or more"), ("52.1, 0.1", -3, "1 hectare or more"), ("52.1, 0.1", float("nan"), "1 hectare or more"), ("52.1, 0.1", 90_000, "more than this tool takes"),
+])
+def test_what_it_cannot_answer_it_says_in_words(where, size, words):
+    with pytest.raises(tool.CannotAnswer, match=words):
+        tool.check(where, size)
+
+
+@pytest.mark.parametrize("shape, words", [
+    ("not json", "could not be read"), ({"type": "Point", "coordinates": [0.1, 52.1]}, "no polygon"), ({"type": "Polygon", "coordinates": [[[52.1, 0.1], [52.2, 0.1], [52.2, 0.2], [52.1, 0.1]]]}, "latitude before longitude"),
+    ({"type": "Polygon", "coordinates": [[[100, 10], [101, 10], [101, 11], [100, 10]]]}, "not in Britain"), (box(545_000, 258_000, 20), "1 hectare or more"), ([], "could not be read"),
+])
+def test_bad_boundaries(shape, words):
+    with pytest.raises(tool.CannotAnswer, match=words):
+        tool.check(boundary=shape)
+
+
+def test_a_site_across_the_scottish_border_says_what_was_left_out():
+    r = None
+    for n in range(646_000, 657_000, 250):  # along the border by Berwick
+        new, county = (tables.at(k, [392_000 + x for x in range(25, 1000, 50)] * 20, [n + y for y in range(25, 1000, 50) for _ in range(20)]) for k in ("new", "county"))
+        out = ((new == 0) & (county == 0)).mean()
+        if 0.1 < out < 0.4:
+            r = tool.check(boundary=box(392_000, n, 1000))
+            break
+    assert r and any("outside England" in x for x in r["read_this"])
+
+
+def test_a_surveyed_site_shows_its_survey_first_and_leaves_it_out_of_the_sums():
+    s = tables.surveys()
+    where, survey, grade = tables._surveyed()
+    i = int(np.nanargmax(np.where(np.array(s["hectares"]) < 300, s["hectares"], np.nan)))
+    mine = np.flatnonzero((survey == i) & (grade <= 6))
+    spot = where[mine[len(mine) // 2]]
+    e, n = int(spot % tables.WIDE) * 50 + 25, int(spot // tables.WIDE) * 50 + 25
+    r = tool.check(f"{e}, {n}", 5)
+    assert s["survey"][i] in [x["survey"] for x in r["already_surveyed"]["surveys"]]
+    assert "already lies in a detailed survey" in r["read_this"][0]
+    assert r["nearest_other_survey_km"] > 0
+
+
+def test_far_from_any_survey_it_says_so_first():
+    k = np.load(ROOT / "data/km.npz")
+    row, col = np.nonzero((k["farm"] >= 90) & (k["near"] >= 60))  # 15 km or more
+    r = tool.check(boundary=box(80_000 + 1000 * int(col[0]), 5_000 + 1000 * int(row[0]), 1000))
+    assert r["nearest_other_survey_km"] > 10 and r["read_this"][0].startswith("Take care: the nearest other survey")
+    assert r["how_good"]["test"] == "with no survey for at least 5 km"
+
+
+# --- several sites, and counties
+
+
+def test_compare_sorts_and_keeps_the_ones_without_an_answer(tmp_path, capsys):
+    (tmp_path / "in.csv").write_text("Name,Where,Hectares\nA,\"52.1, 0.1\",25\nB,\"50.6, -4.5\",40\nC,\"51.8, -3.2\",10\nD,\"52.5, 1.0\",\n", encoding="utf-8-sig")
+    assert cli.main(["compare", str(tmp_path / "in.csv"), "--csv", str(tmp_path / "out.csv")]) == 0
+    assert "No answer for C" in capsys.readouterr().out
+    with open(tmp_path / "out.csv", encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 4 and all(r["read_this"] for r in rows)
+    share = [float(r["expected_share_3a_or_better"]) for r in rows if r["expected_share_3a_or_better"]]
+    assert share == sorted(share) and len(share) == 2
+    assert {r["name"] for r in rows if r["no_answer"]} == {"C", "D"}
+
+
+def test_compare_refuses_nonsense(tmp_path, capsys):
+    (tmp_path / "x.csv").write_text("place\nKent\n")
+    assert cli.main(["compare", str(tmp_path / "x.csv")]) == 2
+    assert "column names" in capsys.readouterr().err
+    assert cli.main(["compare", str(tmp_path / "none.csv")]) == 1
+    assert "Could not open" in capsys.readouterr().err
+    with pytest.raises(tool.CannotAnswer):
+        tool.compare([])
+
+
+@pytest.mark.parametrize("name, want", [("kent", "Kent"), ("Durham", "County Durham"), ("London", "Greater London"), ("England", "England"), ("Isle of Wight", "Isle of Wight")])
+def test_county_names(name, want):
+    r = tool.county(name)
+    assert r["county"] == want and len(r["table"]) == 7
+
+
+def test_every_county_answers_and_a_district_is_refused():
+    for c in tables.counties():
+        assert tool.county(c)["county"] == c
+    for bad in ("Leeds", "", "Yorkshire"):
+        with pytest.raises(tool.CannotAnswer, match="not one of the 47"):
+            tool.county(bad)
+
+
+def test_command_line(capsys):
+    assert cli.main(["county", "Somerset"]) == 0
+    assert "not the grade of any field" in capsys.readouterr().out
+    assert cli.main(["check", "52.1, 0.1", "--hectares", "25", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["chance"]["alike_surveys"] == 150
+    assert cli.main(["check", "52.1, 0.1"]) == 2
+    assert "size of the site" in capsys.readouterr().err
+    assert cli.main(["check", "--boundary", "nowhere.geojson"]) == 1
+
+
+def test_mcp_passes_the_reason_on():
+    pytest.importorskip("mcp")
+    import asyncio
+
+    from mcp.server.mcpserver.exceptions import ToolError
+
+    from farmland_grade import mcp_server
+
+    assert {t.name for t in asyncio.run(mcp_server.server.list_tools())} == {"check_site", "compare_sites", "county_table"}
+    with pytest.raises(ToolError, match="size of the site"):
+        mcp_server.check_site("52.1, 0.1")
+    with pytest.raises(ToolError, match="not one of the 47"):
+        mcp_server.county_table("Leeds")
+    assert mcp_server.check_site("52.1, 0.1", 25)["chance"]["alike_surveys"] == 150

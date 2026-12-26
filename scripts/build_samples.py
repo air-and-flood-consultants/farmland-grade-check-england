@@ -55,6 +55,9 @@ def main() -> None:
     both = (which != back) & (grade <= 6) & (first <= 6)
     print(f"surveyed twice as farmland: {both.sum():,}; same side of the 3a line {np.mean((grade[both] <= 3) == (first[both] <= 3)):.3f}; same grade {np.mean(grade[both] == first[both]):.3f}")
 
+    twice = {"squares_in_two_surveys": int(both.sum()), "same_side_of_3a": round(float(np.mean((grade[both] <= 3) == (first[both] <= 3))), 4), "same_grade": round(float(np.mean(grade[both] == first[both])), 4)}
+    (Path(__file__).resolve().parents[1] / "results/surveyed_twice.json").write_text(json.dumps(twice, indent=1) + "\n")
+
     row, col = np.nonzero((grade > 0) & (grade <= 6))
     out = pd.DataFrame({"e": WEST + col * SIDE + SIDE // 2, "n": SOUTH + row * SIDE + SIDE // 2, "survey": np.array(["", *names])[which[row, col]], "grade": grade[row, col]})
     out["year"] = out.survey.map(d.drop_duplicates("survey").set_index("survey").year)
