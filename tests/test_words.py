@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from farmland_grade import cli, model, tables
+from farmland_grade import cli, model, tables, tool
 from farmland_grade.tool import pct
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +21,7 @@ COUNTY, SURVEY = M["squares"]["counties_held_back"], M["squares"]["surveys_held_
 SITE, NEAR = M["sites"]["counties_held_back"], M["sites"]["surveys_held_back"]
 RATES = tables.rates()
 FAR = RATES["farmland_to_survey_km"]
+FIVE = next(p for p in tables.both_maps() if (p["new_map_says"], p["old_map_says"]) == ("5", "5"))
 NUMBER = re.compile(r"\d+(?:\.\d+)?%|(?<![\d.])0\.\d{2,3}(?!\d)")
 
 
@@ -81,6 +82,11 @@ def readme():
     yield f"whatever the map says, it is {c1} in Cornwall, {c2} in County Durham and {c3} in England"
     yield f"old map says 2, surveys found best farmland on {pair('3a', '2')}. Where the old map says 4, on {pair('3a', '4').replace(' of the land', '')}."
     yield f"Little of it was surveyed ({M['surveyed']['by_new_map']['6']['km2']:.0f} km²)"
+    yield f"On about {pct(RATES['farmland_without_a_chance'])} of England's farmland the tool gives no chance"
+    yield f"Only {FIVE['surveys']} surveys looked at such land, on {FIVE['km2_surveyed']:g} km² in all"
+    south = COUNTY["by_region"]["London and South East"]
+    assert south["surveys"] == max(x["surveys"] for x in COUNTY["by_region"].values()) and south["gain"]["gain"] <= 0  # "the most surveys", "no better"
+    yield f"With whole counties held back, the tool did no better than the two maps alone in London and the South East, which has the most surveys ({south['surveys']:,}): {span(south['gain'])}"
     for n, k in {"Both maps, turned into chances (the strongest simple method)": "gain_over_both_maps_table", "New map alone, turned into chances": "gain_over_new_map_table"}.items():
         yield f"| {n} | {span(COUNTY[k])} | {span(SURVEY[k])} |"
         k += "_each_survey_once"
@@ -89,7 +95,7 @@ def readme():
     assert COUNTY["gain_over_both_maps_table_each_survey_once"]["low"] < 0  # "cannot be told from nothing"
     assert min((v["brier"], k) for k, v in a.items() if k != "ours")[1] == "both_maps_table"  # "the strongest simple method"
     from_maps = [(x["new_map_table"]["brier"] - x["both_maps_table"]["brier"]) / (x["new_map_table"]["brier"] - x["ours"]["brier"]) for x in (a, b)]
-    assert abs(from_maps[0] - 2 / 3) < 0.03 and abs(from_maps[1] - 1 / 2) < 0.03, from_maps  # "two thirds of it ... and about half"
+    assert abs(from_maps[0] - 0.7) < 0.03 and abs(from_maps[1] - 1 / 2) < 0.03, from_maps  # "seven tenths of it ... and about half"
     r = by_region()
     yield f"most in the {r[0][0]} ({one(r[0][1])}) and the {r[1][0]} ({one(r[1][1])}). In the other regions it is {one(r[-1][1])} to {one(r[2][1])}."
     yield f"more often in {len(bad)} of {COUNTY['counties_20_surveys']} counties"
@@ -149,17 +155,30 @@ def method():
     yield f"ones we use scored {d3(h['counties']['used'])} and {d3(h['surveys']['used'])} on the same halves, and the new map's table {d3(h['counties']['new_map_table'])} and {d3(h['surveys']['new_map_table'])}"
     yield f"ran from {d3(r['counties'][0])} to {d3(r['counties'][1])} and from {d3(r['surveys'][0])} to {d3(r['surveys'][1])}"
     yield f"scored {d3(t['counties_held_back']['trees_and_surveys']['brier'])} with counties held back and {d3(t['surveys_held_back']['trees_and_surveys']['brier'])} with surveys held back, against {d3(t['counties_held_back']['ours']['brier'])} and {d3(t['surveys_held_back']['ours']['brier'])} for the plain sums"
-    yield f"so {d3(t['counties_held_back']['ours']['brier'])} is not quite the {d3(a['ours']['brier'])} above"
+    yield f"fell from 2.9% to {one(COUNTY['gain_over_both_maps_table']['gain'])} with counties held back, and from 6.7% to {one(SURVEY['gain_over_both_maps_table']['gain'])} near other surveys"
+    yield f"more often in {len(worse())} counties, and it was 9 before"
     yield f"to a survey is {FAR['middle']} km, {pct(FAR['over_5'])} of farmland is more than 5 km away and {pct(FAR['over_10'])} more than 10 km"
-    yield f"as much as {model.THIN:,} squares (500 hectares)"
+    yield f"as much as {model.THIN:,} squares ({model.THIN / 4:g} hectares)"
+    for thin, x in CHOICE["by_pull_of_the_table"].items():
+        yield f"| {int(thin):,} squares{', used now' if int(thin) == model.THIN else ', used before' if thin == '2000' else ''} | {d3(x['counties']['all_land'])} | {d3(x['counties']['grade_4_or_5'])} | {d3(x['surveys']['all_land'])} | {d3(x['surveys']['grade_4_or_5'])} |"
+    left = [M["surveyed"]["km2"] - x["where_the_tool_answers"]["km2"] for x in (COUNTY, SURVEY)]
+    assert max(left) < 2 and all(abs(x["where_the_tool_answers"]["ours"] - x["scores"]["ours"]["brier"]) < 0.001 for x in (COUNTY, SURVEY))
+    yield "changes no score by as much as 0.001"
+    yield f"about {pct(RATES['farmland_without_a_chance'])} of England's farmland"
+    yield f"{FIVE['surveys']} surveys, on {FIVE['km2_surveyed']:g} km²"
+    none = {(p["new_map_says"], p["old_map_says"]): p for p in tables.both_maps() if p["surveys"] < model.FEWEST or p["km2_surveyed"] < model.LEAST}
+    assert set(none) == {("5", "5"), ("5", "no grade"), ("1", "5"), ("3a", "5"), ("5", "1")}  # "five such pairs"
+    yield f"{none['5', 'no grade']['surveys']} surveys, on {none['5', 'no grade']['km2_surveyed']:g} km²"
+    x, y = COUNTY["grade_4_or_5"], SURVEY["grade_4_or_5"]
+    yield f"On land that the new map calls grade 4 or 5 the tool scores {d3(x['ours'])} and {d3(y['ours'])}, and both maps turned into chances {d3(x['both_maps_table'])} and {d3(y['both_maps_table'])}"
     yield f"falls by 63% over {model.REACH // 1000} km, and beyond {5 * model.REACH // 1000} km it does not count"
     yield f"kept between {pct(model.LOW)} and {pct(model.HIGH)}"
     yield f"Then we take the {model.ALIKE} past surveys"
 
 
-LEFT = {"README.md": {"0.25", "86%", "45%", "100%"}, "docs/METHOD.md": {"80%", "0%", "100%", "20%", "26%"}}
-"""Not results: a coin, and the example answer (held to the tool below). In METHOD, 8 in 10 as a percentage, the ends of a range, and the one square
-where scripts/check_page.py found the page and the tool apart."""
+LEFT = {"README.md": {"0.25", "86%", "45%", "100%"}, "docs/METHOD.md": {"80%", "0%", "100%", "40%", "60%", "45%"}}
+"""Not results: a coin, and the example answer (held to the tool below). In METHOD, 8 in 10 as a percentage, the ends of a range, and what earlier
+versions said on hill tops and moors."""
 
 
 @pytest.mark.parametrize("name, phrases", [("README.md", readme), ("docs/METHOD.md", method)])
@@ -188,12 +207,16 @@ def test_the_page_has_every_county_and_the_measured_numbers():
     for x in (f"<b>{pct(none['found_half'])}</b><span>of {none['sites']:,} surveyed sites", f"<b>{pct(every['found_little'])}</b><span>of {every['sites']:,} surveyed sites", f"<b>{pct(COUNTY['scores']['believe_the_map']['right'])} and {pct(COUNTY['scores']['ours']['right'])}</b>"):
         assert x in page, x
     for k in ("ours", "both_maps_table", "new_map_table", "believe_the_map"):
-        assert f"{COUNTY['scores'][k]['brier']:.3f}" in page
+        assert f"<b>{d3(COUNTY['scores'][k]['brier'])}</b>" in page
     for c, g in (("Cornwall", "3a"), ("County Durham", "3a"), ("Somerset", "3b"), ("England", "3a"), ("England", "3b")):
         assert re.search(rf"<span>{c}, map says {g}</span><div[^>]*></div><b>{pct(row(c, g)['found_3a_or_better'])}</b>", page), c
     for x in (COUNTY, SURVEY):
         for k in ("gain_over_both_maps_table", "gain_over_both_maps_table_each_survey_once", "gain_over_new_map_table"):
             assert span(x[k], "range ") in page, k
+    south = COUNTY["by_region"]["London and South East"]["gain"]
+    assert f"the tool did no better than the two maps alone in London and the South East, which has the most surveys: {span(south, 'range ')}" in page
+    assert f"only {FIVE['surveys']} surveys looked at such land, on {FIVE['km2_surveyed']:g} km² in all England" in page and "no chance given: such land was hardly surveyed" in page
+    assert tool.POOR in page and f"only {M['surveyed']['by_new_map']['6']['km2']:.0f} km² that the map calls grade 5 was surveyed" in page
     cells = page.split("<h2>What both maps say together</h2>")[1].split("</table>")[0]
     for p in tables.both_maps():
         if p["old_map_says"] != "no grade" and p["found_3a_or_better"] is not None:

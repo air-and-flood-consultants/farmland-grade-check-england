@@ -45,7 +45,9 @@ Share of surveyed land that turned out to be grade 3a or better, in England:
   the tool give the table for each of 47 counties, and say "too few" where there are fewer than 10 surveys.
 - **The 1970s map still helps.** Where the new map says 3a and the old map says 2, surveys found best farmland on 74% of the land (range 71% to 78%).
   Where the old map says 4, on 34% (range 29% to 40%). The page has the whole table.
-- Grade 5 looks odd. Little of it was surveyed (11 km²), nearly all near proposed development. Do not read much into it.
+- **Grade 5 looks odd.** Little of it was surveyed (11 km²), and only where development was proposed. Do not read it as a figure for hills and moors.
+- **On about 8% of England's farmland the tool gives no chance**, because land graded like that was hardly surveyed. Most of it is grade 5 on both maps, high moors among it. Only 9 surveys looked at
+  such land, on 0.5 km² in all. The tool says so in words, and the map shows it in grey.
 
 ## How good is it?
 
@@ -59,28 +61,29 @@ We held surveys back, worked out the chances without them, and compared. The err
 | Old map, turned into chances | 0.221 | 65% | 0.220 | 65% |
 | Surveys near by, no map | 0.238 | 58% | 0.220 | 64% |
 | Old map and surveys near by | 0.213 | 66% | 0.201 | 69% |
-| Both maps, turned into chances | 0.205 | 67% | 0.204 | 68% |
-| **This tool: both maps and surveys near by** | **0.199** | **69%** | **0.190** | **71%** |
+| Both maps, turned into chances | 0.204 | 68% | 0.203 | 68% |
+| **This tool: both maps and surveys near by** | **0.199** | **69%** | **0.190** | **72%** |
 
-**Much of the gain comes from simply reading the two maps together**, which anyone can do with the table on the page: about two thirds of it where a whole county is held back,
+**Much of the gain comes from simply reading the two maps together**, which anyone can do with the table on the page: about seven tenths of it where a whole county is held back,
 and about half where other surveys are near by. The rest comes from the surveys near by, which are this tool's own addition. This is how much lower the tool's error is than that
 of each simple method, with ranges. A figure below nought means that the tool did worse.
 
 | The tool's error is lower than for | Whole county held back | Other surveys near by |
 |---|---|---|
-| Both maps, turned into chances (the strongest simple method) | 2.9% (0.9% to 4.9%) | 6.7% (4.9% to 8.3%) |
-| The same, every survey counted once whatever its size | 0.6% (-0.8% to 2.1%) | 4.9% (4.1% to 5.9%) |
-| New map alone, turned into chances | 8.4% (6.2% to 10.6%) | 12.3% (10.4% to 14.0%) |
-| The same, every survey counted once whatever its size | 5.7% (3.7% to 7.7%) | 10.0% (8.8% to 11.1%) |
+| Both maps, turned into chances (the strongest simple method) | 2.8% (0.9% to 4.8%) | 6.4% (4.7% to 8.0%) |
+| The same, every survey counted once whatever its size | 0.6% (-0.8% to 2.1%) | 4.8% (4.0% to 5.8%) |
+| New map alone, turned into chances | 8.8% (6.3% to 11.3%) | 12.3% (10.5% to 14.1%) |
+| The same, every survey counted once whatever its size | 5.7% (3.6% to 7.8%) | 9.9% (8.6% to 11.1%) |
 
 - **The surveys near by help a little where there are some, and hardly at all where there are none.** We had set a tenth as the least worth having. Over both maps
   they do not reach it in either test. With a county held back and every survey counted once, the gain cannot be told from nothing.
-- **It differs by region.** With other surveys near by, they lower the error most in the North East (15.6%) and the South West (10.6%). In the other regions it is 1.0% to 6.7%.
-- **It does not win everywhere.** With the county held back, the new map alone was on the right side more often in 9 of 41 counties. The largest gaps were in
-  Cornwall (76% against 63%) and Hampshire (72% against 62%).
+- **It differs by region.** With other surveys near by, they lower the error most in the North East (15.3%) and the South West (10.0%). In the other regions it is 0.8% to 6.2%.
+  With whole counties held back, the tool did no better than the two maps alone in London and the South East, which has the most surveys (1,194): -1.1% (-3.1% to 0.7%).
+- **It does not win everywhere.** With the county held back, the new map alone was on the right side more often in 11 of 41 counties. The largest gaps were in
+  Cornwall (76% against 62%) and Hampshire (72% against 62%).
 - **For this one question the new map is not clearly better than the old one.** Turned into chances, its error is 1.4% lower, with a range from 1.7% higher
   to 5.0% lower. Only the new map tries to split grade 3 into 3a and 3b.
-- **Machine learning is not used.** It gained very little: 0.197 against 0.200 with counties held back, four at a time.
+- **Machine learning is not used.** It gained very little: 0.197 against 0.199 with counties held back, four at a time.
 - **For whole sites**, the 8 in 10 range held what the survey found on 90% of 3,929 sites, so it is a little wide. It is often very wide, because
   many sites turn out to be nearly all best farmland or nearly none.
 
@@ -176,7 +179,8 @@ We did not find an open tool that gives the chance for a site, or the record by 
 - **It cannot say that a survey is not needed.** Even where the chance is low, some surveys found best farmland on most of the site.
   [Government advice](https://www.gov.uk/government/publications/agricultural-land-assess-proposals-for-development/guide-to-assessing-development-proposals-on-agricultural-land)
   says predictive maps are not suitable for single fields or sites.
-- **The surveys lie where development was proposed**, often near towns. They cover about 2% of England's farmland. The hills are hardly tested.
+- **The surveys lie where development was proposed**, often near towns. They cover about 2% of England's farmland. The hills are hardly tested. Where
+  the new map says grade 4 or 5, the tool and the page say "Take care". Where both maps say grade 5, they give no chance.
 - **Far from a survey it is weaker.** 38% of farmland is more than 5 km from any survey, and 14% is more than 10 km away. There the tool says so in its first line.
 - **The surveys are from 1988 to 1999.** Surveys made since then for planning applications are not in the national file. Ask the council for those.
 - **Surveys disagree a little with each other.** Where two covered the same land, they were on the same side of the 3a line on 96% of it.

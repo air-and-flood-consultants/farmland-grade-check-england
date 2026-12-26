@@ -114,6 +114,12 @@ def regions(d, p) -> dict:
     return out
 
 
+def part(d, p, use) -> dict:
+    """The scores by area on some of the land."""
+    w = d.area.to_numpy()[use]
+    return {"surveys": int(d.code[use].nunique()), "km2": float(w.sum() / 400), **{k: float(np.average(m.misses(d, p[k])[0][use], weights=w)) for k in SHORT}}
+
+
 def r4(x):
     return {k: r4(v) for k, v in x.items()} if isinstance(x, dict) else round(x, 4) if isinstance(x, float) else x
 
@@ -189,10 +195,12 @@ def main() -> None:
         name, group = ("counties_held_back", d.county) if kind == "county" else ("surveys_held_back", d.survey)
         table, ours, w = m.misses(d, p["new_map_table"])[0], m.misses(d, p["ours"])[0], d.area.to_numpy()
         county = by(d, p, "county")
+        answers = m.look(m.tested(f), d, m.BOTH)
         fair = {k: v for k, v in county.items() if v["surveys"] >= 20}
         out["squares"][name] = {"scores": {k: r4(m.scores(d, v)) for k, v in p.items()}, **gains(d, p, group), "gain_over_old_map_and_surveys": spread(group, m.misses(d, p["old_map_and_surveys"])[0], ours, w),
                                 "gain_of_new_over_old_map_table": spread(group, m.misses(d, p["old_map_table"])[0], table, w), "by_region": regions(d, p),
                                 "calibration": by(d, p, pd.cut(p["ours"], np.linspace(0, 1, 11), labels=False)), "by_distance_km": by(d, p, pd.cut(gap, BANDS, labels=["0-1", "1-2", "2-5", "5-10", "10-20", "20+"])),
+                                "where_the_tool_answers": part(d, p, answers), "grade_4_or_5": part(d, p, answers & (d.says >= 5).to_numpy()),
                                 "by_new_map_grade": by(d, p, "says"), "by_county": county, "counties_20_surveys": len(fair), "counties_where_table_is_as_good": sorted(k for k, v in fair.items() if v["ours"] >= v["new_map_table"]),
                                 "counties_where_both_maps_table_is_as_good": sorted(k for k, v in fair.items() if v["ours"] >= v["both_maps_table"])}
     for kind, name in (("county", "counties_held_back"), ("survey", "surveys_held_back")):
@@ -209,7 +217,8 @@ def main() -> None:
     for k, v in out["squares"].items():
         s = out["sites"][k]
         print("\n" + k, "both maps as good in", v["counties_where_both_maps_table_is_as_good"], "new map as good in", v["counties_where_table_is_as_good"])
-        print("  regions", {r: (x["surveys"], x["gain"]) for r, x in v["by_region"].items()})
+        print("  where it answers", v["where_the_tool_answers"], "grade 4 or 5", v["grade_4_or_5"])
+        print("  regions",{r: (x["surveys"], x["gain"]) for r, x in v["by_region"].items()})
         print("  whole sites, half or more:", {a: s[a]["half_brier"] for a in ("believe_the_map", "size_only", "new_map_table", "both_maps_table", "ours")}, "range held", s["ours"]["range_held"])
         print("  ", s["half_gain_over_new_map_table"], s["half_gain_over_both_maps_table"], s["map_says_none"], s["map_says_all"], "sites", s["sites"])
 

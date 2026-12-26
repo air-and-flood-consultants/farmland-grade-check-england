@@ -32,7 +32,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 TILE = 2_000
 NAMES = {1: "1", 2: "2", 3: "3a", 4: "3b", 5: "4", 6: "5"}
-FEWEST = 10
+FEWEST = m.FEWEST
+NO_CHANCE = 255
+"""In data/km.npz: most of the farmland in this square is graded like land that was hardly surveyed (see ``tested`` in methods.py)."""
 
 
 def maps(raw: Path) -> None:
@@ -128,7 +130,10 @@ def by_county(raw: Path) -> None:
 
 
 def rates(raw: Path, d: pd.DataFrame, full: pd.DataFrame) -> None:
-    """The model's own table, with thin pairs of grades pulled towards the new map's grade. What surveys found is in both_maps.csv."""
+    """The model's own table, with thin pairs of grades pulled towards the new map's grade. What surveys found is in both_maps.csv.
+
+    Pairs with fewer than 10 surveys or less than 1 km2 surveyed are null: the tool gives no chance there.
+    """
     rate = m.rates(d, m.BOTH)
     middle, more, weight, survey = m.pieces(d, m.look(rate, d, m.BOTH))
     names = sorted(surveys(raw).survey.unique())
@@ -140,15 +145,22 @@ def rates(raw: Path, d: pd.DataFrame, full: pd.DataFrame) -> None:
     farm = (says >= 1) & (says <= 6)
     at = np.column_stack([WEST + col[farm] * SIDE + 25, SOUTH + row[farm] * SIDE + 25]).astype(float)
     far = m.cKDTree(full[["e", "n"]].to_numpy(float)).query(at)[0]
-    out = {"rates": np.round(rate[:6], 4).tolist(), "farmland_to_survey_km": {"middle": round(float(np.median(far)) / 1000, 1), "over_2": round(float((far > 2_000).mean()), 3), "over_5": round(float((far > 5_000).mean()), 3), "over_10": round(float((far > 10_000).mean()), 3)},
+    enough, old = m.tested(full), old_map(raw)[row, col][farm]
+    asked = enough[says[farm].astype(int) - 1, np.where((old == 0) | (old > 7), 7, old).astype(int) - 1]
+    out = {"rates": [[round(float(x), 4) if ok else None for x, ok in zip(*pair)] for pair in zip(rate[:6], enough[:6])], "farmland_without_a_chance": round(float(1 - asked.mean()), 3), "farmland_to_survey_km": {"middle": round(float(np.median(far)) / 1000, 1), "over_2": round(float((far > 2_000).mean()), 3), "over_5": round(float((far > 5_000).mean()), 3), "over_10": round(float((far > 10_000).mean()), 3)},
            "farmland_surveyed_both_grade": round(len(full) / (new[:] < 7).sum(where=new[:] > 0), 4), "counties": county_grid(raw)[0]}
     (DATA / "rates.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(pd.DataFrame(rate).round(2)); print(out["farmland_to_survey_km"], out["farmland_surveyed_both_grade"], flush=True)
+    print(pd.DataFrame(rate).round(2)); print(out["farmland_to_survey_km"], out["farmland_surveyed_both_grade"], "no chance on", out["farmland_without_a_chance"], flush=True)
 
 
 def squares(raw: Path) -> None:
-    """The same sums for the farmland in each 1 km square of England, for the page. Needs data/rates.json and data/pieces.npz."""
-    rate = np.array(json.loads((DATA / "rates.json").read_text())["rates"], np.float32)
+    """The same sums for the farmland in each 1 km square of England, for the page. Needs data/rates.json and data/pieces.npz.
+
+    ``chance`` and ``new`` are 1 + 200 times a share, and 0 where there is less than 5 ha of graded farmland. ``bare`` is the share of the farmland,
+    in percent, that gets no chance and is left out of ``chance``. ``thin`` says which grades most of that part has: ten times the number of
+    the new map's grade plus the old map's, so 65 is grade 5 on both. ``poor`` marks squares that the new map calls mostly grade 4 or 5.
+    """
+    rate = np.array(json.loads((DATA / "rates.json").read_text())["rates"], np.float32)  # null becomes nan
     z, new, old = np.load(DATA / "pieces.npz"), np.load(raw / "work/predictive.npy", mmap_mode="r"), old_map(raw)
     county = county_grid(raw)[1]
     d = pd.read_parquet(raw / "work/samples.parquet", columns=["e", "n"])
@@ -157,31 +169,42 @@ def squares(raw: Path) -> None:
     look[1:7, :7] = rate[:, [6, 0, 1, 2, 3, 4, 5]]
     look[1:7, 7:] = rate[:, 6:7]
     high, wide = ROWS // 20, COLS // 20
-    out = {k: np.zeros((high, wide), np.uint8) for k in ("chance", "maps", "new", "county", "near", "farm")}
+    out = {k: np.zeros((high, wide), np.uint8) for k in ("chance", "new", "county", "near", "farm", "bare", "poor", "thin")}
+    without = [(x + 1, y + 1) for x, y in np.argwhere(np.isnan(rate)) if y != 5]  # the old map has no sixth grade
     for i in range(high):
         a, b, c = (np.asarray(g[i * 20:i * 20 + 20]) for g in (new, old, county))
         farm = (a >= 1) & (a <= 6)
         cut = lambda x, r: x.reshape(20 // r, r, COLS // r, r).sum((1, 3), dtype=np.float32)  # noqa: E731
-        many, base = cut(farm, 10), cut(look[a, b], 10)  # in squares of 500 m, as in the model
+        value = look[a, b]
+        known = farm & np.isfinite(value)
+        many, sure = cut(farm, 10), cut(known, 10)  # in squares of 500 m, as in the model
         row, col = np.nonzero(many)
         if not len(row):
             continue
         at = np.column_stack([WEST + col * 500 + 250, SOUTH + i * 1000 + row * 500 + 250]).astype(float)
-        more = np.zeros_like(base)
+        more = np.zeros_like(many)
         more[row, col] = m.quick_nearby(at, z["middle"].astype(float), z["more"], z["weight"])
         km = lambda x: x.reshape(2, wide, 2).sum((0, 2))  # noqa: E731
         n = np.maximum(km(many), 1)
         some = km(many) >= 20  # 5 hectares or more of graded farmland
-        out["maps"][i] = np.where(some, 1 + np.round(200 * km(base) / n), 0)
-        each = np.clip(look[a, b] + more.repeat(10, 0).repeat(10, 1), m.LOW, m.HIGH) * farm  # trimmed square by square, as in the tool
-        out["chance"][i] = np.where(some, 1 + np.round(200 * km(cut(each, 10)) / n), 0)
+        each = np.clip(np.nan_to_num(value) + more.repeat(10, 0).repeat(10, 1), m.LOW, m.HIGH) * known  # trimmed square by square, as in the tool
+        ask = km(sure) * 2 >= n  # as in the tool: no chance when over half of the farmland is of a kind that hardly anyone surveyed
+        out["chance"][i] = np.where(some, np.where(ask, 1 + np.round(200 * km(cut(each, 10)) / np.maximum(km(sure), 1)), NO_CHANCE), 0)
+        out["bare"][i] = np.where(some, np.ceil(100 * (1 - km(sure) / n) - 1e-4), 0)
+        out["poor"][i] = some & (km(cut(farm & (a >= 5), 10)) * 2 > n)
+        seven = np.where((b == 0) | (b > 7), 7, b)
+        kinds = np.array([km(cut((a == x) & (seven == y), 10)) for x, y in without])
+        out["thin"][i] = np.where(some & (out["bare"][i] > 0), np.array([10 * x + y for x, y in without])[kinds.argmax(0)], 0)
         out["new"][i] = np.where(some, 1 + np.round(200 * km(cut((a >= 1) & (a <= 3), 10)) / n), 0)
         out["farm"][i] = np.round(km(many) / 2)
         out["county"][i] = [np.bincount(c[:, j * 20:j * 20 + 20].ravel(), minlength=60)[1:].argmax() + 1 if c[:, j * 20:j * 20 + 20].any() else 0 for j in range(wide)]
         mid = np.column_stack([WEST + np.arange(wide) * 1000 + 500, np.full(wide, SOUTH + i * 1000 + 500)]).astype(float)
         out["near"][i] = np.minimum(np.round(tree.query(mid)[0] / 250), 255)
     np.savez_compressed(DATA / "km.npz", **out)
-    said = (out["chance"][out["chance"] > 0].astype(float) - 1) / 200
+    given = (out["chance"] > 0) & (out["chance"] != NO_CHANCE)
+    print("no chance, by the grades of most of that land:", dict(zip(*(x.tolist() for x in np.unique(out["thin"][out["chance"] == NO_CHANCE], return_counts=True)))))
+    said = (out["chance"][given].astype(float) - 1) / 200
+    print(f"no chance in {(out['chance'] == NO_CHANCE).sum():,} squares; part left out in {(given & (out['bare'] > 0)).sum():,}; mostly grade 4 or 5 in {(given & (out['poor'] > 0)).sum():,}, the highest chance there {said[out['poor'][given] > 0].max():.2f}")
     print(f"{len(said):,} squares of 1 km; chance under 20%: {(said < .2).mean():.3f}, 20 to 40: {((said >= .2) & (said < .4)).mean():.3f}, 40 to 60: {((said >= .4) & (said < .6)).mean():.3f}, 60 to 80: {((said >= .6) & (said < .8)).mean():.3f}, over: {(said >= .8).mean():.3f}", flush=True)
 
 

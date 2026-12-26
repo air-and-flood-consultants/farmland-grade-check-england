@@ -1,6 +1,7 @@
 """The sums, in three steps. The test in scripts/evaluate.py uses these same functions.
 
 1. A table: of surveyed land with this grade on the new map and this one on the old map, what share was 3a or better?
+   Where fewer than 10 surveys looked at such land, or they covered less than 1 km2 of it, there is no answer. The surveys near by are not used to make one up.
 2. Nearby surveys: did they find more or less best land than the table says? The answer is moved that way, less so where surveys are few.
 3. Whole sites: the 150 surveys most like this one, in expected share and in size, and what they found.
 """
@@ -15,8 +16,11 @@ REACH = 6_000
 PULL = 0.3
 """Draws the nearby surveys' say towards nothing where there are few of them."""
 
-THIN = 2_000
-"""Squares of 50 m (500 ha). A pair of grades with less surveyed land than this leans on the new map's grade alone."""
+THIN = 100
+"""Squares of 50 m (25 ha), as many as one survey gives to the sums. A pair of grades with little surveyed land leans on the new map's grade alone."""
+
+FEWEST, LEAST = 10, 1.0
+"""Surveys, and square kilometres surveyed. A pair of grades with less than either gets no chance from the tool. With fewer surveys it gets no share in the tables."""
 
 CELL = 500
 """Metres. The nearby surveys' say is worked out once for each square of this size."""

@@ -14,7 +14,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from farmland_grade.model import CELL, HIGH, LOW, PULL, REACH, THIN  # noqa: E402
+from farmland_grade.model import CELL, FEWEST, HIGH, LEAST, LOW, PULL, REACH, THIN  # noqa: E402
 
 SEED = 1988
 MOST = 100
@@ -98,6 +98,12 @@ def rates(t: pd.DataFrame, key: str | list[str], thin: float = THIN):
     return ((two.b + thin * pull) / (two.area + thin)).to_numpy().reshape(7, 7)
 
 
+def tested(full: pd.DataFrame) -> np.ndarray:
+    """Which pairs of grades were surveyed enough, new map by old map. The tool gives no chance for the others."""
+    many = full.groupby(["says", "old"]).code.agg(["nunique", "size"]).reindex(pd.MultiIndex.from_product([range(1, 8)] * 2), fill_value=0)
+    return ((many["nunique"] >= FEWEST) & (many["size"] >= 400 * LEAST)).to_numpy().reshape(7, 7)
+
+
 def look(rate, f: pd.DataFrame, key) -> np.ndarray:
     if isinstance(key, str):
         return rate[f[key].to_numpy() - 1]
@@ -114,14 +120,23 @@ def pieces(t: pd.DataFrame, base):
     return np.column_stack([np.bincount(code, t.e) / w, np.bincount(code, t.n) / w]), more, area / (area + HALF_SIZE), names.get_level_values(0)
 
 
-def quick_nearby(xy, middle, more, weight, reach: float = REACH, pull: float = PULL) -> np.ndarray:
-    """The same as ``nearby`` in the model, faster for many points. A test holds the two together."""
+def reached(xy, middle, weight, reach: float = REACH):
+    """The slow part of ``quick_nearby``: which pieces count at which 500 m square, and how much. It does not depend on what the pieces found."""
     cell, back = np.unique((xy // CELL).astype(np.int64), axis=0, return_inverse=True)
     at = cell * float(CELL) + CELL / 2
     pairs = cKDTree(at).sparse_distance_matrix(cKDTree(middle), 5 * reach, output_type="coo_matrix")
     w = weight[pairs.col] * np.exp(-pairs.data / reach)
-    top, low = np.bincount(pairs.row, w * more[pairs.col], len(at)), np.bincount(pairs.row, w, len(at))
-    return (top / (low + pull))[np.ravel(back)]
+    return pairs.row, pairs.col, w, np.bincount(pairs.row, w, len(at)), np.ravel(back)
+
+
+def moved(found, more, pull: float = PULL) -> np.ndarray:
+    row, col, w, low, back = found
+    return (np.bincount(row, w * more[col], len(low)) / (low + pull))[back]
+
+
+def quick_nearby(xy, middle, more, weight, reach: float = REACH, pull: float = PULL) -> np.ndarray:
+    """The same as ``nearby`` in the model, faster for many points. A test holds the two together."""
+    return moved(reached(xy, middle, weight, reach), more, pull)
 
 
 BOTH = ["says", "old"]

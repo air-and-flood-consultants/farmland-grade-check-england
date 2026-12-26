@@ -58,10 +58,14 @@ def test_the_quick_sum_in_the_test_is_the_same_as_the_tools():
 
 
 def test_the_tables_fit_each_other():
-    s, p, r = tables.surveys(), tables.pieces(), np.array(tables.rates()["rates"])
+    s, p, r = tables.surveys(), tables.pieces(), np.array(tables.rates()["rates"], float)
     assert len(s["survey"]) == len(set(s["survey"])) == 4405
     assert p["survey"].max() < len(s["survey"]) and len(tables.counties()) == 47
-    assert r.shape == (6, 7) and (r > 0).all() and (r < 1).all()
+    known = np.isfinite(r)
+    assert r.shape == (6, 7) and (r[known] > 0).all() and (r[known] < 1).all()
+    names, old = ("1", "2", "3a", "3b", "4", "5"), ("1", "2", "3", "4", "5", None, "no grade")  # the old map has no sixth grade
+    enough = {(x["new_map_says"], x["old_map_says"]) for x in tables.both_maps() if x["surveys"] >= 10 and x["km2_surveyed"] >= 1}
+    assert len(enough) == 31 and all(known[i, j] == ((a, b) in enough) for i, a in enumerate(names) for j, b in enumerate(old))
     assert {y for y in s["year"] if y} == set(range(1988, 2000))
     known = s["found"][np.isfinite(s["found"])]
     assert len(known) == 4111 and known.min() >= 0 and known.max() <= 1
@@ -130,20 +134,28 @@ def test_the_table_beats_believing_the_map_on_the_published_surveys():
 
 
 def test_the_page_holds_the_same_chances_as_the_tool():
-    k, rng, seen = np.load(ROOT / "data/km.npz"), np.random.default_rng(11), 0
-    row, col = np.nonzero(k["farm"] >= 80)
-    for i in rng.permutation(len(row)):
-        try:
-            r = tool.check(boundary=box(80_000 + 1000 * int(col[i]), 5_000 + 1000 * int(row[i]), 1000))
-        except tool.CannotAnswer:
-            continue
-        if r["already_surveyed"]["surveys"]:
-            continue
-        assert abs(r["chance"]["expected_share_3a_or_better"] - (int(k["chance"][row[i], col[i]]) - 1) / 200) < 0.006
-        seen += 1
-        if seen == 25:
-            return
-    pytest.fail("not enough squares")
+    k, rng = np.load(ROOT / "data/km.npz"), np.random.default_rng(11)
+    none, some, poor = k["chance"] == 255, (k["chance"] > 0) & (k["chance"] < 255), k["poor"] > 0
+    for which, many in ((some & ~poor, 20), (some & poor, 10), (some & (k["bare"] > 0), 10), (none, 10)):
+        row, col = np.nonzero((k["farm"] >= 80) & which)
+        seen = 0
+        for i in rng.permutation(len(row)):
+            at = row[i], col[i]
+            try:
+                r = tool.check(boundary=box(80_000 + 1000 * int(col[i]), 5_000 + 1000 * int(row[i]), 1000))
+            except tool.CannotAnswer as why:
+                assert none[at] == ("No chance is given here" in str(why)), why
+                seen += bool(none[at])
+            else:
+                if r["already_surveyed"]["surveys"]:
+                    continue
+                assert not none[at] and abs(r["chance"]["expected_share_3a_or_better"] - (int(k["chance"][at]) - 1) / 200) < 0.006
+                assert (tool.POOR in r["read_this"]) == bool(poor[at])
+                assert any("is left out, because land of that kind was hardly surveyed" in x for x in r["read_this"]) == bool(k["bare"][at])
+                seen += 1
+            if seen == many:
+                break
+        assert seen == many
 
 
 # --- one site
@@ -223,6 +235,41 @@ def test_far_from_any_survey_it_says_so_first():
     r = tool.check(boundary=box(80_000 + 1000 * int(col[0]), 5_000 + 1000 * int(row[0]), 1000))
     assert r["nearest_other_survey_km"] > 10 and r["read_this"][0].startswith("Take care: the nearest other survey")
     assert r["how_good"]["test"] == "with no survey for at least 5 km"
+
+
+HIGH = {"Cross Fell": "54.7030, -2.4870", "Scafell Pike": "54.4542, -3.2116", "Helvellyn": "54.5271, -3.0167", "Whernside": "54.2275, -2.4030", "Kinder Scout": "53.3850, -1.8730", "High Willhays": "50.6850, -4.0100"}
+
+
+@pytest.mark.parametrize("name", HIGH)
+def test_a_hill_top_gets_no_number(name):
+    """Both maps say grade 5, and only 9 surveys ever looked at such land."""
+    with pytest.raises(tool.CannotAnswer, match="No chance is given here. .* grade 5 on both maps, and only 9 surveys .* Only a survey can tell"):
+        tool.check(HIGH[name], 50)
+    k = np.load(ROOT / "data/km.npz")
+    lat, lon = map(float, HIGH[name].split(","))
+    e, n = tables.to_grid().transform(lon, lat)
+    assert k["chance"][int(n - 5_000) // 1000, int(e - 80_000) // 1000] == 255  # grey on the page
+
+
+def test_a_moor_with_no_grade_on_the_old_map_gets_no_number_either():
+    """35 surveys touched such land, but only 0.4 km2 of it in all."""
+    k = np.load(ROOT / "data/km.npz")
+    row, col = np.nonzero((k["farm"] >= 190) & (k["bare"] == 100) & (k["thin"] == 67) & (k["chance"] == 255))
+    with pytest.raises(tool.CannotAnswer, match="No chance is given here. .* grade 5 on the new map with no grade on the old one, and only 35 surveys"):
+        tool.check(boundary=box(80_000 + 1000 * int(col[-1]), 5_000 + 1000 * int(row[-1]), 1000))
+
+
+def test_no_chance_reaches_a_comparison_with_its_reason():
+    r = tool.compare([{"name": "fell", "where": HIGH["Cross Fell"], "hectares": 50}, {"name": "field", "where": "52.1, 0.1", "hectares": 25}])
+    assert [x["name"] for x in r["sites"]] == ["field"] and "grade 5 on both maps" in r["no_answer"][0]["why"]
+
+
+def test_a_site_partly_on_such_land_says_what_is_left_out():
+    k = np.load(ROOT / "data/km.npz")
+    row, col = np.nonzero((k["farm"] >= 190) & (k["bare"] >= 20) & (k["bare"] <= 40) & (k["chance"] < 255) & (k["near"] >= 12) & (k["thin"] == 65))
+    r = tool.check(boundary=box(80_000 + 1000 * int(col[0]), 5_000 + 1000 * int(row[0]), 1000))
+    assert any("is left out, because land of that kind was hardly surveyed" in x and "grade 5 on both maps, and only 9 surveys" in x for x in r["read_this"])
+    assert r["maps"]["hectares_with_a_chance"] < 0.85 * r["maps"]["graded_hectares"]
 
 
 # --- several sites, and counties

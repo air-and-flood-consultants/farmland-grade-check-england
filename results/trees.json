@@ -1,10 +1,10 @@
 {
  "counties_held_back": {
   "ours": {
-   "brier": 0.1995,
+   "brier": 0.1986,
    "brier_survey": 0.2089,
-   "right": 0.6927,
-   "right_survey": 0.6722
+   "right": 0.6937,
+   "right_survey": 0.6712
   },
   "trees": {
    "brier": 0.2019,
@@ -27,10 +27,10 @@
  },
  "surveys_held_back": {
   "ours": {
-   "brier": 0.1903,
-   "brier_survey": 0.1984,
-   "right": 0.7138,
-   "right_survey": 0.7011
+   "brier": 0.1901,
+   "brier_survey": 0.1986,
+   "right": 0.7155,
+   "right_survey": 0.7009
   },
   "trees": {
    "brier": 0.2,

@@ -22,7 +22,8 @@ SMALLEST, LARGEST = 1.0, 2_000.0
 NOT_A_GRADE = "This is the chance that a survey would find best farmland. It is not the grade of any field, and it does not replace a survey."
 NOT_FIELD = "Defra says its new map is for a broad view only and is not suitable for single fields or sites. That is why the answer is a chance."
 WHERE_FROM = "The surveys are from 1988 to 1999 and were made where development was proposed, often near towns. Land unlike that is less well tested."
-SHEET = "Chance that a soil survey would find grade 3a or better, from surveys of 1988 to 1999. Not the grade of any field. Does not replace a survey."
+POOR = "Take care: the new map calls most of this farmland grade 4 or 5. Little of such land was surveyed, and only where development was proposed. The chance is hardly tested on hills and moors."
+SHEET ="Chance that a soil survey would find grade 3a or better, from surveys of 1988 to 1999. Not the grade of any field. Does not replace a survey."
 
 
 class CannotAnswer(ValueError):
@@ -126,6 +127,14 @@ def _tested(far: float, county: str) -> dict:
     return out
 
 
+def hardly_surveyed(pair: int) -> tuple[str, str]:
+    """A pair of grades in words, and how little of such land was surveyed. 65 is number 6 on the new map (grade 5) and 5 on the old one."""
+    a, b = divmod(int(pair), 10)
+    says = "grade 5 on both maps" if (a, b) == (6, 5) else f"grade {GRADE[a]} on the new map with {'no grade' if b == 7 else 'grade ' + str(b)} on the old one"
+    seen = next(r for r in tables.both_maps() if (r["new_map_says"], r["old_map_says"]) == (GRADE[a], "no grade" if b == 7 else str(b)))
+    return says, f"only {seen['surveys']} surveys looked at such land, on {seen['km2_surveyed']:g} km2 in all England"
+
+
 def check(where: str | None = None, hectares=None, boundary=None) -> dict:
     """The chance that a detailed soil survey of a site would find grade 3a or better, from a boundary, or from a point and a size."""
     notes = []
@@ -167,20 +176,39 @@ def check(where: str | None = None, hectares=None, boundary=None) -> dict:
         if not on_it:
             raise CannotAnswer(reason + " If there are fields here, only a survey can tell.")
         return out | {"chance": None, "read_this": [f"{reason} But part of it has been surveyed: see the survey."] + notes}
+    poor = np.isin(new[farm], (5, 6)).mean() > 0.5
     if farm[~away].mean() < 0.995:
-        notes.append(f"The new map gives no grade for {pct(1 - farm[~away].mean())} of the site (woodland, water or built-up). The chance is for the other {land:.1f} hectares.")
+        notes.append(f"The new map gives no grade for {pct(1 - farm[~away].mean())} of the site (woodland, water or built-up). That part is left out.")
+
+    # land graded like land that was hardly surveyed gets no number, and the surveys near by are not carried on to it
+    rate, around = np.array(tables.rates()["rates"], float), tables.pieces()
+    old7 = np.where((old == 0) | (old > 7), 7, old).astype(int)
+    known = farm.copy()
+    known[farm] = np.isfinite(rate[new[farm] - 1, old7[farm] - 1])
+    lost = farm & ~known
+    if lost.any():
+        pairs, many = np.unique(new[lost].astype(int) * 10 + old7[lost], return_counts=True)
+        says, few = hardly_surveyed(pairs[many.argmax()])
+        why = f"{'It' if len(pairs) == 1 else 'Most of it'} is {says}, and {few}."
+        share = lost.sum() / farm.sum()
+        if share > 0.5 or ha * known.mean() < 0.95 * SMALLEST:
+            reason = f"No chance is given here. {pct(share)} of the farmland on this site is of a kind that was hardly surveyed. {why}"
+            if not on_it:
+                raise CannotAnswer(reason + " Only a survey can tell.")
+            return out | {"chance": None, "read_this": [f"{reason} But part of the site has been surveyed: see the survey."] + notes}
+        notes.append(f"{pct(share)} of the farmland on this site is left out, because land of that kind was hardly surveyed. {why} The chance says nothing about that part.")
+    farm, land = known, ha * known.mean()
+    out["maps"]["hectares_with_a_chance"] = round(land, 1)
 
     ours = np.unique(row[row >= 0])  # surveys on this land are shown, and left out of the sums as in the test
-    rate, around = np.array(tables.rates()["rates"]), tables.pieces()
     keep = ~np.isin(around["survey"], ours)
-    old7 = np.where((old == 0) | (old > 7), 7, old).astype(int)
     base = rate[new[farm] - 1, old7[farm] - 1]
-    more = nearby(xy[farm], around["middle"][keep], around["more"][keep], around["weight"][keep])
+    more = nearby(xy[farm],around["middle"][keep], around["more"][keep], around["weight"][keep])
     share = float(np.clip(base + more, LOW, HIGH).mean())
     use = np.isfinite(done["found"]) & (np.nan_to_num(done["hectares"]) >= 1)
     use[ours] = False
-    known = np.flatnonzero(use)
-    near = done["found"][known[alike(share, land, done["expected"][known], done["hectares"][known])]]
+    past = np.flatnonzero(use)
+    near = done["found"][past[alike(share, land, done["expected"][past], done["hectares"][past])]]
     o = outcome(near)
     half, little = int((near >= HALF).sum()), int((near < LITTLE).sum())
     out["chance"] = {"expected_share_3a_or_better": round(share, 3), "from_the_two_maps": round(float(base.mean()), 3), "moved_by_nearby_surveys": round(float(more.mean()), 3),
@@ -199,8 +227,8 @@ def check(where: str | None = None, hectares=None, boundary=None) -> dict:
         first.append(f"Take care: the nearest other survey is {far / 1000:.0f} km away. Only the two maps speak here, and the chances were less good this far from any survey.")
     elif far > 5_000:
         first.append(f"The nearest other survey is {far / 1000:.1f} km away, so surveys near by say little here.")
-    if np.isin(new[farm], (5, 6)).mean() > 0.5:
-        first.append("Most of this site is grade 4 or 5 on the new map. Few such places were surveyed, and those that were lay near proposed development.")
+    if poor:
+        first.append(POOR)
     out["read_this"] = first + [NOT_A_GRADE, NOT_FIELD, *notes, WHERE_FROM]
     return out
 
