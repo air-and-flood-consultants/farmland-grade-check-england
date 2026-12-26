@@ -237,6 +237,16 @@ def test_far_from_any_survey_it_says_so_first():
     assert r["how_good"]["test"] == "with no survey for at least 5 km"
 
 
+@pytest.mark.parametrize("where, least, most", [("52.9101, 0.8315", 10, 11), ("54.7030, -2.5600", 5, 10)])
+def test_far_surveys_still_move_the_chance_and_it_never_says_they_do_not(where, least, most):
+    """Norfolk and Cumbria: the first line once said that only the two maps count there, while surveys moved the chance by about 20 points."""
+    r = tool.check(where, 50)
+    assert least < r["nearest_other_survey_km"] < most and abs(r["chance"]["moved_by_nearby_surveys"]) > 0.15
+    first = r["read_this"][0]
+    assert first.endswith(tool.COUNT) and "nearest other survey" in first and f"up to {5 * REACH // 1000} km" in tool.COUNT
+    assert not any(x in " ".join(r["read_this"]).lower() for x in ("only the two maps", "say little", "maps alone"))
+
+
 HIGH = {"Cross Fell": "54.7030, -2.4870", "Scafell Pike": "54.4542, -3.2116", "Helvellyn": "54.5271, -3.0167", "Whernside": "54.2275, -2.4030", "Kinder Scout": "53.3850, -1.8730", "High Willhays": "50.6850, -4.0100"}
 
 

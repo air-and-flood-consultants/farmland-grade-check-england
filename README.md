@@ -75,7 +75,7 @@ of each simple method, with ranges. A figure below nought means that the tool di
 | New map alone, turned into chances | 8.8% (6.3% to 11.3%) | 12.3% (10.5% to 14.1%) |
 | The same, every survey counted once whatever its size | 5.7% (3.6% to 7.8%) | 9.9% (8.6% to 11.1%) |
 
-- **The surveys near by help a little where there are some, and hardly at all where there are none.** We had set a tenth as the least worth having. Over both maps
+- **The surveys near by help a little where there are some, and hardly at all where none is within 5 km.** We had set a tenth as the least worth having. Over both maps
   they do not reach it in either test. With a county held back and every survey counted once, the gain cannot be told from nothing.
 - **It differs by region.** With other surveys near by, they lower the error most in the North East (15.3%) and the South West (10.0%). In the other regions it is 0.8% to 6.2%.
   With whole counties held back, the tool did no better than the two maps alone in London and the South East, which has the most surveys (1,194): -1.1% (-3.1% to 0.7%).
@@ -181,7 +181,8 @@ We did not find an open tool that gives the chance for a site, or the record by 
   says predictive maps are not suitable for single fields or sites.
 - **The surveys lie where development was proposed**, often near towns. They cover about 2% of England's farmland. The hills are hardly tested. Where
   the new map says grade 4 or 5, the tool and the page say "Take care". Where both maps say grade 5, they give no chance.
-- **Far from a survey it is weaker.** 38% of farmland is more than 5 km from any survey, and 14% is more than 10 km away. There the tool says so in its first line.
+- **Far from a survey it is weaker.** 38% of farmland is more than 5 km from any survey, and 14% is more than 10 km away. The tool and the page say how far the nearest one is.
+  Surveys up to 30 km away still count in the chance, the nearer the more. The tool also gives the figure from the two maps alone.
 - **The surveys are from 1988 to 1999.** Surveys made since then for planning applications are not in the national file. Ask the council for those.
 - **Surveys disagree a little with each other.** Where two covered the same land, they were on the same side of the 3a line on 96% of it.
 - **The new map gives no grade for some surveyed fields**, 13% of the surveyed farmland. It calls them woodland, water or built-up. The tool gives no chance there.

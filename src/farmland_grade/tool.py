@@ -12,7 +12,7 @@ import shapely
 from shapely.geometry import Point, shape
 
 from . import tables
-from .model import ALIKE, HALF, HIGH, LITTLE, LOW, alike, nearby, outcome
+from .model import ALIKE, HALF, HIGH, LITTLE, LOW, REACH, alike, nearby, outcome
 
 GRADE = {1: "1", 2: "2", 3: "3a", 4: "3b", 5: "4", 6: "5", 7: "not farmland", 8: "built-up"}
 OLD = {1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 7: "not farmland", 8: "built-up", 9: "left out", 0: "nothing"}
@@ -23,7 +23,8 @@ NOT_A_GRADE = "This is the chance that a survey would find best farmland. It is 
 NOT_FIELD = "Defra says its new map is for a broad view only and is not suitable for single fields or sites. That is why the answer is a chance."
 WHERE_FROM = "The surveys are from 1988 to 1999 and were made where development was proposed, often near towns. Land unlike that is less well tested."
 POOR = "Take care: the new map calls most of this farmland grade 4 or 5. Little of such land was surveyed, and only where development was proposed. The chance is hardly tested on hills and moors."
-SHEET ="Chance that a soil survey would find grade 3a or better, from surveys of 1988 to 1999. Not the grade of any field. Does not replace a survey."
+COUNT = f"Surveys up to {5 * REACH // 1000} km away count in the chance, the nearer the more."
+SHEET = "Chance that a soil survey would find grade 3a or better, from surveys of 1988 to 1999. Not the grade of any field. Does not replace a survey."
 
 
 class CannotAnswer(ValueError):
@@ -224,9 +225,9 @@ def check(where: str | None = None, hectares=None, boundary=None) -> dict:
     if out["already_surveyed"]["share_of_site"] > 0:
         first.append(f"{pct(out['already_surveyed']['share_of_site'])} of this site already lies in a detailed survey. For that part use what the survey found, not the chance.")
     if far > 10_000:
-        first.append(f"Take care: the nearest other survey is {far / 1000:.0f} km away. Only the two maps speak here, and the chances were less good this far from any survey.")
+        first.append(f"Take care: the nearest other survey is {far / 1000:.0f} km away, and the chances were less good this far from any survey. {COUNT}")
     elif far > 5_000:
-        first.append(f"The nearest other survey is {far / 1000:.1f} km away, so surveys near by say little here.")
+        first.append(f"The nearest other survey is {far / 1000:.1f} km away. {COUNT}")
     if poor:
         first.append(POOR)
     out["read_this"] = first + [NOT_A_GRADE, NOT_FIELD, *notes, WHERE_FROM]

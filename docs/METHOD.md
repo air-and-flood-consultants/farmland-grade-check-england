@@ -51,7 +51,8 @@ answer says how much it was. The page's table still shows what surveys found for
 
 **2. Surveys near by.** Each survey is cut into pieces of 2 km. For each piece we work out how much more or less best land it found than the table said. The
 chance at a place moves by the average of those differences. A piece counts less with distance: it falls by 63% over 6 km, and beyond 30 km it does not count.
-Where there are few pieces the move shrinks towards nothing. Chances are kept between 1% and 99%.
+Where there are few pieces the move shrinks towards nothing. Chances are kept between 1% and 99%. So even where the nearest survey is more than 10 km away, surveys can move the
+chance by many points. The command line gives the figure from the two maps alone beside it.
 
 **3. Whole sites.** The chance is averaged over the farmland of the site. Then we take the 150 past surveys most like it, in expected share and in size. A tenth in
 share counts as much as a doubling in size. What those surveys found is the answer: how many found half or more, how many next to none, and
@@ -182,8 +183,8 @@ Boosted trees were given both grades and the grades round about, and then moved 
 
 - **Land unlike the surveyed land.** Surveys were made where development was proposed. The middle distance from farmland to a survey is 3.7 km, 38% of farmland is more than 5 km
   away and 14% more than 10 km. The test cannot say how good the chances are in the uplands, because hardly anyone surveyed there.
-- **Grades 4 and 5.** Little of that land was surveyed, and only where development was proposed. On land that the new map calls grade 4 or 5 the tool scores 0.174 and 0.167, and both maps turned into chances 0.176 and 0.176.
-  Those scores are for the few such places that were surveyed, not for hills and moors. The tool and the page say "Take care" there.
+- **Grades 4 and 5.** Little of that land was surveyed, and only where development was proposed. On land that the new map calls grade 4 or 5, and where the tool gives a chance, the tool scores 0.174 and 0.167, and both maps turned into chances 0.176 and 0.176.
+  With the land where it gives no chance put back in, the tool scores 0.175 and 0.168, as in the table of pulls above. Those scores are for the few such places that were surveyed, not for hills and moors. The tool and the page say "Take care" there.
 - **An old climate.** The new map follows the grading rules of 1988 and the climate figures issued with them, which describe 1941 to 1980. Nothing here allows for the climate
   since then.
 - **Slope** was not tried as an extra, because the new map already uses it. The open National Soil Map would be the next thing to try, once its licence is clear.

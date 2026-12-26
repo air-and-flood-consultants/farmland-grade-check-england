@@ -22,7 +22,7 @@ from pyproj import Transformer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 from farmland_grade import tables  # noqa: E402
-from farmland_grade.tool import NOT_A_GRADE, POOR, hardly_surveyed, pct # noqa: E402
+from farmland_grade.tool import COUNT, NOT_A_GRADE, POOR, hardly_surveyed, pct  # noqa: E402
 from page import SEQUENTIAL, bars, legend, render, table  # noqa: E402
 
 WEST, SOUTH = 80_000, 5_000
@@ -32,7 +32,7 @@ CSS = """
 .ask{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 12px}.ask label{display:flex;flex-direction:column;font-size:13px;color:var(--ink2);gap:3px;flex:1 1 170px}
 .ask input,.ask select{font:inherit;color:var(--ink);padding:7px 9px;border:1px solid #b9bec4;border-radius:6px;background:#fff;min-width:0;width:100%}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}.card p{margin:4px 0 8px}.card ul{margin:4px 0 8px;padding-left:20px}
-.small,small{font-size:13px;color:var(--ink2)}#what{margin:10px 0 0;font-size:14px;color:var(--ink)}.tiles{margin-top:18px}
+.small,small{font-size:13px;color:var(--ink2)}#what{margin:0 0 10px;font-size:14px;color:var(--ink)}.tiles{margin-top:18px}
 .bar .track{position:relative;background:none!important;height:16px;border-radius:0}.bar .track div{height:16px}.bar .track i{position:absolute;top:7px;height:2px;background:#191919}.bar .none{font-style:normal;color:var(--ink2)}
 .pairs td,.pairs th{text-align:center;cursor:default}.pairs td:first-child{font-weight:600}
 @media(max-width:600px){.bar{grid-template-columns:118px 1fr 52px}}
@@ -95,7 +95,7 @@ def main() -> None:
         good.append({"bands": [[top, b[band]["right"]] for band, top in (("0-1", 1), ("1-2", 2), ("2-5", 5), ("5-10", 10), ("10-20", 20), ("20+", 1e9)) if band in b]})
     t = tables.by_county()
     thin = {int(x): " is {}, and {}.".format(*hardly_surveyed(x)).replace("km2", "km²") for x in np.unique(k["thin"]) if x}
-    data = {"grey": GREY, "poor": POOR, "thin": thin, "grid": {"west": WEST, "south": SOUTH, "wide": int(k["chance"].shape[1]), "high": int(k["chance"].shape[0])}, "pictures": [picture(k["chance"], k["new"], k["county"]), picture(k["bare"] + 128 * k["poor"], k["near"], k["thin"])],
+    data = {"grey": GREY, "poor": POOR, "count": COUNT, "thin": thin, "grid": {"west": WEST, "south": SOUTH, "wide": int(k["chance"].shape[1]), "high": int(k["chance"].shape[0])}, "pictures": [picture(k["chance"], k["new"], k["county"]), picture(k["bare"] + 128 * k["poor"], k["near"], k["thin"])],
             "counties": names, "bounds": bounds, "surveys": dots, "colours": SEQUENTIAL, "good": good, "table": [[r["county"], r["new_map_says"], r["surveys"], r["km2_surveyed"], r["found_3a_or_better"], r["low"], r["high"]] for r in t]}
     a, b = m["squares"]["counties_held_back"], m["squares"]["surveys_held_back"]
     site = m["sites"]["counties_held_back"]
@@ -105,7 +105,7 @@ def main() -> None:
 <label>County, for the map and the first chart<select id="go">{options}</select></label><label>Latitude, longitude<input id="at" placeholder="or click the map" autocomplete="off"></label><label>Size of the site, hectares<input id="ha" type="number" min="1" max="2000" step="any"></label></div>
 <div id="answer" class="card" role="status"></div>"""
     steps = ("under 20% at 3a or better", "20 to 40%", "40 to 60%", "60 to 80%", "80% or more")
-    key = '<p id="what"></p>' + legend([*zip(SEQUENTIAL, steps), (GREY, "no chance given: such land was hardly surveyed (mostly grade 5 on both maps)")])
+    key = legend([*zip(SEQUENTIAL, steps), (GREY, "no chance given: such land was hardly surveyed (mostly grade 5 on both maps)")])
     tiles = [(pct(none["found_half"]), f"of {none['sites']:,} surveyed sites that Defra's new map calls all below grade 3a turned out to be best farmland on half or more"),
              (pct(every["found_little"]), f"of {every['sites']:,} surveyed sites that it calls all 3a or better had next to none (under a tenth)"),
              (f"{pct(a['scores']['believe_the_map']['right'])} and {pct(a['scores']['ours']['right'])}", "of surveyed land is put on the right side of the 3a line by the new map alone, and by this tool in counties held back from it")]
@@ -151,7 +151,7 @@ def main() -> None:
 <li><b>What later surveys found.</b> Those made for planning applications since 1999 are not in the national file.</li><li>Anything about food grown today, soil health or a changing climate.</li></ul>
 <p class="lede"><a href="https://github.com/air-and-flood-consultants/farmland-grade-check-england">The tool, the method and the data</a></p>"""
     page = render(title="How likely is a soil survey to find best farmland here?", lede="Defra's farmland map is not made for single fields, but people argue from it because few fields have an open survey. This page shows what past surveys found where the maps said the same. It gives the chance of finding grade 1, 2 or 3a, which planning calls the best and most versatile land. It never gives the grade of a field. For developers comparing sites, planning officers and neighbourhood forums.",
-                  controls=controls, css=CSS, tiles=[], data=data, map_js=(ROOT / "scripts/page.js").read_text(encoding="utf-8"), legend_html=key, body=body, centre=(52.9, -1.8), zoom=6,
+                  controls=controls + '<p id="what"></p>', css=CSS, tiles=[], data=data, map_js=(ROOT / "scripts/page.js").read_text(encoding="utf-8"), legend_html=key, body=body, centre=(52.9, -1.8), zoom=6,
                   footer=f"{html.escape(NOT_A_GRADE)} © Department for Environment, Food &amp; Rural Affairs copyright and/or database right 2024. All rights reserved. © Natural England copyright. Contains Ordnance Survey data © Crown copyright and database right 2026. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. All of these data are used under the Open Government Licence v3.0. Built by Air &amp; Flood Consultants. Code: Apache 2.0.")
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs/index.html").write_text(page, encoding="utf-8")

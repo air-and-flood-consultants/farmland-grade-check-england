@@ -170,7 +170,9 @@ def method():
     assert set(none) == {("5", "5"), ("5", "no grade"), ("1", "5"), ("3a", "5"), ("5", "1")}  # "five such pairs"
     yield f"{none['5', 'no grade']['surveys']} surveys, on {none['5', 'no grade']['km2_surveyed']:g} km²"
     x, y = COUNTY["grade_4_or_5"], SURVEY["grade_4_or_5"]
-    yield f"On land that the new map calls grade 4 or 5 the tool scores {d3(x['ours'])} and {d3(y['ours'])}, and both maps turned into chances {d3(x['both_maps_table'])} and {d3(y['both_maps_table'])}"
+    yield f"On land that the new map calls grade 4 or 5, and where the tool gives a chance, the tool scores {d3(x['ours'])} and {d3(y['ours'])}, and both maps turned into chances {d3(x['both_maps_table'])} and {d3(y['both_maps_table'])}"
+    pull = CHOICE["by_pull_of_the_table"][str(model.THIN)]
+    yield f"With the land where it gives no chance put back in, the tool scores {d3(pull['counties']['grade_4_or_5'])} and {d3(pull['surveys']['grade_4_or_5'])}"
     yield f"falls by 63% over {model.REACH // 1000} km, and beyond {5 * model.REACH // 1000} km it does not count"
     yield f"kept between {pct(model.LOW)} and {pct(model.HIGH)}"
     yield f"Then we take the {model.ALIKE} past surveys"
@@ -216,6 +218,8 @@ def test_the_page_has_every_county_and_the_measured_numbers():
     south = COUNTY["by_region"]["London and South East"]["gain"]
     assert f"the tool did no better than the two maps alone in London and the South East, which has the most surveys: {span(south, 'range ')}" in page
     assert f"only {FIVE['surveys']} surveys looked at such land, on {FIVE['km2_surveyed']:g} km² in all England" in page and "no chance given: such land was hardly surveyed" in page
+    assert f'"count":"{tool.COUNT}"' in page and "esc(DATA.count)" in page and "two maps speak" not in page
+    assert page.index('<p id="what">') < page.index('<div id="map"') < page.index('<div class="legend">')  # what blue and grey mean is above the map, for a picture of the top of the page. The key must follow the map, or the map pictures lose it
     assert tool.POOR in page and f"only {M['surveyed']['by_new_map']['6']['km2']:.0f} km² that the map calls grade 5 was surveyed" in page
     cells = page.split("<h2>What both maps say together</h2>")[1].split("</table>")[0]
     for p in tables.both_maps():
