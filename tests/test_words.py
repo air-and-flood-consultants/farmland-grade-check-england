@@ -64,6 +64,8 @@ def readme():
     yield f"On {pct(none['found_little'])} it found next to none"
     yield f"puts {every['sites']:,} surveyed sites wholly at 3a or better. On {pct(every['found_little'])} of them"
     yield f"best farmland on {pct(row('Cornwall', '3a')['found_3a_or_better'])} of the land in Cornwall and {pct(row('County Durham', '3a')['found_3a_or_better'])} in County Durham"
+    s = row("Somerset", "3b")
+    yield f"on {pct(s['found_3a_or_better'])} of the land in Somerset (range {pct(s['low'])} to {pct(s['high'])})"
     yield f"old map says 2, surveys found best farmland on {pct(pair(3, 2))} of the land. Where the old map says 4, on {pct(pair(3, 4))}."
     yield f"Little of it was surveyed ({M['surveyed']['by_new_map']['6']['km2']:.0f} km²)"
     g, h = COUNTY["gain_over_new_map_table"], SURVEY["gain_over_new_map_table"]

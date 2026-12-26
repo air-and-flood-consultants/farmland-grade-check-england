@@ -2,6 +2,7 @@
 
     python scripts/check_page.py                         adds a check to docs/index.html. Open the page: the heading says how many agree.
     python scripts/check_page.py --show "52.1, 0.1" 25    opens the page at one place and size instead, to look at it
+    python scripts/check_page.py --from "How good"        shows the page from that heading down, for a picture of the lower half
     python scripts/make_map.py                           writes the clean page again. Always do this afterwards.
 """
 
@@ -25,6 +26,8 @@ let dotsok=0;$('layer').value='surveys';for(let i=1;i<=C.length;i++){$('go').val
 const say=[];for(const[t,h]of[['52.1, 0.1',''],['52.1, 0.1','25'],['52.1, 0.1','0'],['51.8, -3.2','5'],['51.505, -0.14','5'],['SW1A 1AA','5'],['53.0, 0.7','5']]){$('at').value=t;$('ha').value=h;$('at').dispatchEvent(new Event('change'));say.push(t+' | '+h+' => '+$('answer').textContent.slice(0,330))}
 document.body.innerHTML='<h1>'+ok+' of '+Q.length+' squares agree. '+open+' of '+(C.length+1)+' counties open, '+texts.size+' different. Dots right in '+dotsok+'.</h1><pre style="white-space:pre-wrap">'+say.join('\\n\\n')+'\\n\\n'+bad.slice(0,6).map(x=>JSON.stringify(x)).join('\\n\\n')+'</pre>'})()</script>"""
 SHOW = "<script>(async()=>{while(!window.ready)await new Promise(r=>setTimeout(r,50));$('ha').value=%s;$('at').value=%s;$('at').dispatchEvent(new Event('change'))})()</script>"
+
+FROM = "<script>(async()=>{while(!window.ready)await new Promise(r=>setTimeout(r,50));const h=[...document.querySelectorAll('h2')].find(x=>x.textContent.startsWith(%s));for(let e=h.previousElementSibling;e;e=e.previousElementSibling)e.style.display='none'})()</script>"
 
 
 def questions(many: int = 150) -> list[dict]:
@@ -54,6 +57,9 @@ def main() -> None:
     page = path.read_text(encoding="utf-8")
     if "window.ready)await" in page:
         raise SystemExit("The page already has a check in it. Run scripts/make_map.py first.")
+    if "--from" in sys.argv:
+        path.write_text(page.replace("</body>", FROM % json.dumps(sys.argv[2]) + "</body>"), encoding="utf-8")
+        return
     add = SHOW % (json.dumps(sys.argv[3]), json.dumps(sys.argv[2])) if "--show" in sys.argv else JS % json.dumps(questions())
     path.write_text(page.replace("</body>", add + "</body>"), encoding="utf-8")
     print("Open docs/index.html. Then run scripts/make_map.py to take the check out again.")

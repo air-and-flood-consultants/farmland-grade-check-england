@@ -39,7 +39,7 @@ Share of surveyed land that turned out to be grade 3a or better, in England:
 - **"The map says 3b" does not settle it.** The new map puts 727 surveyed sites wholly below 3a. On 26% of them the survey found best farmland on
   half of the site or more. On 50% it found next to none (under a tenth).
 - **"The map says 3a or better" does not settle it either.** It puts 1,548 surveyed sites wholly at 3a or better. On 15% of them the survey found next to none.
-- **It differs by county.** Where the map says 3a, surveys found best farmland on 82% of the land in Cornwall and 25% in County Durham. The page and
+- **It differs by county.** Where the map says 3a, surveys found best farmland on 82% of the land in Cornwall and 25% in County Durham. Where it says 3b, they found it on 44% of the land in Somerset (range 25% to 60%). The page and
   the tool give the table for each of 47 counties, and say "too few" where there are fewer than 10 surveys.
 - **The 1970s map still helps.** Where the new map says 3a and the old map says 2, surveys found best farmland on 74% of the land. Where the old map says 4, on 36%.
 - Grade 5 looks odd. Little of it was surveyed (11 km²), nearly all near proposed development. Do not read much into it.

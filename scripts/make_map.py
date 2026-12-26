@@ -31,7 +31,7 @@ CSS = """
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}.card p{margin:4px 0 8px}.card ul{margin:4px 0 8px;padding-left:20px}
 .small,small{font-size:13px;color:var(--ink2)}#what{margin:10px 0 0;font-size:14px;color:var(--ink)}.tiles{margin-top:18px}
 .bar .track{position:relative;background:none!important;height:16px;border-radius:0}.bar .track div{height:16px}.bar .track i{position:absolute;top:7px;height:2px;background:#191919}.bar .none{font-style:normal;color:var(--ink2)}
-.pairs td,.pairs th{text-align:center;cursor:default}.pairs td:first-child{font-weight:600}.pairs small{display:block;color:inherit;opacity:.85}
+.pairs td,.pairs th{text-align:center;cursor:default}.pairs td:first-child{font-weight:600}
 @media(max-width:600px){.bar{grid-template-columns:118px 1fr 52px}}
 """
 
@@ -56,7 +56,7 @@ def pairs() -> str:
                 cells += '<td style="color:var(--ink2)">too few</td>'
                 continue
             step = min(4, int(p["chance"] * 5 + 1e-9))
-            cells += f'<td style="background:{SEQUENTIAL[step]};color:{"#fff" if step > 2 else "#191919"}">{pct(p["chance"])}<small>{p["surveys"]:,} surveys</small></td>'
+            cells += f'<td style="background:{SEQUENTIAL[step]};color:{"#fff" if step > 2 else "#191919"}">{pct(p["chance"])}<span style="display:block;font-size:13px;color:inherit">{p["surveys"]:,} surveys</span></td>'
         rows += f"<tr><td>New map {name}</td>{cells}</tr>"
     return f'<div class="wrap pairs"><table><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
 
@@ -91,24 +91,25 @@ def main() -> None:
     controls = f"""<div class="ask"><label>Show on the map<select id="layer"><option value="chance">What a survey would find, on average</option><option value="newmap">What Defra's new map says</option><option value="surveys">The past surveys</option></select></label>
 <label>County<select id="go">{options}</select></label><label>Latitude, longitude<input id="at" placeholder="or click the map" autocomplete="off"></label><label>Size of the site, hectares<input id="ha" type="number" min="1" max="2000" step="any"></label></div>
 <div id="answer" class="card" role="status"></div>"""
-    steps = ("under 20%", "20 to 40%", "40 to 60%", "60 to 80%", "80% or more")
+    steps = ("under 20% at 3a or better", "20 to 40%", "40 to 60%", "60 to 80%", "80% or more")
     key = '<p id="what"></p>' + legend(list(zip(SEQUENTIAL, steps)))
     tiles = [(pct(none["found_half"]), f"of {none['sites']:,} surveyed sites that Defra's new map calls all below grade 3a turned out to be best farmland on half or more"),
              (pct(every["found_little"]), f"of {every['sites']:,} surveyed sites that it calls all 3a or better had next to none (under a tenth)"),
              (f"{pct(a['scores']['believe_the_map']['right'])} and {pct(a['scores']['ours']['right'])}", "of surveyed land is put on the right side of the 3a line by the new map alone, and by this tool in counties held back from it")]
     tile = '<div class="tiles">' + "".join(f'<div class="tile"><b>{v}</b><span>{html.escape(w)}</span></div>' for v, w in tiles) + "</div>"
     error = lambda x: "{:.3f}".format(x)  # noqa: E731
-    way = [("Knowing nothing: one number for all land", "one_number", True), ("Believe the new map as it stands", "believe_the_map", True), ("New map, turned into chances", "new_map_table", True), ("Old map, turned into chances", "old_map_table", True), ("Surveys near by, no map", "surveys_only", True),
-           ("Old map and surveys near by", "old_map_and_surveys", True), ("Both maps, turned into chances", "both_maps_table", True), ("This tool: both maps and surveys near by", "ours", False)]
+    way = [("Believe the new map as it stands", "believe_the_map", True), ("New map, turned into chances", "new_map_table", True), ("Old map, turned into chances", "old_map_table", True), ("Surveys near by, no map", "surveys_only", True),
+           ("Old map and surveys near by", "old_map_and_surveys", True), ("Both maps, turned into chances", "both_maps_table", True), ("This tool: both maps and surveys", "ours", False)]
     mix = a["gain_of_new_over_old_map_table"]
-    body = tile + f"""<h2>Where the new map says a grade, what did surveys find?</h2><p class="lede">Choose a county above the map to see it here. The range comes from drawing the surveys again. No share is given for fewer than 10 surveys.</p><div class="bars" id="bars"></div>
+    body = tile + f"""<h2>Where the new map says a grade, what did surveys find?</h2><p class="lede">Choose a county above the map to see it here.</p><div class="bars" id="bars"></div>
+<p class="small">The range comes from drawing the surveys again. No share is given for fewer than 10 surveys.</p>
 <h2>What both maps say together</h2><p class="lede">Share of surveyed land found to be 3a or better. The old map is from the 1970s and has one grade 3. Where both maps call the land good, it mostly was. Where the new map says 3a and the old map says 3, it was close to even.</p>{pairs()}
 <p class="small">Pairs of grades with little surveyed land lean on the new map's grade alone.</p>
-<h2>How good is it?</h2><p class="lede">Every county was held back in turn, with all surveys in it and within 5 km. The bar is the error of the chances (the Brier score): 0 is perfect and 0.25 is what a coin gives. Shorter is better.</p>"""
+<h2>How good is it?</h2><p class="lede">The bar is the error of the chances (the Brier score) with each county held back in turn. Shorter is better. A coin gives 0.25.</p>"""
     body += bars([(n, a["scores"][w]["brier"], base) for n, w, base in way], 0.36, "{:.3f}")
     g, h, at = a["gain_over_new_map_table"], b["gain_over_new_map_table"], a["by_county"]
     worse = sorted((c for c in at if at[c]["surveys"] >= 20 and at[c]["right"] < at[c]["right_map_alone"]), key=lambda c: (at[c]["right"] - at[c]["right_map_alone"], c))
-    body += f"""<ul class="lede"><li>The error is {pct(g['gain'])} lower than for the new map alone (range {pct(g['low'])} to {pct(g['high'])}). We had set a tenth as the least that would be worth having. It falls short of that where a whole county has no surveys to learn from.</li>
+    body += f"""<h2>How much better, and where not</h2><ul class="lede"><li>For a county held back, all surveys within 5 km of it were left out too. There the error is {pct(g['gain'])} lower than for the new map alone (range {pct(g['low'])} to {pct(g['high'])}). We had set a tenth as the least that would be worth having. It falls short of that where a whole county has no surveys to learn from.</li>
 <li>With other surveys near by, which is the usual case for land near towns, it is {pct(h['gain'])} lower (range {pct(h['low'])} to {pct(h['high'])}): {error(b['scores']['ours']['brier'])} against {error(b['scores']['new_map_table']['brier'])}.</li>
 <li>It does not win everywhere. With the whole county held back, the new map alone was on the right side of the 3a line more often in {len(worse)} of {a['counties_20_surveys']} counties. The largest gaps were in {worse[0]} ({pct(at[worse[0]]['right_map_alone'])} against {pct(at[worse[0]]['right'])}) and {worse[1]} ({pct(at[worse[1]]['right_map_alone'])} against {pct(at[worse[1]]['right'])}).</li>
 <li>For this one question, 3a or better, the new map alone is not clearly better than the 1970s map once both are turned into chances: {100 * mix['gain']:.1f}% lower error, with a range from {abs(100 * mix['low']):.1f}% higher to {100 * mix['high']:.1f}% lower. Only the new map tries to split grade 3 into 3a and 3b.</li>
@@ -116,8 +117,9 @@ def main() -> None:
 <li>Defra's own method report already compared the map with these surveys for England as a whole: the grade was the same on 44% of the land. We get {pct(seen['same_grade'])}. It gave no figures by county or for "3a or better".</li></ul>
 <h2>All counties</h2><p class="lede">Share of surveyed land found to be 3a or better, for all of it and where the new map says 3a or 3b. Then the share put on the right side of the 3a line when the whole county was held back: by the new map alone and by this tool. Tap a heading to sort.</p>"""
     look = {(r["county"], r["new_map_says"]): r["found_3a_or_better"] for r in t}
+    many = {r["county"]: r["surveys"] for r in t if r["new_map_says"] == "any"}  # as on the command line: a survey across a border counts in both
     share = lambda c, w: "too few" if look[c, w] is None else pct(look[c, w])  # noqa: E731
-    body += table(["County", "Surveys", "Found, all land", "Map says 3a", "Map says 3b", "Right side, map alone", "Right side, this tool"], [[c, f"{a['by_county'][c]['surveys']:,}", share(c, "any"), share(c, "3a"), share(c, "3b"), *((pct(a["by_county"][c]["right_map_alone"]), pct(a["by_county"][c]["right"])) if a["by_county"][c]["surveys"] >= 20 else ("too few", "too few"))] for c in names if c in a["by_county"]])
+    body += table(["County", "Surveys", "Found, all land", "Map says 3a", "Map says 3b", "Right side, map alone", "Right side, this tool"], [[c, f"{many[c]:,}", share(c, "any"), share(c, "3a"), share(c, "3b"), *((pct(a["by_county"][c]["right_map_alone"]), pct(a["by_county"][c]["right"])) if a["by_county"][c]["surveys"] >= 20 else ("too few", "too few"))] for c in names if c in a["by_county"]])
     far = tables.rates()["farmland_to_survey_km"]
     body += f"""<h2>What this cannot tell you</h2><ul class="lede"><li><b>The grade of any field.</b> Defra says its map gives a broad view and is not suitable for single fields or sites. Natural England expects a detailed survey where best farmland is at stake. This page only says how likely one is to find it.</li>
 <li><b>That a survey is not needed.</b> Even where the chance is low, some surveys found best farmland on most of the site.</li>
